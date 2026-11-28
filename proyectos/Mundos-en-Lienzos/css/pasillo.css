@@ -1,0 +1,143 @@
+/*
+ * Hero "El pasillo": un pasillo de museo con las obras de Dahiana colgadas en las paredes.
+ * Al bajar, uno camina, cada obra gira hacia uno con su foco encendido y su ficha,
+ * y al final se sale por una puerta de luz crema a la sección de productos.
+ * El pasillo se dibuja en un <canvas> (pasillo.js); las obras son imágenes con transformación 3D.
+ */
+.pasillo { --crema: #FFF2E0; --tinta: #2B2C4F; --tinta-2: #5D5E86;
+  --lila-1: #C0C9EE; --lila-2: #A2AADB; --lila-3: #898AC4; --lila-texto: #5B5CA0;
+  --f-script: "Dancing Script", cursive; --f-serif: "Fraunces", Georgia, serif; --f-text: "DM Sans", system-ui, sans-serif;
+  color: var(--tinta); font-family: var(--f-text); }
+.pasillo p { max-width: none; }
+
+/* obras */
+.obra { position: relative; margin: 0; }
+.obra__marco { position: relative; }
+.obra__marco img { display: block; max-width: none; }
+.obra--redonda .obra__marco { border-radius: 50%; }
+.obra--redonda .obra__marco img { border-radius: 50%; clip-path: circle(46.4% at 50% 50%); }
+
+/* cartela del museo: la ficha de cada obra, como las de papel grueso al lado de los cuadros */
+.cartela { position: relative; width: min(300px, 100%); padding: 18px 20px 16px; border-radius: 6px; color: var(--tinta);
+  background: linear-gradient(180deg, #FFFBF4, #FBF3E6); font-size: 14px; line-height: 1.45;
+  box-shadow: 0 0 0 1px rgba(43,44,79,.06), 0 1px 1px rgba(43,30,20,.06), 0 14px 30px -10px rgba(43,30,20,.35); }
+.cartela::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--lila-2), var(--lila-1)); }
+.cartela p { margin: 0; }
+.cartela__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.cartela__num { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.cartela__tam { font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; background: rgba(162,170,219,.28); color: var(--tinta); white-space: nowrap; }
+.cartela__titulo { font-family: var(--f-serif); font-style: italic; font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+.cartela__autora { margin-top: 2px !important; font-size: 13px; color: var(--tinta-2); }
+.cartela__medida { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 0; border-top: 1px solid rgba(43,44,79,.1); border-bottom: 1px solid rgba(43,44,79,.1); }
+.cartela__medida p { display: grid; font-size: 13px; color: var(--tinta-2); }
+.cartela__medida strong { color: var(--tinta); font-size: 14px; font-variant-numeric: tabular-nums; }
+/* la escala: cuadro dibujado a tamaño relativo (el lienzo más grande ocupa casi toda la cajita) */
+.escala { flex: none; width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: end center; padding-bottom: 4px; background: rgba(162,170,219,.18); }
+.escala i { display: block; background: #fff; border: 1.5px solid var(--tinta); border-radius: 1.5px; box-shadow: 0 2px 3px rgba(43,44,79,.18); }
+.escala i.redonda { border-radius: 50%; background: #C99A66; border-color: #6E4A2A; }
+.escala--libre i { width: 20px; height: 26px; border-style: dashed; background: transparent; }
+.cartela__pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.cartela__valor { display: grid; }
+.cartela__valor span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.cartela__valor strong { font-family: var(--f-serif); font-size: 26px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cartela__boton { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; background: var(--lila-2); color: var(--tinta);
+  font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .16s ease, transform .16s ease; }
+.cartela__boton svg { width: 15px; height: 15px; }
+.cartela__boton:hover { background: var(--lila-1); }
+.cartela__boton:active { transform: scale(.97); }
+
+/* obra: lienzo con marco flotante de madera, o retablo redondo sin marco */
+.obra { position: relative; margin: 0; }
+.obra__marco { position: relative; padding: clamp(6px, .8vw, 10px); background: linear-gradient(135deg, #6B4729, #3F2715 60%, #5B3B22);
+  box-shadow: 0 2px 3px rgba(0,0,0,.25), 0 24px 40px -12px rgba(20,16,30,.45); }
+.obra__marco img { width: 100%; height: auto; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.obra--redonda .obra__marco { padding: 0; background: none; border-radius: 50%; }
+.obra--redonda .obra__marco img { border-radius: 50%; clip-path: circle(46.4% at 50% 50%); box-shadow: none; }
+.obra--redonda .obra__marco { box-shadow: 0 26px 40px -14px rgba(20,16,30,.5); }
+
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.pasillo { position: relative; height: 100svh; overflow: hidden; background: #3B3128; }
+.mundo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.mundo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.capa-obras { position: absolute; inset: 0; }
+.capa-obras .item { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
+.item { will-change: transform, opacity; }
+.item .obra__marco img { width: 100%; height: 100%; object-fit: cover; }
+.item.obra--redonda .obra__marco img { object-fit: cover; }
+/* marco de madera con volumen: veta, bisel con luz arriba y sombra abajo, lienzo un poco hundido */
+.item .obra__marco { width: 100%; height: 100%; padding: 2.2%;
+  background:
+    repeating-linear-gradient(95deg, rgba(0,0,0,.08) 0 2px, transparent 2px 7px, rgba(255,220,170,.05) 7px 8px, transparent 8px 13px),
+    linear-gradient(160deg, #7A5232, #4A2E19 45%, #5E3C22 70%, #3A2313);
+  box-shadow:
+    inset 0 2px 0 rgba(255,225,180,.45), inset 2px 0 0 rgba(255,225,180,.18), inset 0 -3px 0 rgba(0,0,0,.45), inset -2px 0 0 rgba(0,0,0,.3),
+    0 1px 2px rgba(30,18,8,.5), 0 30px 50px -22px rgba(40,26,14,.55); }
+.item .obra__marco img { box-shadow: 0 0 0 1px rgba(0,0,0,.55), -1px -2px 4px rgba(0,0,0,.45); }
+.item.obra--redonda .obra__marco { padding: 0; background: none; box-shadow: 0 30px 50px -22px rgba(40,26,14,.55); }
+.item.obra--redonda .obra__marco img { box-shadow: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+/* la luz del foco sobre la superficie: más clara arriba, cae hacia abajo, con un brillo suave del barniz */
+.item .obra__marco::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; mix-blend-mode: soft-light;
+  background: radial-gradient(90% 70% at 50% 8%, rgba(255,236,200,.9), rgba(255,236,200,0) 70%), linear-gradient(180deg, transparent 55%, rgba(0,0,0,.55));
+  opacity: var(--luz, 0); }
+.item.obra--redonda .obra__marco::after { clip-path: circle(46.4% at 50% 50%); }
+/* viñeta y grano: como una foto tomada en la sala */
+.viñeta { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 90% at 50% 46%, transparent 50%, rgba(40,26,14,.45) 100%); }
+.grano { position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.item.reservado .obra__marco { display: grid; }
+.item .vacio { display: grid; place-items: center; align-content: center; gap: 10px; padding: 24px; text-align: center;
+  background: repeating-linear-gradient(45deg, #FBF5EA 0 12px, #F3E9D8 12px 24px); color: var(--tinta-2); font-size: 20px; }
+.item .vacio strong { font-family: var(--f-script); font-size: 54px; color: var(--tinta); line-height: 1; }
+
+/* lo que va encima, en 2D */
+.titulo { position: absolute; z-index: 3; left: max(24px, 5vw); top: calc(var(--nav) + 28px); max-width: min(520px, 44vw); isolation: isolate; }
+/* resplandor crema detrás del título, como texto pintado en la pared iluminada: nada del pasillo lo cruza */
+.titulo::before { content: ""; position: absolute; z-index: -1; inset: -70px -90px -60px -90px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,242,224,.96) 0%, rgba(255,242,224,.86) 45%, rgba(255,242,224,.5) 72%, rgba(255,242,224,0) 100%); }
+.titulo p { margin: 0 0 8px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-2); }
+.titulo h1 { margin: 0; font-family: var(--f-script); font-weight: 600; font-size: clamp(44px, 5vw, 80px); line-height: 1.02; }
+.titulo h1 em { font-style: normal; color: var(--lila-texto); }
+.titulo h1 { text-shadow: 0 1px 18px rgba(255,242,224,.6); }
+.titulo .boton { margin-top: 20px; }
+.fichas { position: absolute; z-index: 3; left: max(24px, 5vw); bottom: 40px; width: 300px; height: 280px; }
+.fichas .cartela { position: absolute; left: 0; bottom: 0; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+.fichas .cartela.on { opacity: 1; transform: none; }
+.fichas.derecha { left: auto; right: max(24px, 5vw); }
+.pasos { position: absolute; z-index: 3; right: max(24px, 3vw); top: 50%; transform: translateY(-50%); display: grid; gap: 8px; }
+.pasos i { display: block; width: 2px; height: 18px; border-radius: 2px; background: rgba(43,44,79,.25); transition: height .3s ease, background-color .3s ease; }
+.pasos i.on { height: 34px; background: var(--tinta); }
+
+.luz-final { position: absolute; inset: -2px; z-index: 5; pointer-events: none; opacity: 0; background: #FFF2E0; }
+/* al salir por la puerta: la sección de productos sube sobre la luz crema, sin dejar una pantalla vacía */
+.pasillo-activo #productos { position: relative; z-index: 2; margin-top: -55svh; background: var(--p-bg, #FFF2E0); }
+.aviso { position: absolute; z-index: 3; left: 50%; bottom: 40px; transform: translateX(-50%); margin: 0; display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px; border-radius: 999px; background: rgba(255,242,224,.82); backdrop-filter: blur(6px); color: var(--tinta); box-shadow: 0 4px 14px rgba(43,30,20,.18); font-size: 14px; white-space: nowrap;
+  transition: opacity .4s ease, transform .4s ease; }
+.aviso span { width: 2px; height: 16px; border-radius: 2px; background: var(--tinta); animation: paso 1.6s ease-in-out infinite; }
+@keyframes paso { 0%, 100% { transform: translateY(-3px); opacity: .4; } 50% { transform: translateY(3px); opacity: 1; } }
+.aviso.fuera { opacity: 0; transform: translate(-50%, 8px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .aviso span { animation: none; } }
+@media (max-width: 1023px) {
+  .titulo { max-width: none; left: 16px; right: 16px; top: calc(var(--nav) + 20px); }
+  .titulo h1 { font-size: clamp(38px, 10.5vw, 52px); }
+  .titulo .boton { display: none; }
+  .fichas, .fichas.derecha { left: 16px; right: 16px; width: auto; bottom: calc(var(--bar, 0px) + 12px); height: auto; }   /* encima de la barra fija de WhatsApp del celular */
+  .fichas .cartela { position: absolute; inset: auto 0 0 0; width: auto; padding: 14px 16px 12px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; }
+  .fichas .cartela__cabeza, .fichas .cartela__autora, .fichas .escala, .fichas .cartela__medida p span { display: none; }
+  .fichas .cartela__titulo { font-size: 22px; grid-column: 1; }
+  .fichas .cartela__medida { grid-column: 1; margin: 0; padding: 0; border: 0; }
+  .fichas .cartela__medida strong { font-weight: 500; color: var(--tinta-2); font-size: 13px; }
+  .fichas .cartela__pie { grid-column: 2; grid-row: 1 / span 2; margin: 0; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .fichas .cartela__valor { justify-items: end; }
+  .fichas .cartela__valor span { display: none; }
+  .fichas .cartela__valor strong { font-size: 22px; }
+  .fichas .cartela__boton { min-height: 34px; padding: 0 12px; }
+  .pasos { right: 8px; }
+  .aviso { bottom: calc(var(--bar, 0px) + 108px); }
+}
+/* en esta versión las secciones traen alto, relleno y rejilla propios: el pasillo no los usa */
+main > section.pasillo:not(.portada) { height: 100vh; height: 100svh; min-height: 0; padding: 0; display: block; }
+/* los enlaces del portafolio quitan el fondo: el botón de la ficha lo recupera */
+.pasillo a.cartela__boton { background: var(--lila-2); color: var(--tinta); }
+.pasillo a.cartela__boton:hover { background: var(--lila-1); }
