@@ -41,7 +41,9 @@ const escala = (o) => o.cm
 // ficha de museo: número y tamaño, nombre, autora, técnica con la medida, precio base y botón
 const htmlCartela = (o, i, total, opciones = {}) => {
   const num = opciones.num ?? `Obra ${String(i + 1).padStart(2, "0")} de ${String(total).padStart(2, "0")}`;
-  const msj = opciones.mensaje ?? `Hola Dahiana, quiero ${o.tipo} ${o.tamaño ? o.tamaño.toLowerCase() : ""} (${o.medida}) como ${o.como}`.replace(/\s+/g, " ");
+  // el tamaño solo se agrega si no está ya en el tipo (en el loro, "un retablo redondo" ya lo dice)
+  const tam = o.tamaño && !(o.tipo || "").toLowerCase().includes(o.tamaño.toLowerCase()) ? ` ${o.tamaño.toLowerCase()}` : "";
+  const msj = opciones.mensaje ?? `Hola Dahiana, quiero ${o.tipo}${tam} (${o.medida}) como ${o.como}`;
   return `<div class="cartela__cabeza"><span class="cartela__num">${num}</span>${o.tamaño ? `<span class="cartela__tam">${o.tamaño}</span>` : ""}</div>
    <p class="cartela__titulo">${o.titulo}</p>
    <p class="cartela__autora">${opciones.autora ?? "Dahiana Ortega · Yotoco"}</p>
@@ -335,7 +337,12 @@ const htmlCartela = (o, i, total, opciones = {}) => {
     }
     const i = Math.max(0, Math.min(N - 1, Math.round(cam / D)));
     const cerca = Math.abs(cam - i * D) < D * .28;
-    cartelas.forEach((c, k) => c.classList.toggle("on", cerca && k === i));
+    // solo la ficha que se ve se puede enfocar y la lee el lector de pantalla
+    cartelas.forEach((c, k) => {
+      const on = cerca && k === i;
+      if (c.classList.contains("on") === on && c.inert === !on) return;
+      c.classList.toggle("on", on); c.inert = !on; c.setAttribute("aria-hidden", String(!on));
+    });
     fichas.classList.toggle("derecha", !movil && i % 2 === 1);
     if (i !== actual) { actual = i; marcas.forEach((m, k) => m.classList.toggle("on", k === i)); }
     titulo.style.opacity = Math.max(0, Math.min(1, 1 - cam / (D * .35))).toFixed(3);

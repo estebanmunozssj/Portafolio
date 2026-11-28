@@ -3,13 +3,14 @@
 /* =========================================================
    MUNDOS EN LIENZOS - Barra de WhatsApp en el celular
    La barra de abajo ("Pedir por WhatsApp") aparece cuando la persona ya pasó
-   el botón de la portada (o salió del pasillo de museo), y se esconde si en pantalla hay otro botón igual
+   el botón de la portada (con el pasillo de museo, desde el inicio), y se esconde si en pantalla hay otro botón igual
    (para no repetir el mismo botón dos veces). En el computador el CSS la oculta.
    ========================================================= */
 
 const barra = document.querySelector('body > .barra-acciones');
-// con el pasillo de museo como portada, la barra aparece cuando uno ya salió del pasillo
-const botonPortada = document.querySelector('.portada .boton--principal') || document.querySelector('.pasillo');
+// con el pasillo de museo como portada no hay botón que esperar: la barra se ve desde el inicio
+// (en el pasillo el botón del título se esconde en el celular y la ficha queda encima de la barra)
+const botonPortada = document.querySelector('.portada .boton--principal');
 
 // data-bar lo lee el CSS: "shown" la muestra, "hidden" la esconde.
 // "inert" evita que se pueda tocar o enfocar mientras está escondida.
@@ -28,7 +29,7 @@ const textos = new Set(enlacesBarra.map(texto));
 const gemelos = [...document.querySelectorAll('a[href], button')]
   .filter((el) => !barra.contains(el) && (destinos.has(el.href) || textos.has(texto(el))));
 
-let yaPasoPortada = false;
+let yaPasoPortada = !botonPortada;
 const gemelosEnPantalla = new Set();
 
 function actualizar() {
@@ -39,10 +40,11 @@ function actualizar() {
 }
 
 // ¿El botón de la portada ya quedó arriba, fuera de la pantalla?
-new IntersectionObserver((entradas) => {
+const vigilarPortada = new IntersectionObserver((entradas) => {
   for (const e of entradas) yaPasoPortada = !e.isIntersecting && e.boundingClientRect.top < 0;
   actualizar();
-}).observe(botonPortada);
+});
+if (botonPortada) vigilarPortada.observe(botonPortada);
 
 // ¿Hay un botón gemelo visible? (64 px de margen abajo, lo que ocupa la barra)
 const vigilarGemelos = new IntersectionObserver((entradas) => {

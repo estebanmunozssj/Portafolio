@@ -57,7 +57,7 @@
 
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.pasillo { position: relative; height: 100svh; overflow: hidden; background: #3B3128; }
+.pasillo { position: relative; height: 100svh; overflow: hidden; background: #D9C7AB; }
 .mundo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
 .mundo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .capa-obras { position: absolute; inset: 0; }
@@ -115,13 +115,15 @@
   padding: 8px 14px; border-radius: 999px; background: rgba(255,242,224,.82); backdrop-filter: blur(6px); color: var(--tinta); box-shadow: 0 4px 14px rgba(43,30,20,.18); font-size: 14px; white-space: nowrap;
   transition: opacity .4s ease, transform .4s ease; }
 .aviso span { width: 2px; height: 16px; border-radius: 2px; background: var(--tinta); animation: paso 1.6s ease-in-out infinite; }
+/* el aviso solo tiene sentido si el recorrido funciona (pasillo.js pone .pasillo-activo) */
+html:not(.pasillo-activo) .aviso { display: none; }
 @keyframes paso { 0%, 100% { transform: translateY(-3px); opacity: .4; } 50% { transform: translateY(3px); opacity: 1; } }
 .aviso.fuera { opacity: 0; transform: translate(-50%, 8px); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .aviso span { animation: none; } }
 @media (max-width: 1023px) {
   .titulo { max-width: none; left: 16px; right: 16px; top: calc(var(--nav) + 20px); }
   .titulo h1 { font-size: clamp(38px, 10.5vw, 52px); }
-  .titulo .boton { display: none; }
+  .titulo .boton { display: none; }   /* en tablet ya está el botón de la barra de arriba */
   .fichas, .fichas.derecha { left: 16px; right: 16px; width: auto; bottom: calc(var(--bar, 0px) + 12px); height: auto; }   /* encima de la barra fija de WhatsApp del celular */
   .fichas .cartela { position: absolute; inset: auto 0 0 0; width: auto; padding: 14px 16px 12px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; }
   .fichas .cartela__cabeza, .fichas .cartela__autora, .fichas .escala, .fichas .cartela__medida p span { display: none; }
@@ -141,3 +143,10 @@ main > section.pasillo:not(.portada) { height: 100vh; height: 100svh; min-height
 /* los enlaces del portafolio quitan el fondo: el botón de la ficha lo recupera */
 .pasillo a.cartela__boton { background: var(--lila-2); color: var(--tinta); }
 .pasillo a.cartela__boton:hover { background: var(--lila-1); }
+
+
+/* sin JavaScript: una obra enmarcada sobre la pared beige, en vez del pasillo vacío */
+.sin-js { position: absolute; z-index: 2; right: 8vw; top: 50%; width: min(34vw, 420px); margin: 0; transform: translateY(-46%); }
+.sin-js img { display: block; width: 100%; height: auto; padding: 3%; background: linear-gradient(160deg, #7A5232, #4A2E19 45%, #5E3C22 70%, #3A2313); box-shadow: 0 30px 50px -22px rgba(40,26,14,.55); }
+.sin-js figcaption { margin-top: 12px; font-size: 14px; color: var(--tinta-2); }
+@media (max-width: 1023px) { .sin-js { right: auto; left: 50%; top: auto; bottom: 6svh; width: min(62vw, 360px); transform: translateX(-50%); } }
