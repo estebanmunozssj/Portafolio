@@ -241,39 +241,40 @@ h2 {
 
 /* ===== ANIMACIÓN DE ENTRADA DEL LOGO =====
    Orden: 3 granos → se escribe "Piamonte" (con su línea) → "café" → frase → botón
-   js/main.js le pone la clase "lista" a la portada cuando cargan las letras, y ahí arranca todo */
+   js/main.js le pone la clase "logo-listo" a la portada cuando cargan las letras, y ahí arranca todo.
+   (No se llama "lista": esa es la ventana "Mi lista" del menú, y sus estilos rompían la portada) */
 
 /* Mientras cargan las letras, escondemos la portada para que no "salte" */
-.js .portada:not(.lista) .portada-logo,
-.js .portada:not(.lista) .portada-lugar,
-.js .portada:not(.lista) .portada-frase,
-.js .portada:not(.lista) .portada-estado,
-.js .portada:not(.lista) .portada-botones,
-.js .portada:not(.lista) .portada-fotos { opacity: 0; }
+.js .portada:not(.logo-listo) .portada-logo,
+.js .portada:not(.logo-listo) .portada-lugar,
+.js .portada:not(.logo-listo) .portada-frase,
+.js .portada:not(.logo-listo) .portada-estado,
+.js .portada:not(.logo-listo) .portada-botones,
+.js .portada:not(.logo-listo) .portada-fotos { opacity: 0; }
 
-.lista .lo-grano {
+.logo-listo .lo-grano {
     transform-box: fill-box;
     transform-origin: center bottom;
     animation: caer-grano 600ms var(--ease-out) both;
 }
-.lista .lo-grano-1 { animation-delay: 0.1s; }
-.lista .lo-grano-2 { animation-delay: 0.2s; }
-.lista .lo-grano-3 { animation-delay: 0.3s; }
+.logo-listo .lo-grano-1 { animation-delay: 0.1s; }
+.logo-listo .lo-grano-2 { animation-delay: 0.2s; }
+.logo-listo .lo-grano-3 { animation-delay: 0.3s; }
 
-.lista .logo-pluma { /* El rectángulo se estira y va descubriendo el nombre */
+.logo-listo .logo-pluma { /* El rectángulo se estira y va descubriendo el nombre */
     transform-box: fill-box;
     transform-origin: left center;
     animation: escribir 1.2s var(--ease-in-out) 0.45s both;
 }
 
-.lista .lo-cafe { animation: aparecer 500ms var(--ease-out) 1.45s both; }
-.lista .portada-frase { animation: aparecer 500ms var(--ease-out) 1.65s both; }
-.lista .portada-lugar { animation: aparecer 500ms var(--ease-out) 1.73s both; }
-.lista .portada-estado { animation: aparecer 500ms var(--ease-out) 1.81s both; }
-.lista .portada-botones { animation: aparecer 500ms var(--ease-out) 1.89s both; }
+.logo-listo .lo-cafe { animation: aparecer 500ms var(--ease-out) 1.45s both; }
+.logo-listo .portada-frase { animation: aparecer 500ms var(--ease-out) 1.65s both; }
+.logo-listo .portada-lugar { animation: aparecer 500ms var(--ease-out) 1.73s both; }
+.logo-listo .portada-estado { animation: aparecer 500ms var(--ease-out) 1.81s both; }
+.logo-listo .portada-botones { animation: aparecer 500ms var(--ease-out) 1.89s both; }
 /* Las fotos cierran la entrada: el arco de la finca se descubre de abajo hacia arriba y luego llega la taza */
-.lista .portada-finca { animation: revelar-arco 1s var(--ease-in-out) 1.5s both; }
-.lista .portada-taza { animation: llegar-taza 600ms var(--ease-out) 2.25s both; }
+.logo-listo .portada-finca { animation: revelar-arco 1s var(--ease-in-out) 1.5s both; }
+.logo-listo .portada-taza { animation: llegar-taza 600ms var(--ease-out) 2.25s both; }
 
 @keyframes revelar-arco {
     from { clip-path: inset(100% 0 0 0); }
@@ -719,7 +720,7 @@ h2 {
 .menu-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* Como en la portada: escondido hasta que cargan las letras y arranca su animación (js/main.js) */
-.js .menu-cabecera:not(.lista) .menu-logo { opacity: 0; }
+.js .menu-cabecera:not(.logo-listo) .menu-logo { opacity: 0; }
 
 /* En menu.html las categorías se quedan pegadas bajo el encabezado al bajar:
    así cambias de categoría sin volver hasta arriba. Fondo crema para que los productos no se vean detrás */
@@ -1738,13 +1739,13 @@ body.con-lista .pie { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; } /* Las transiciones cortas se quedan */
-    .lista .portada-logo,
-    .lista .menu-logo,
-    .lista .portada-frase,
-    .lista .portada-lugar,
-    .lista .portada-estado,
-    .lista .portada-botones,
-    .lista .portada-fotos { animation: desvanecer 400ms ease both !important; }
+    .logo-listo .portada-logo,
+    .logo-listo .menu-logo,
+    .logo-listo .portada-frase,
+    .logo-listo .portada-lugar,
+    .logo-listo .portada-estado,
+    .logo-listo .portada-botones,
+    .logo-listo .portada-fotos { animation: desvanecer 400ms ease both !important; }
     .dibujo { animation: desvanecer 200ms ease !important; }
     .marquesina-pista { width: auto; }
     .marquesina-grupo { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; } /* flex: 1 = se ajusta al ancho de la pantalla */

@@ -17,8 +17,10 @@ const FEED_INSTAGRAM = '';
   const contenedores = document.querySelectorAll('.portada, .menu-cabecera');
   if (!contenedores.length) return;
 
-  // La clase "lista" inicia la animación (ver CSS)
-  const arrancar = () => contenedores.forEach((c) => c.classList.add('lista'));
+  // La clase "logo-listo" inicia la animación (ver CSS).
+  // OJO: no usar "lista": es la clase de la ventana "Mi lista" del menú (max-height y scroll propio).
+  // Antes se llamaban igual y la portada heredaba esos estilos: en iPhone quedaba cortada y el scroll se trababa
+  const arrancar = () => contenedores.forEach((c) => c.classList.add('logo-listo'));
   const espera = new Promise((listo) => setTimeout(listo, 1500));
   const letras = document.fonts ? document.fonts.ready : espera;
 
