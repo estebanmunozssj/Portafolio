@@ -97,6 +97,98 @@
     return evolucion;
   }
 
+  /* ---------- Las fichas de envíos y pagos (dentro de "Lo que te prometemos") ----------
+     Idea de AnimatedContent y ShinyText de React Bits, escrita aquí con GSAP:
+     1. las fichas suben un poco y pasan de borrosas a nítidas, una detrás de otra
+     2. al quedar quietas, una luz champaña cruza cada una (el --brillo de estilos.css)
+     Empiezan cuando su promesa ya encendió el título y el texto */
+  function encenderFichas() {
+    const listas = gsap.utils.toArray('.medios--claro');
+    if (!listas.length) return null;
+    const animaciones = listas.map(function (lista) {
+      const fichas = gsap.utils.toArray(lista.children);
+      gsap.set(fichas, { autoAlpha: 0, y: 14, filter: 'blur(6px)', '--brillo': 0 });
+      return gsap.timeline({
+        scrollTrigger: { trigger: lista, start: 'top 88%', once: true },
+        delay: 0.45,
+        defaults: { ease: 'power3.out' }
+      })
+        .to(fichas, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.7, stagger: 0.09, clearProps: 'filter' })
+        .to(fichas, { '--brillo': 1, duration: 0.9, ease: 'power2.inOut', stagger: 0.09 }, '-=0.35');
+    });
+    // Se devuelve como una sola, para que "Pausar movimiento" las termine todas
+    return { progress: function (valor) { animaciones.forEach(function (a) { a.progress(valor); }); } };
+  }
+
+  /* =========================================================
+     LAS SECCIONES QUE NO TENÍAN ANIMACIÓN
+     Ideas de React Bits (reactbits.dev, licencia MIT + Commons Clause, © David Haz)
+     escritas aquí con GSAP, sin React. Todas pasan UNA vez y quedan quietas
+     ========================================================= */
+
+  /* ---------- Revelar en fila (idea de AnimatedContent) ----------
+     Los elementos entran uno detrás de otro desde "desde" (ej: { y: 24 } o { x: -16 }),
+     pasando de borrosos a nítidos. Sirve para tarjetas, fotos, preguntas... */
+  function revelarEnFila(opciones) {
+    const contenedor = document.querySelector(opciones.contenedor);
+    if (!contenedor) return null;
+    const elementos = gsap.utils.toArray(opciones.elementos, contenedor);
+    if (!elementos.length) return null;
+    gsap.set(elementos, Object.assign({ autoAlpha: 0, filter: 'blur(' + (opciones.desenfoque || 6) + 'px)' }, opciones.desde));
+    return gsap.timeline({
+      scrollTrigger: { trigger: contenedor, start: opciones.inicio || 'top 82%', once: true },
+      delay: opciones.espera || 0
+    }).to(elementos, {
+      autoAlpha: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)',
+      duration: opciones.duracion || 0.7, ease: 'power3.out', stagger: opciones.separacion || 0.1,
+      clearProps: 'filter,transform' // al terminar, que no quede nada encima (el carrusel mueve sus tarjetas)
+    });
+  }
+
+  /* ---------- Títulos que se enfocan palabra por palabra (idea de BlurText) ----------
+     Cada palabra del título va en su propio <span class="palabra"> y pasa de borrosa a nítida.
+     El texto sigue siendo el mismo: el lector de pantalla lo lee igual */
+  function enfocarTitulos(selector) {
+    const titulos = gsap.utils.toArray(selector);
+    if (!titulos.length) return null;
+    const animaciones = titulos.map(function (titulo) {
+      const palabras = titulo.textContent.trim().split(/\s+/);
+      titulo.textContent = '';
+      palabras.forEach(function (palabra, i) {
+        const span = document.createElement('span');
+        span.className = 'palabra';
+        span.textContent = palabra;
+        titulo.appendChild(span);
+        if (i < palabras.length - 1) titulo.appendChild(document.createTextNode(' '));
+      });
+      const spans = titulo.querySelectorAll('.palabra');
+      gsap.set(spans, { autoAlpha: 0, y: 10, filter: 'blur(8px)' });
+      return gsap.timeline({ scrollTrigger: { trigger: titulo, start: 'top 88%', once: true } })
+        .to(spans, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out', stagger: 0.08, clearProps: 'filter,transform' });
+    });
+    return { progress: function (valor) { animaciones.forEach(function (a) { a.progress(valor); }); } };
+  }
+
+  /* ---------- Fotos de Síguenos que se destapan de abajo hacia arriba (wipe de AnimatedContent) ----------
+     Un recorte (clip-path) que se abre como una cortina que sube */
+  function destaparRedes() {
+    const publicaciones = gsap.utils.toArray('.redes__lista > li');
+    if (!publicaciones.length) return null;
+    gsap.set(publicaciones, { clipPath: 'inset(100% 0 0 0)', y: 16 });
+    return gsap.timeline({ scrollTrigger: { trigger: '.redes__lista', start: 'top 82%', once: true } })
+      .to(publicaciones, { clipPath: 'inset(0% 0 0 0)', y: 0, duration: 0.9, ease: 'power3.inOut', stagger: 0.08, clearProps: 'clipPath,transform' });
+  }
+
+  /* ---------- El patrón de logos de "Llega como un regalo" sale de la bruma (idea de FadeContent) ----------
+     Mueve --bruma de 0 a 1 (estilos.css: el patrón pasa de borroso y transparente a nítido) */
+  function aclararBruma(selector) {
+    const elemento = document.querySelector(selector);
+    if (!elemento) return null;
+    gsap.set(elemento, { '--bruma': 0 });
+    return gsap.timeline({ scrollTrigger: { trigger: elemento, start: 'top 85%', once: true } })
+      .to(elemento, { '--bruma': 1, duration: 1.6, ease: 'power2.out' });
+  }
+
   // Solo si la persona NO pidió "menos movimiento" en su teléfono
   const mm = gsap.matchMedia();
 
@@ -107,6 +199,26 @@
     const animaciones = [
       // Lo que te prometemos
       encenderLuces({ contenedor: '.promesas__lista', elementos: '.promesa', titulo: '.promesa__nombre', texto: '.promesa__texto', icono: '.promesa__icono' }),
+      // Las fichas de transportadoras y medios de pago de esas promesas
+      encenderFichas(),
+      // Los títulos de las secciones que no tenían animación
+      enfocarTitulos('.pedidos__titulo, .kit__titulo, .regalos__titulo, .capturas__titulo, .redes__titulo, .preguntas__titulo, .ayuda__titulo, .promesas__titulo, .tipos__titulo, .pasos__titulo'),
+      // Los más pedidos: las tarjetas entran desde la derecha, como el carrusel
+      revelarEnFila({ contenedor: '.pedidos__pista', elementos: ':scope > *', desde: { x: 40 }, separacion: 0.12 }),
+      // Llega como un regalo: el patrón sale de la bruma y los pasos del ritual entran desde la izquierda
+      aclararBruma('.regalos__patron'),
+      revelarEnFila({ contenedor: '.ritual', elementos: '.ritual__paso', desde: { x: -16 }, separacion: 0.14 }),
+      revelarEnFila({ contenedor: '.regalos__contenido', elementos: '.regalos__nota', desde: { y: 12 }, espera: 0.6 }),
+      // Ya les llegó: las capturas se acomodan una tras otra, como fotos sobre la mesa
+      revelarEnFila({ contenedor: '.capturas__lista', elementos: ':scope > li', desde: { y: 24, scale: 0.96 } }),
+      // Síguenos: el texto sube y las publicaciones se destapan
+      revelarEnFila({ contenedor: '.redes__arriba', elementos: '.redes__antetitulo, .redes__texto, .redes__usuario', desde: { y: 12 }, separacion: 0.12 }),
+      destaparRedes(),
+      // Preguntas: caen una tras otra, como una lista que se llena (idea de AnimatedList)
+      revelarEnFila({ contenedor: '.preguntas__lista', elementos: '.pregunta', desde: { y: 16 }, separacion: 0.07, duracion: 0.6, desenfoque: 3 }),
+      // ¿No sabes cuál elegir?: el logo dorado sale de la bruma y el texto sube
+      revelarEnFila({ contenedor: '#ayuda', elementos: '.ayuda__imagen img', desde: { scale: 1.06 }, desenfoque: 14, duracion: 1.4 }),
+      revelarEnFila({ contenedor: '.ayuda__contenido', elementos: '.ayuda__texto', desde: { y: 12 }, espera: 0.3 }),
       // Elige por tipo (el precio "Desde" entra desde la izquierda, hacia el nombre)
       encenderLuces({ contenedor: '.tipos__lista', elementos: '.tipo', titulo: '.tipo__nombre', texto: '.tipo__desde', desdeIzquierda: true }),
       // Así pides: en computador los 4 pasos en fila parecen una sola línea que recorre el camino

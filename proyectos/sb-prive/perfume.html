@@ -93,6 +93,7 @@
                 <a href="catalogo.html">Catálogo</a>
                 <a href="index.html#kit">Decants</a>
                 <a href="index.html#promesas">Por qué elegirnos</a>
+                <a href="fidelidad.html">Club Privé</a>
             </nav>
 
             <div class="encabezado__botones">
@@ -147,7 +148,9 @@
             <section class="ficha__galeria" aria-label="Fotos del perfume">
                 <div class="ficha__foto">
                     <span class="ficha__sello">Más pedido</span>
-                    <img src="img/perfumes/afnan-supremacy-collectors-edition.webp" alt="[NOMBRE DEL PERFUME] de [MARCA]" width="240" height="288" fetchpriority="high">
+                    <!-- src: un píxel transparente incrustado (no se descarga). js/ficha.js pone la foto real del perfume,
+                         que así carga primero y sin competencia (fetchpriority="high") -->
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="[NOMBRE DEL PERFUME] de [MARCA]" width="240" height="288" fetchpriority="high">
                 </div>
                 <!-- Cada miniatura es un botón; el JavaScript las crea según cuántas fotos tenga el perfume -->
                 <ul class="ficha__miniaturas"></ul>

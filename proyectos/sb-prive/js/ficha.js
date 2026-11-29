@@ -88,6 +88,23 @@ function llenarFicha(p) {
   }
   document.querySelector('.migas [aria-current="page"]').textContent = p.nombre;
 
+  /* ---------- Migas para Google (JSON-LD) ----------
+     Con esto Google puede mostrar "sbprive.com › Árabes › Asad" en vez de la dirección larga.
+     No necesita precio: va en todos los perfumes */
+  const pasos = [{ nombre: 'Inicio', url: SITIO }];
+  if (claveTipo) pasos.push({ nombre: p.tipo, url: SITIO + 'catalogo.html?tipo=' + claveTipo });
+  pasos.push({ nombre: p.nombre + ' de ' + p.marca, url: direccion });
+  const migasGoogle = document.createElement('script');
+  migasGoogle.type = 'application/ld+json';
+  migasGoogle.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: pasos.map(function (paso, i) {
+      return { '@type': 'ListItem', position: i + 1, name: paso.nombre, item: paso.url };
+    })
+  });
+  document.head.append(migasGoogle);
+
   /* ---------- Fotos ---------- */
   const fotos = (p.fotos && p.fotos.length) ? p.fotos : [p.imagen];
   const fotoGrande = document.querySelector('.ficha__foto img');
