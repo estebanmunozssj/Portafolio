@@ -187,8 +187,8 @@ footer a {
   transition: color 150ms ease;
 }
 
-/* Desde 48rem: sin hamburguesa, menú en una fila a la derecha */
-@media (min-width: 48rem) {
+/* Desde 64rem: sin hamburguesa, menú en una fila a la derecha (en tableta no caben las 8 secciones) */
+@media (min-width: 64rem) {
   header { grid-template-columns: auto 1fr; gap: 2rem; padding: 1.75rem 2rem; }
   .menu-boton { display: none; }
   .menu { grid-column: auto; display: block; justify-self: end; }
@@ -1091,6 +1091,19 @@ footer ul.pie-lista { display: grid; gap: 0; list-style: none; margin: 0; paddin
 .celular-pantalla img { display: block; width: 100%; height: auto; }
 @media (min-width: 48rem) { .menus { grid-template-columns: 1.2fr 1fr; } }
 
+/* ===== Tarjeta de sellos: pasos numerados + celular con el Club Privé (en computador, el celular va a la izquierda) ===== */
+.sellos { display: grid; gap: 2.5rem; align-items: center; }
+.sellos-texto > p:not(.numero-seccion):not(.nota-cta) { color: var(--suave); }
+.pasos-sellos { list-style: none; counter-reset: paso; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.pasos-sellos li { counter-increment: paso; position: relative; display: grid; gap: .2rem; padding-left: 2.75rem; }
+.pasos-sellos li::before { content: counter(paso); position: absolute; left: 0; top: -.1rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--lima); color: var(--lima); font-family: var(--fuente-titulo); font-weight: 800; font-size: .95rem; }
+.pasos-sellos strong { font-family: var(--fuente-titulo); font-weight: 800; color: var(--texto); }
+.pasos-sellos span { color: var(--suave); font-size: .92rem; line-height: 1.5; }
+.sellos .lista-check { margin: 1.5rem 0; }
+.sellos .celular { box-shadow: 0 0 0 1px rgba(180, 255, 0, .25), 0 0 60px -10px rgba(180, 255, 0, .4), 0 30px 60px -30px rgba(0, 0, 0, .8); }
+/* Computador: celular a la izquierda, para que no quede igual que la sección del menú */
+@media (min-width: 48rem) { .sellos { grid-template-columns: 1fr 1.2fr; } .sellos .celular { order: -1; } }
+
 /* ===== Contenido para redes: tipos de pieza y paquetes ===== */
 .piezas { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .75rem; }
 .piezas li { display: grid; gap: .25rem; padding: 1rem 1.1rem; border: 1px solid var(--borde); border-radius: 1rem; background: var(--tarjeta); }
@@ -1111,6 +1124,12 @@ footer ul.pie-lista { display: grid; gap: 0; list-style: none; margin: 0; paddin
   .planes.planes-redes { grid-template-columns: 1fr 1.12fr 1fr; align-items: center; }
   .planes-redes .plan-principal { padding-block: 2.5rem; }
 }
+/* Condiciones de los planes de redes: etiquetas encima de los precios */
+.condiciones { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.condiciones li { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .85rem; border: 1px solid var(--borde-fuerte); border-radius: 999px; color: var(--texto); font-size: .88rem; }
+.condiciones li::before { content: "✓"; color: var(--lima); }
+/* Sello del plan Pro: otro color para no competir con "Recomendado" */
+.sello.sello-ahorro { background: var(--cian); color: var(--fondo); }
 .incluye-todo { margin: 1.5rem 0 0; color: var(--suave); font-size: .92rem; text-align: center; }
 .prueba {
   display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
@@ -1132,24 +1151,37 @@ footer ul.pie-lista { display: grid; gap: 0; list-style: none; margin: 0; paddin
 .por-dia:has(+ .en-dos-partes) { margin-bottom: .35rem; }
 .en-dos-partes { margin: 0 0 1.1rem; color: var(--texto-suave, inherit); font-size: .85rem; opacity: .85; }
 
-/* ===== Tabla contra las otras opciones ===== */
-.comparar { margin-top: 3rem; }
-.comparar h3 { font-size: 1.4rem; margin: 0 0 1rem; }
-.tabla-envoltura { overflow-x: auto; border: 1px solid var(--borde); border-radius: 1.2rem; background: var(--tarjeta); }
-.tabla-envoltura:focus-visible { outline: 2px solid var(--cian); outline-offset: 2px; }
-.tabla-comparar { width: 100%; min-width: 44rem; border-collapse: collapse; font-size: .92rem; }
-.tabla-comparar th, .tabla-comparar td { padding: .85rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
-.tabla-comparar tbody tr:last-child > * { border-bottom: 0; }
-.tabla-comparar thead th { font-family: var(--fuente-titulo); font-weight: 800; color: var(--texto); font-size: .95rem; }
-.tabla-comparar tbody th { color: var(--texto); font-weight: 500; white-space: nowrap; }
-.tabla-comparar td { color: var(--suave); }
-.tabla-comparar td span[aria-hidden] { display: inline-block; width: 1.3em; font-weight: 800; }
-.tabla-comparar .c-si span[aria-hidden] { color: var(--lima); }
-.tabla-comparar .c-medio span[aria-hidden] { color: #FFC24B; }
-.tabla-comparar .c-no span[aria-hidden] { color: var(--flamingo); }
-/* La columna "Conmigo" resalta */
-.tabla-comparar th.destacada { color: var(--lima); }
-.tabla-comparar tr > :nth-child(2) { background: rgba(180, 255, 0, .06); color: var(--texto); }
+/* ===== Contra las otras opciones: resumen + reel (en computador, uno al lado del otro) ===== */
+.comparar { margin-top: 3rem; display: grid; gap: 1.5rem; align-items: center; }
+.comparar h3 { font-size: 1.4rem; margin: 0 0 .75rem; }
+.comparar-texto > p { margin: 0 0 1.25rem; color: var(--suave); }
+.comparar-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.comparar-lista li { padding: .8rem 1rem; border: 1px solid var(--borde); border-radius: 1rem; background: var(--tarjeta); color: var(--suave); line-height: 1.5; }
+.comparar-lista strong { color: var(--texto); }
+.comparar-lista .comparar-yo { border-color: var(--lima); box-shadow: 0 0 30px -14px var(--lima); color: var(--texto); }
+.comparar-lista .comparar-yo strong { color: var(--lima); }
+.comparar-reproductor { position: relative; justify-self: center; width: min(320px, 82vw); }
+.comparar-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 1.4rem; border: 1px solid var(--borde-fuerte); background: #05050B; box-shadow: 0 0 50px -14px rgba(180, 255, 0, .45); }
+/* Botón grande de sonido encima del video: palpita para que se note */
+.boton-sonido {
+  position: absolute; left: 50%; bottom: 4.5rem; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 56px; padding: .85rem 1.4rem;
+  border: 0; border-radius: 999px; background: var(--lima); color: var(--fondo);
+  font-family: var(--fuente-titulo); font-weight: 800; font-size: 1.05rem; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 0 0 0 rgba(180, 255, 0, .6), 0 12px 30px rgba(0, 0, 0, .5);
+  animation: latido-sonido 1.6s ease-out infinite;
+}
+.boton-sonido[hidden] { display: none; }
+.boton-sonido .icono { width: 1.5rem; height: 1.5rem; }
+.boton-sonido:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+@keyframes latido-sonido {
+  0% { box-shadow: 0 0 0 0 rgba(180, 255, 0, .6), 0 12px 30px rgba(0, 0, 0, .5); }
+  70% { box-shadow: 0 0 0 18px rgba(180, 255, 0, 0), 0 12px 30px rgba(0, 0, 0, .5); }
+  100% { box-shadow: 0 0 0 0 rgba(180, 255, 0, 0), 0 12px 30px rgba(0, 0, 0, .5); }
+}
+/* Con movimiento reducido el botón no palpita */
+@media (prefers-reduced-motion: reduce) { .boton-sonido { animation: none; } }
+@media (min-width: 48rem) { .comparar { grid-template-columns: 1.3fr 1fr; gap: 2.5rem; } }
 
 /* ===== Línea de tiempo de 7 días ===== */
 .linea-tiempo .dia {
@@ -1166,24 +1198,6 @@ footer ul.pie-lista { display: grid; gap: 0; list-style: none; margin: 0; paddin
   }
   .linea-tiempo .dia { justify-self: start; }
 }
-/* La tabla se desliza dentro de su caja: la caja no puede crecer más que la pantalla */
+/* Las cajas de Servicios no pueden crecer más que la pantalla */
 .comparar { min-width: 0; max-width: 100%; }
 #servicios > * { min-width: 0; }
-.tabla-envoltura { max-width: 100%; }
-@media (max-width: 47.99rem) {
-  /* En el celular la tabla se vuelve tarjetas: una por cada cosa que se compara */
-  .tabla-envoltura { overflow: visible; border: 0; background: none; }
-  .tabla-comparar, .tabla-comparar tbody, .tabla-comparar tr, .tabla-comparar th, .tabla-comparar td { display: block; }
-  .tabla-comparar { min-width: 0; font-size: .9rem; }
-  .tabla-comparar thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .tabla-comparar tr { margin-bottom: .75rem; border: 1px solid var(--borde); border-radius: 1rem; background: var(--tarjeta); overflow: hidden; }
-  .tabla-comparar tbody th { padding: .8rem 1rem .4rem; font-family: var(--fuente-titulo); font-weight: 800; font-size: 1rem; white-space: normal; }
-  .tabla-comparar td { display: grid; grid-template-columns: 7.5rem 1fr; gap: .6rem; padding: .5rem 1rem; border-bottom: 0; }
-  .tabla-comparar td::before { content: attr(data-op); color: var(--suave); font-size: .8rem; }
-  .tabla-comparar td span[aria-hidden] { display: none; }
-  .tabla-comparar .c-si { color: var(--texto); }
-  .tabla-comparar td.c-si::after, .tabla-comparar td.c-medio::after, .tabla-comparar td.c-no::after { content: none; }
-  .tabla-comparar tr > :nth-child(2) { background: rgba(180, 255, 0, .08); }
-  .tabla-comparar tr > :nth-child(2)::before { color: var(--lima); font-weight: 500; }
-  .tabla-comparar tr > :last-child { padding-bottom: .9rem; }
-}

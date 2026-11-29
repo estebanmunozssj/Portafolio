@@ -24,9 +24,9 @@ El precio exacto depende de lo que necesite cada negocio; la cotización por Wha
 
 ## Contenido para redes (planes mensuales)
 Reels animados con voz, publicaciones, carruseles e historias para Instagram, TikTok y estados de WhatsApp, con los colores y el logo del negocio. Mes a mes, sin permanencia, pago del mes por adelantado, 2 rondas de cambios por pieza. El negocio publica.
-- Arranque: $120.000 COP al mes. 2 reels, 3 publicaciones y 1 carrusel (6 piezas)
-- Crecer (recomendado): $240.000 COP al mes. 4 reels, 6 publicaciones, 2 carruseles y 8 historias o estados (20 piezas)
-- Pro: $450.000 COP al mes. 8 reels, 10 publicaciones, 4 carruseles y 16 historias o estados (38 piezas)
+- Arranque: $120.000 COP al mes. 2 reels, 3 publicaciones, 1 carrusel y 4 historias o estados (10 piezas)
+- Crecer (recomendado): $240.000 COP al mes. 4 reels, 6 publicaciones, 2 carruseles y 12 historias o estados (24 piezas)
+- Pro: $350.000 COP al mes. 6 reels, 10 publicaciones, 3 carruseles y 20 historias o estados (39 piezas)
 - Paquete de prueba: desde $50.000 COP. 1 reel animado con voz, 1 publicación y 1 historia, sin compromiso de seguir
 
 ## Formas de pago
