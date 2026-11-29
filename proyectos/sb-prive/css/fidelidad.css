@@ -1,0 +1,934 @@
+/* =========================================================
+   S. B. PRIVÉ — CLUB PRIVÉ (fidelidad.html y panel.html)
+   Usa los colores y las letras de estilos.css (--verde, --dorado, --fuentes-titulos...).
+   Partes:
+   1. PIEZAS SUELTAS
+   2. LA PÁGINA DEL CLUB
+   3. LA TARJETA
+   4. LOS SELLOS
+   5. FORMULARIOS Y BOTONES
+   6. CÓMO FUNCIONA Y PIE
+   7. PANEL DEL EQUIPO
+   8. ANIMACIONES
+   ========================================================= */
+
+/* ===== 1. PIEZAS SUELTAS ===== */
+
+/* Depósito de íconos (<svg class="sprite">): no se ve, solo lo usan los <use href="#i-..."> */
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* Aviso del modo demo: pequeño y punteado, para que no parezca parte del diseño */
+.aviso-demo {
+    margin-top: 18px;
+    padding: 8px 12px;
+    border: 1px dashed rgba(200, 164, 92, 0.45);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-align: center;
+    color: var(--gris);
+}
+
+/* ===== 2. LA PÁGINA DEL CLUB =====
+   Celular: título, tarjeta, formulario y pasos uno debajo del otro.
+   Computador: tarjeta a la izquierda y título + formulario a la derecha */
+
+.club {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 16px 56px;
+    display: grid;
+    gap: 28px;
+}
+
+.club__antetitulo {
+    font-family: var(--fuentes-mayusculas);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+.club__titulo {
+    margin-top: 10px;
+    font-family: var(--fuentes-titulos);
+    font-size: var(--t-pagina);
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+.club__titulo em {
+    font-style: italic;
+    color: var(--dorado-claro);
+}
+
+.club__intro {
+    margin-top: 14px;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--gris);
+}
+
+.club__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.tarjeta-nota {
+    font-family: var(--fuentes-titulos);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gris);
+}
+
+.club__acciones {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.club__pantalla {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.club__ayuda {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dorado-claro);
+}
+
+.club__cambio {
+    font-size: 15px;
+    text-align: center;
+    color: var(--gris);
+}
+
+/* Computador */
+@media (min-width: 900px) {
+
+    .club {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        grid-template-areas:
+            "visual cabecera"
+            "visual acciones"
+            "pasos pasos";
+        align-items: start;
+        column-gap: 64px;
+        padding-top: 56px;
+        padding-bottom: 80px;
+    }
+
+    .club__cabecera {
+        grid-area: cabecera;
+    }
+
+    .club__visual {
+        grid-area: visual;
+    }
+
+    .club__acciones {
+        grid-area: acciones;
+        margin: 0;
+    }
+
+    .club__pasos {
+        grid-area: pasos;
+    }
+}
+
+/* ===== 3. LA TARJETA =====
+   Como una tarjeta de socio: verde profundo, borde dorado fino y un segundo marco por dentro,
+   el monograma tenue al fondo y un reflejo de luz arriba */
+
+.tarjeta {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 440px;
+    padding: 26px 24px 22px;
+    border: 1px solid rgba(200, 164, 92, 0.7);
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 90% 60% at 20% 0%, rgba(230, 207, 152, 0.14), transparent 65%),
+        linear-gradient(155deg, #12331F 0%, #0B2216 55%, #061309 100%);
+    box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(230, 207, 152, 0.18);
+    color: var(--crema);
+}
+
+/* El segundo marco, por dentro, como el filete de una etiqueta de perfume */
+.tarjeta::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    z-index: -1;
+    border: 1px solid rgba(200, 164, 92, 0.22);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.tarjeta__marca-agua {
+    position: absolute;
+    right: -40px;
+    bottom: -30px;
+    z-index: -1;
+    width: 260px;
+    opacity: 0.06;
+    pointer-events: none;
+}
+
+.tarjeta__cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(200, 164, 92, 0.2);
+}
+
+.tarjeta__logo {
+    width: 116px;
+    height: auto;
+}
+
+.tarjeta__club {
+    font-family: var(--fuentes-mayusculas);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+.tarjeta__titular-caja {
+    margin-top: 18px;
+}
+
+.tarjeta__etiqueta {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.tarjeta__titular {
+    margin-top: 2px;
+    font-family: var(--fuentes-titulos);
+    font-style: italic;
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--crema);
+    overflow-wrap: anywhere;
+}
+
+.tarjeta__premios {
+    margin-top: 4px;
+    font-family: var(--fuentes-mayusculas);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+.tarjeta__mensaje {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--dorado-claro);
+}
+
+/* El ejemplo se ve un poco apagado: es una muestra, no tu tarjeta */
+.tarjeta.es-muestra .tarjeta__titular {
+    color: rgba(244, 238, 223, 0.55);
+}
+
+.tarjeta__pie {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(200, 164, 92, 0.2);
+}
+
+.tarjeta__progreso {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tarjeta__barra {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(200, 164, 92, 0.16);
+    overflow: hidden;
+}
+
+/* El relleno de la barra: crece de izquierda a derecha según --avance (lo pone js/fidelidad.js) */
+.tarjeta__barra span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--dorado), var(--dorado-claro));
+    transform: scaleX(var(--avance, 0));
+    transform-origin: left;
+    transition: transform 900ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tarjeta__conteo {
+    font-family: var(--fuentes-mayusculas);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--dorado-claro);
+}
+
+.tarjeta__estado {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+/* Tarjeta llena: el borde brilla un poco más */
+.tarjeta.esta-completa {
+    border-color: var(--dorado-claro);
+    box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.6),
+        0 0 40px -10px rgba(230, 207, 152, 0.35),
+        inset 0 1px 0 rgba(230, 207, 152, 0.25);
+}
+
+/* El reflejo que la cruza una vez cuando el ejemplo se vuelve tu tarjeta */
+.tarjeta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 240, 200, 0.22) 50%, transparent 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+
+.tarjeta.brilla::after {
+    animation: reflejo 1200ms cubic-bezier(0.45, 0, 0.2, 1) 150ms both;
+}
+
+/* Celular pequeño */
+@media (max-width: 380px) {
+
+    .tarjeta {
+        padding: 22px 18px 18px;
+    }
+
+    .tarjeta__logo {
+        width: 96px;
+    }
+
+    .tarjeta__club {
+        letter-spacing: 0.22em;
+    }
+}
+
+/* ===== 4. LOS SELLOS =====
+   Vacía: aro punteado con una gota tenue. Sellada: medalla dorada con el monograma SB.
+   La última: el decant de regalo */
+
+.sellos {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 18px;
+    justify-items: center;
+}
+
+.sello {
+    position: relative;
+    width: 100%;
+    max-width: 64px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 1px dashed rgba(200, 164, 92, 0.4);
+    border-radius: 50%;
+    color: var(--dorado);
+}
+
+.sello__vacio {
+    width: 34%;
+    height: 34%;
+    opacity: 0.35;
+}
+
+/* Sellada: como una moneda de oro, con luz arriba a la izquierda */
+.sello.esta-lleno {
+    border: 0;
+    background: radial-gradient(circle at 32% 28%, #F6E6B8 0%, #D9B872 38%, #B58E46 72%, #8E6C30 100%);
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 244, 214, 0.35),
+        inset 0 -3px 6px rgba(80, 55, 15, 0.35),
+        0 6px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+.sello__monograma {
+    width: 52%;
+    height: auto;
+    opacity: 0.9;
+}
+
+/* La que se llena con el próximo pedido: brilla suave para que se vea a dónde va el sello */
+.sello.es-siguiente {
+    border-style: solid;
+    border-color: rgba(230, 207, 152, 0.7);
+    animation: siguiente 2.4s ease-in-out infinite;
+}
+
+/* El regalo: borde dorado entero y el decant */
+.sello--premio {
+    border: 1px solid var(--dorado);
+    background: rgba(200, 164, 92, 0.08);
+}
+
+.sello--premio .icono {
+    width: 44%;
+    height: 44%;
+    stroke-width: 1.4;
+}
+
+.sello__etiqueta {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    padding: 2px 8px;
+    transform: translateX(-50%);
+    background: var(--dorado);
+    font-family: var(--fuentes-mayusculas);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--verde-oscuro);
+}
+
+.sello--premio.esta-lleno .icono {
+    color: var(--verde-oscuro);
+}
+
+.sello--premio.esta-lleno .sello__etiqueta {
+    background: var(--crema);
+}
+
+/* Recién sellado: cae como un sello de lacre */
+.sello.es-nuevo {
+    animation: estampar 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+/* Computador: hay espacio, los sellos crecen */
+@media (min-width: 900px) {
+
+    .sello {
+        max-width: 78px;
+    }
+}
+
+/* Los destellos de la celebración (js/fidelidad.js los crea y los quita) */
+.destello {
+    position: absolute;
+    z-index: 3;
+    width: 16px;
+    height: 16px;
+    color: var(--dorado-claro);
+    pointer-events: none;
+}
+
+/* ===== 5. FORMULARIOS Y BOTONES ===== */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formulario label:not(.casilla) {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+}
+
+.formulario input[type="text"],
+.formulario input[type="tel"],
+.formulario input[type="password"] {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgba(200, 164, 92, 0.35);
+    border-radius: 0;
+    background: rgba(7, 24, 16, 0.6);
+    font-family: var(--fuentes-cuerpo);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--crema);
+    transition: border-color 200ms ease;
+}
+
+.formulario input::placeholder {
+    color: rgba(185, 178, 156, 0.5);
+}
+
+.formulario input:focus {
+    outline: none;
+    border-color: var(--dorado);
+}
+
+.formulario input:focus-visible {
+    outline: 2px solid var(--dorado);
+    outline-offset: 2px;
+}
+
+/* Casilla de autorización: el texto al lado, en letra pequeña */
+.casilla {
+    margin-top: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--gris);
+    cursor: pointer;
+}
+
+.casilla input {
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--dorado);
+}
+
+.casilla a {
+    color: var(--dorado-claro);
+}
+
+.formulario__error {
+    min-height: 1em;
+    font-size: 14px;
+    color: #EBB3A6;
+}
+
+.formulario__error:empty {
+    min-height: 0;
+}
+
+/* Botón principal del club: relleno dorado, letra verde */
+.boton-club {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 4px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--dorado);
+    background: var(--dorado);
+    font-family: var(--fuentes-cuerpo);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--verde-oscuro);
+    transition: background-color 200ms ease, transform 160ms ease-out;
+}
+
+.boton-club .icono {
+    width: 20px;
+    height: 20px;
+}
+
+.boton-club:active {
+    transform: scale(0.97);
+}
+
+.boton-club:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.boton-club:focus-visible {
+    outline: 2px solid var(--crema);
+    outline-offset: 3px;
+}
+
+/* Botón secundario: solo el borde dorado */
+.boton-club--borde {
+    background: transparent;
+    color: var(--dorado-claro);
+}
+
+/* Botón que se ve como enlace ("Saca tu tarjeta gratis", "No soy yo") */
+.enlace-boton {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font-family: var(--fuentes-cuerpo);
+    font-size: 15px;
+    color: var(--dorado-claro);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 164, 92, 0.5);
+    text-underline-offset: 4px;
+}
+
+/* Solo con mouse */
+@media (hover: hover) {
+
+    .boton-club:hover:not(:disabled) {
+        background: var(--dorado-claro);
+    }
+
+    .boton-club--borde:hover:not(:disabled) {
+        background: rgba(200, 164, 92, 0.12);
+    }
+
+    .enlace-boton:hover {
+        color: var(--crema);
+    }
+}
+
+/* ===== 6. CÓMO FUNCIONA Y PIE ===== */
+
+.club__pasos {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid rgba(200, 164, 92, 0.2);
+}
+
+.club__pasos li {
+    padding: 18px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(200, 164, 92, 0.2);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--gris);
+}
+
+.club__pasos .icono {
+    width: 26px;
+    height: 26px;
+    color: var(--dorado);
+}
+
+.club__pasos strong {
+    font-weight: 500;
+    color: var(--crema);
+}
+
+/* Computador: los tres pasos en una fila */
+@media (min-width: 900px) {
+
+    .club__pasos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        border-top: 0;
+    }
+
+    .club__pasos li {
+        padding: 22px 0 0;
+        border-top: 1px solid rgba(200, 164, 92, 0.3);
+        border-bottom: 0;
+    }
+}
+
+/* Aviso de privacidad del club, dentro del pie */
+.pie__privacidad {
+    max-width: 60ch;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--gris);
+}
+
+.pie__privacidad summary {
+    padding: 10px 0;
+    color: var(--dorado-claro);
+    cursor: pointer;
+}
+
+.pie__privacidad p + p {
+    margin-top: 8px;
+}
+
+.pie__privacidad a {
+    color: var(--dorado-claro);
+}
+
+/* Entrada al panel del equipo: discreta */
+.pie__equipo {
+    align-self: flex-start;
+    padding: 10px 0;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(185, 178, 156, 0.7);
+    text-decoration: none;
+}
+
+/* Computador: el aviso ocupa su propia fila */
+@media (min-width: 1024px) {
+
+    .pie__privacidad {
+        order: 4;
+        flex-basis: 100%;
+    }
+
+    .pie__equipo {
+        align-self: center;
+    }
+}
+
+/* ===== 7. PANEL DEL EQUIPO (panel.html) =====
+   Pensado para el celular de la tienda: todo en una columna, botones grandes */
+
+.panel {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.panel__barra {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(200, 164, 92, 0.2);
+    background: var(--verde-oscuro);
+}
+
+.panel__logo {
+    width: 104px;
+    height: auto;
+}
+
+.panel__club {
+    font-family: var(--fuentes-mayusculas);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+.panel__salir {
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 14px;
+    border: 1px solid rgba(200, 164, 92, 0.4);
+    background: transparent;
+    font-size: 13px;
+    color: var(--dorado-claro);
+}
+
+.panel__contenido {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+}
+
+.panel__titulo {
+    margin-bottom: 8px;
+    font-family: var(--fuentes-titulos);
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.panel__buscar-fila {
+    display: flex;
+    gap: 8px;
+}
+
+.panel__buscar-fila .boton-club {
+    width: auto;
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+.panel__cliente,
+.panel__nuevo {
+    margin-top: 18px;
+    padding: 22px 18px;
+    border: 1px solid rgba(200, 164, 92, 0.3);
+    background: var(--verde-oscuro);
+}
+
+.panel__cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel__nombre {
+    font-family: var(--fuentes-titulos);
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.panel__celular {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--gris);
+}
+
+.sellos--panel {
+    margin: 8px 0 10px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.sellos--panel .sello__etiqueta {
+    font-size: 8px;
+    padding: 1px 5px;
+}
+
+.panel__conteo {
+    font-family: var(--fuentes-mayusculas);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--dorado-claro);
+}
+
+.panel__mensaje {
+    font-family: var(--fuentes-titulos);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--gris);
+}
+
+.panel__sellar {
+    min-height: 60px;
+    font-size: 16px;
+}
+
+.panel__quitar {
+    align-self: center;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.panel__confirmar {
+    padding: 14px;
+    border: 1px solid rgba(235, 179, 166, 0.5);
+    font-size: 15px;
+    color: #F1CFC5;
+}
+
+.panel__confirmar-botones {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.panel__nuevo-titulo {
+    margin-bottom: 4px;
+    font-family: var(--fuentes-titulos);
+    font-size: 22px;
+    color: var(--crema);
+}
+
+/* Aviso que sube desde abajo y se va solo ("Sello puesto a Laura: 3 de 6") */
+.panel__aviso {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 60;
+    max-width: 448px;
+    margin: 0 auto;
+    padding: 14px 18px;
+    background: var(--crema);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--verde);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.panel__aviso.es-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Celular pequeño: el botón de buscar queda solo con la lupa */
+@media (max-width: 380px) {
+
+    .panel__buscar-texto {
+        display: none;
+    }
+}
+
+/* ===== 8. ANIMACIONES ===== */
+
+/* El sello cae desde arriba, un poco girado, y se asienta */
+@keyframes estampar {
+    0% {
+        opacity: 0;
+        transform: scale(1.7) rotate(-14deg);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(0.94) rotate(2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes siguiente {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(230, 207, 152, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 18px 0 rgba(230, 207, 152, 0.28);
+    }
+}
+
+@keyframes reflejo {
+    from {
+        transform: translateX(-120%);
+    }
+
+    to {
+        transform: translateX(120%);
+    }
+}
+
+/* Para quien pidió menos movimiento: nada se mueve, todo aparece directo */
+@media (prefers-reduced-motion: reduce) {
+
+    .sello.es-nuevo,
+    .sello.es-siguiente,
+    .tarjeta.brilla::after {
+        animation: none;
+    }
+
+    .tarjeta__barra span,
+    .panel__aviso {
+        transition: none;
+    }
+}

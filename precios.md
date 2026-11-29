@@ -5,12 +5,14 @@ Precios en pesos colombianos (COP). Actualizado el 27 de noviembre de 2026.
 El precio exacto depende de lo que necesite cada negocio; la cotización por WhatsApp es gratis y sin compromiso.
 
 ## Página web
-- Precio: desde $500.000 COP, pago único
+- Precio: desde $500.000 COP, se paga una sola vez (sin mensualidad)
+- Se paga en dos partes: la mitad cuando el cliente aprueba el diseño y la otra mitad cuando la página está lista, antes de publicarla
 - Entrega: una semana o menos
 - Incluye: botón de WhatsApp para pedir o reservar, diseño que se ve bien en celular, tablet y computador, mapa de Google con dirección y horarios, galería de fotos, preparación para aparecer en Google y publicación con dominio propio
 
 ## Mantenimiento
-- Precio: desde $50.000 COP al mes
+- Precio: desde $50.000 COP por actualización
+- No es una mensualidad: se paga solo cuando el negocio necesita un cambio
 - Incluye: cambios de precios, fotos y textos cuando el negocio lo necesite
 
 ## Menú digital

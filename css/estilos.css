@@ -1128,6 +1128,10 @@ footer ul.pie-lista { display: grid; gap: 0; list-style: none; margin: 0; paddin
 .desde + .por-dia { margin: -1rem 0 1.1rem; color: var(--cian); font-size: .85rem; }
 .plan-paquete .desde + .por-dia { margin: -1rem 0 .6rem; }
 
+/* Forma de pago 50/50 debajo del precio de la página web */
+.por-dia:has(+ .en-dos-partes) { margin-bottom: .35rem; }
+.en-dos-partes { margin: 0 0 1.1rem; color: var(--texto-suave, inherit); font-size: .85rem; opacity: .85; }
+
 /* ===== Tabla contra las otras opciones ===== */
 .comparar { margin-top: 3rem; }
 .comparar h3 { font-size: 1.4rem; margin: 0 0 1rem; }

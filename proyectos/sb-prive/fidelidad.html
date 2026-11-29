@@ -1,0 +1,274 @@
+    <!DOCTYPE html>
+    <html lang="es-CO">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <!-- Seguridad (CSP): la misma de las otras páginas, más Google Apps Script (script.google.com responde
+             desde script.googleusercontent.com), que es donde se guardan los sellos del Club Privé -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+        <title>Club Privé, tu tarjeta de sellos | S. B. Privé</title>
+        <meta name="description" content="Club Privé de S. B. Privé: cada pedido suma un sello y al completar seis, tu próximo pedido lleva un decant de regalo.">
+        <link rel="canonical" href="https://sbprive.com/fidelidad.html">
+
+        <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram) -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="S. B. Privé">
+        <meta property="og:title" content="Club Privé | S. B. Privé">
+        <meta property="og:description" content="Cada pedido suma un sello. Al sexto, un decant va por nuestra cuenta.">
+        <meta property="og:locale" content="es_CO">
+        <meta property="og:url" content="https://sbprive.com/fidelidad.html">
+        <meta property="og:image" content="https://sbprive.com/img/compartir.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="theme-color" content="#071810">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap">
+        <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="css/fidelidad.css">
+        <!-- Lo compartido (menú del celular, franja, bolsa de Mi lista) y después la tarjeta -->
+        <script src="js/perfumes.js" defer></script>
+        <script src="js/redes.js" defer></script>
+        <script src="js/comun.js" defer></script>
+        <script src="js/fidelidad-api.js" defer></script>
+        <script src="js/fidelidad.js" defer></script>
+        <link rel="icon" href="img/logo/icono-32.png" sizes="32x32" type="image/png">
+        <link rel="apple-touch-icon" href="img/logo/icono-180.png">
+    </head>
+
+    <body>
+        <!-- ÍCONOS DEL CLUB, DENTRO DE LA PÁGINA: así cargan siempre (también abriendo el archivo desde la carpeta).
+             Los usa <use href="#i-..."> aquí y en js/fidelidad-api.js. Si cambias uno, cámbialo también en panel.html -->
+        <svg class="sprite" aria-hidden="true" focusable="false">
+            <symbol id="i-decant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9.5" y="2.5" width="5" height="3" rx="0.8"/>
+                <path d="M10.5 5.5v1.8h3V5.5"/>
+                <rect x="8" y="7.3" width="8" height="14.2" rx="2.4"/>
+                <path d="M8 14h8"/>
+                <path d="M10.5 17.2h3"/>
+            </symbol>
+            <symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5c3 4 5.5 7.2 5.5 10.2a5.5 5.5 0 0 1-11 0c0-3 2.5-6.2 5.5-10.2z"/>
+            </symbol>
+            <symbol id="i-sello" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="6.2" stroke-dasharray="1.2 1.8"/>
+                <path d="M12 8.5c1.6 2.1 2.8 3.6 2.8 5a2.8 2.8 0 0 1-5.6 0c0-1.4 1.2-2.9 2.8-5z"/>
+            </symbol>
+            <symbol id="i-tarjeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="5" width="19" height="14" rx="2"/>
+                <rect x="4.5" y="7" width="15" height="10" rx="1"/>
+                <circle cx="9" cy="12" r="1.4"/>
+                <circle cx="15" cy="12" r="1.4"/>
+            </symbol>
+            <symbol id="i-regalo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="8.5" width="17" height="4.5" rx="1"/>
+                <path d="M5 13v7.5h14V13M12 8.5v12"/>
+                <path d="M12 8.5C10 4 6.2 4.6 7.4 7.5M12 8.5c2-4.5 5.8-3.9 4.6-1"/>
+            </symbol>
+            <symbol id="i-actualizar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/>
+                <path d="M19.5 4.5v4.2h-4.2"/>
+            </symbol>
+            <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.6 20.4l1.2-4.1A8.6 8.6 0 1 1 8 19.3z"/>
+                <path d="M9.2 8.4c.3-.6.9-.6 1.2-.1l.7 1.4c.2.4 0 .8-.3 1.1l-.4.4c.5 1.1 1.4 2 2.5 2.5l.4-.4c.3-.3.7-.5 1.1-.3l1.4.7c.5.3.5.9-.1 1.2-.9.6-2 .7-3 .2a8 8 0 0 1-3.7-3.7c-.5-1-.4-2.1.2-3z"/>
+            </symbol>
+            <!-- Destello de cuatro puntas: la celebración al llenar la tarjeta -->
+            <symbol id="i-destello" viewBox="0 0 24 24">
+                <path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5-.6-5.6-4.9-9.9-10.5-10.5C7.1 11.4 11.4 7.1 12 1.5z" fill="currentColor"/>
+            </symbol>
+        </svg>
+
+        <!-- Para quien usa teclado: el primer Tab muestra este enlace y salta el menú -->
+        <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+        <p class="franja">
+            <span class="franja__mensaje activo">Envío gratis desde el segundo producto</span>
+            <span class="franja__mensaje">Pide antes de las 2:00 p. m. y sale hoy</span>
+            <span class="franja__mensaje">Solo perfumes originales</span>
+            <span class="franja__mensaje">Decants para probar antes del frasco</span>
+            <span class="franja__mensaje">Respuesta en minutos por WhatsApp</span>
+            <button class="franja__pausa" type="button" aria-pressed="false" aria-label="Pausar movimiento">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                    <rect x="3" y="2" width="3" height="10"></rect>
+                    <rect x="8" y="2" width="3" height="10"></rect>
+                </svg>
+            </button>
+        </p>
+
+        <header class="encabezado">
+            <a href="index.html" class="logo">
+                <img src="img/logo/logo-horizontal-dorado.webp" alt="S. B. Privé, ir al inicio" width="259" height="80">
+                <!-- El frasco que rocía: adorno junto al logo. Al hacer scroll se presiona y suelta bruma (comun.js) -->
+                <span class="rocio" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" focusable="false">
+                        <g class="rocio__boton"><rect x="13" y="5" width="7" height="5" rx="1"/><path d="M20 7.5h2.5"/></g>
+                        <rect x="14.5" y="10" width="4" height="3"/>
+                        <rect x="11.5" y="13" width="10" height="2.4" rx="0.6"/>
+                        <rect x="8" y="15.4" width="17" height="21" rx="3.5"/>
+                        <path class="rocio__liquido" d="M10 26.5h13"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.9"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.7"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="1"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.6"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.8"/>
+                        <circle class="rocio__gota" cx="24" cy="7.5" r="0.5"/>
+                    </svg>
+                </span>
+            </a>
+            <nav class="menu" id="menu" aria-label="Navegación principal">
+                <a href="catalogo.html?tipo=arabes">Árabes</a>
+                <a href="catalogo.html?tipo=disenador">De diseñador</a>
+                <a href="catalogo.html?tipo=nicho">De nicho</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="index.html#kit">Decants</a>
+                <a href="index.html#promesas">Por qué elegirnos</a>
+            </nav>
+
+            <div class="encabezado__botones">
+                <a class="boton-icono" href="catalogo.html#buscar" aria-label="Buscar perfume">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#C8A45C" stroke-width="1.6" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-4-4"></path>
+                    </svg>
+                </a>
+                <a class="boton-icono boton-lista" href="catalogo.html#mi-lista" aria-label="Mi lista: 0 perfumes">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#C8A45C" stroke-width="1.6" aria-hidden="true">
+                        <path d="M6 8h12l-1 12H7L6 8z"></path>
+                        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                    </svg>
+                    <span class="boton-lista__cuenta" aria-hidden="true">0</span>
+                </a>
+                <button class="boton-icono boton-menu" type="button" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8A45C" stroke-width="1.6" aria-hidden="true">
+                        <path d="M4 8h16M4 16h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="club" id="contenido">
+            <!-- ===== TÍTULO ===== -->
+            <header class="club__cabecera">
+                <p class="club__antetitulo">Club Privé</p>
+                <h1 class="club__titulo">Seis pedidos y un decant <em>de regalo</em></h1>
+                <p class="club__intro">Tu tarjeta de sellos. Cada pedido deja su sello y al completar seis, el siguiente lleva un decant de 10 ml del perfume que elijas, por nuestra cuenta.</p>
+            </header>
+
+            <!-- ===== LA TARJETA (la llena js/fidelidad.js) =====
+                 Una sola tarjeta siempre visible: antes de entrar es un ejemplo ("Así se ve tu tarjeta"),
+                 después se llena con los sellos de la persona. En computador: tarjeta a la izquierda, formulario a la derecha -->
+            <div class="club__visual">
+                <div class="tarjeta es-muestra" id="tarjeta">
+                    <!-- Monograma grande y tenue detrás de los sellos -->
+                    <img class="tarjeta__marca-agua" src="img/logo/patron-monograma.png" alt="" width="120" height="120">
+                    <div class="tarjeta__cabeza">
+                        <img class="tarjeta__logo" src="img/logo/logo-horizontal-dorado.webp" alt="S. B. Privé" width="259" height="80">
+                        <span class="tarjeta__club">Club Privé</span>
+                    </div>
+                    <div class="tarjeta__titular-caja">
+                        <p class="tarjeta__etiqueta">Titular</p>
+                        <p class="tarjeta__titular" id="tarjeta-titular">Tu nombre aquí</p>
+                        <p class="tarjeta__premios" id="tarjeta-premios">Miembro</p>
+                    </div>
+                    <p class="tarjeta__mensaje" id="tarjeta-mensaje" aria-live="polite" hidden></p>
+                    <ol class="sellos" id="sellos" aria-label="Sellos"></ol>
+                    <!-- Pie: barra de avance y cuánto falta -->
+                    <div class="tarjeta__pie">
+                        <div class="tarjeta__progreso">
+                            <div class="tarjeta__barra" id="tarjeta-barra" role="progressbar" aria-label="Avance de la tarjeta" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span></span></div>
+                            <span class="tarjeta__conteo" id="tarjeta-conteo">0/6</span>
+                        </div>
+                        <p class="tarjeta__estado" id="tarjeta-estado"></p>
+                    </div>
+                </div>
+                <p class="tarjeta-nota" id="tarjeta-nota">Así se ve tu tarjeta</p>
+            </div>
+
+            <div class="club__acciones">
+                <!-- ===== PANTALLA 1: CONSULTAR ===== -->
+                <div class="club__pantalla" id="pantalla-consultar">
+                    <form class="formulario" id="form-consultar" novalidate>
+                        <label for="consultar-celular">Tu celular</label>
+                        <input id="consultar-celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="315 000 0000" maxlength="16" required>
+                        <p class="formulario__error" id="consultar-error" role="alert"></p>
+                        <button type="submit" class="boton-club"><svg class="icono" aria-hidden="true"><use href="#i-tarjeta"/></svg>Ver mi tarjeta</button>
+                    </form>
+                    <p class="club__cambio">¿Primera vez? <button type="button" class="enlace-boton" data-ir="inscribir">Saca tu tarjeta gratis</button></p>
+                </div>
+
+                <!-- ===== PANTALLA 2: INSCRIBIRSE ===== -->
+                <div class="club__pantalla" id="pantalla-inscribir" hidden>
+                    <form class="formulario" id="form-inscribir" novalidate>
+                        <label for="inscribir-nombre">Tu nombre</label>
+                        <input id="inscribir-nombre" name="nombre" type="text" autocomplete="name" maxlength="60" required>
+
+                        <label for="inscribir-celular">Tu celular (el mismo de WhatsApp)</label>
+                        <input id="inscribir-celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="315 000 0000" maxlength="16" required>
+
+                        <!-- Autorización de datos (Ley 1581 de 2012): sin marcarla no se guarda nada -->
+                        <label class="casilla">
+                            <input type="checkbox" id="inscribir-acepta" required>
+                            <span>Autorizo a S. B. Privé a guardar mi nombre y celular solo para llevar mis sellos. Puedo pedir que los borren cuando quiera. <a href="privacidad.html">Política de privacidad</a></span>
+                        </label>
+
+                        <p class="formulario__error" id="inscribir-error" role="alert"></p>
+                        <button type="submit" class="boton-club"><svg class="icono" aria-hidden="true"><use href="#i-tarjeta"/></svg>Sacar mi tarjeta</button>
+                    </form>
+                    <p class="club__cambio">¿Ya tienes tarjeta? <button type="button" class="enlace-boton" data-ir="consultar">Búscala con tu celular</button></p>
+                </div>
+
+                <!-- ===== PANTALLA 3: YA ENTRÓ (la tarjeta de arriba muestra sus sellos) ===== -->
+                <div class="club__pantalla" id="pantalla-tarjeta" hidden>
+                    <p class="club__ayuda">Cuando pidas por WhatsApp, te ponemos el sello al confirmar el pago.</p>
+                    <!-- Solo con la tarjeta llena (js/fidelidad.js) -->
+                    <a class="boton-club" id="pedir-regalo" href="https://wa.me/573158599499?text=Hola%2C%20complet%C3%A9%20mi%20tarjeta%20del%20Club%20Priv%C3%A9%20y%20quiero%20mi%20decant%20de%20regalo" target="_blank" rel="noopener" hidden><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir mi decant de regalo</a>
+                    <button type="button" class="boton-club boton-club--borde" id="actualizar"><svg class="icono" aria-hidden="true"><use href="#i-actualizar"/></svg>Actualizar mis sellos</button>
+                    <p class="club__cambio"><button type="button" class="enlace-boton" id="salir">No soy yo</button></p>
+                </div>
+
+                <noscript><p>Para ver tu tarjeta, activa JavaScript o pregúntanos por WhatsApp.</p></noscript>
+
+                <!-- Aviso que solo aparece en modo demo (ver js/fidelidad-api.js) -->
+                <p class="aviso-demo" id="aviso-demo" hidden>Demo: los sellos se guardan solo en este navegador</p>
+            </div>
+
+            <!-- ===== CÓMO FUNCIONA ===== -->
+            <ol class="club__pasos">
+                <li><svg class="icono" aria-hidden="true"><use href="#i-tarjeta"/></svg><span><strong>Saca tu tarjeta</strong> con tu nombre y tu celular. Es gratis.</span></li>
+                <li><svg class="icono" aria-hidden="true"><use href="#i-sello"/></svg><span><strong>Cada pedido suma un sello</strong> cuando confirmamos tu pago.</span></li>
+                <li><svg class="icono" aria-hidden="true"><use href="#i-regalo"/></svg><span><strong>Al completar seis</strong>, tu próximo pedido lleva un decant de regalo.</span></li>
+            </ol>
+        </main>
+
+        <footer class="pie">
+            <nav class="pie__nav" aria-label="Navegación del pie de página">
+                <a href="catalogo.html">Catálogo</a>
+                <a href="index.html#envios">Envíos</a>
+                <a href="fidelidad.html" aria-current="page">Club Privé</a>
+                <a href="terminos.html">Términos</a>
+                <a href="privacidad.html">Privacidad</a>
+                <a href="#[URL DE INSTAGRAM]" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="#[URL DE TIKTOK]" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </nav>
+            <!-- Aviso de privacidad (Ley 1581 de 2012): esta página SÍ guarda datos -->
+            <details class="pie__privacidad">
+                <summary>Aviso de privacidad del Club Privé</summary>
+                <p>Para la tarjeta de sellos guardamos tu nombre, tu celular, cuántos sellos tienes y la fecha de cada sello. Los usamos solo para llevar tu tarjeta: no los vendemos ni te enviamos publicidad.</p>
+                <p>Este celular recuerda tu número para abrir tu tarjeta más rápido. Con "No soy yo" se borra.</p>
+                <p>Puedes conocer, actualizar o pedir que borremos tus datos escribiéndonos al WhatsApp 315 859 9499. Más detalles en la <a href="privacidad.html">política de privacidad</a>.</p>
+            </details>
+            <p class="pie__legal">&copy; 2026 S. B. Privé. Alta perfumería, Cali.</p>
+            <p class="pie__credito">Hecho por Esteban Muñoz · <a href="https://estebandev.online/" target="_blank" rel="noopener">Mira mi portafolio</a></p>
+            <!-- Entrada al panel del equipo (panel.html). Discreta a propósito: lo protege el PIN -->
+            <a class="pie__equipo" href="panel.html" rel="nofollow">Equipo Privé</a>
+            <p class="pie__marca" aria-hidden="true">S. B. Privé</p>
+        </footer>
+
+        <a class="barra-whatsapp" href="https://wa.me/573158599499?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20el%20Club%20Priv%C3%A9%3A%20">Escribir por WhatsApp</a>
+    </body>
+    </html>

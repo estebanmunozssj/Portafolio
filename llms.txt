@@ -4,8 +4,9 @@
 
 Datos clave (actualizados el 26 de noviembre de 2026):
 
-- Servicios: página web a la medida (desde $500.000 COP, pago único), mantenimiento mensual (desde $50.000 COP al mes) menú digital con código QR para cafés y restaurantes (se cotiza), y contenido para redes en planes mensuales: Arranque $120.000 (2 reels, 3 publicaciones, 1 carrusel), Crecer $240.000 (4 reels, 6 publicaciones, 2 carruseles, 8 historias) y Pro $450.000 (8 reels, 10 publicaciones, 4 carruseles, 16 historias), o un paquete de prueba desde $50.000 COP (1 reel, 1 publicación y 1 historia).
+- Servicios: página web a la medida (desde $500.000 COP, se paga una sola vez, sin mensualidad), mantenimiento por actualización (desde $50.000 COP cada vez que se necesita un cambio, sin mensualidad) menú digital con código QR para cafés y restaurantes (se cotiza), y contenido para redes en planes mensuales: Arranque $120.000 (2 reels, 3 publicaciones, 1 carrusel), Crecer $240.000 (4 reels, 6 publicaciones, 2 carruseles, 8 historias) y Pro $450.000 (8 reels, 10 publicaciones, 4 carruseles, 16 historias), o un paquete de prueba desde $50.000 COP (1 reel, 1 publicación y 1 historia).
 - Entrega de una página web: una semana o menos.
+- La página web se paga en dos partes: la mitad al aprobar el diseño y la otra mitad antes de publicarla.
 - Formas de pago: transferencia, Nequi, Daviplata o efectivo. Por ahora no recibe pagos con tarjeta.
 - Cómo trabaja: el cliente escribe por WhatsApp, ve el diseño antes de que se programe y recibe la página publicada con dominio propio.
 - Tecnología: HTML, CSS y JavaScript escritos a mano, sin plantillas.
