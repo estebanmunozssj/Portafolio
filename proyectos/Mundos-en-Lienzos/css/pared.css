@@ -1,0 +1,842 @@
+/* =========================================
+   MUNDOS EN LIENZOS - La pared de productos
+   Cada producto es un cuadro colgado de un clavo, con su foco de luz.
+   Al aparecer se balancea y se le prende la luz; al tocarlo se voltea
+   y atrás están las medidas y los precios escritos a mano (js/pared.js).
+   Sigue la idea del pasillo de la portada: es la misma exposición.
+   ========================================= */
+
+
+/* ===== LA PARED ===== */
+/* Pared de pañete crema con textura, luz cálida arriba y un zócalo de madera abajo. */
+
+.pared-seccion {
+    --pared: #F2E2C9;
+    --pared-sombra: #E6D1B1;
+    --madera-clara: #D2A777;
+    --madera: #B98853;
+    --madera-oscura: #8A5F35;
+    --oro-1: #F3DFA2;
+    --oro-2: #C9A55C;
+    --oro-3: #9C7A36;
+    --papel: #FFFCF5;
+}
+
+/* la sección crece con la pared en vez de quedar de una pantalla */
+main > .pared-seccion {
+    height: auto;
+    padding-bottom: var(--esp-8);
+}
+
+.pared-seccion h2 em {
+    font-style: normal;
+}
+
+/* la sección es una columna de alto de pantalla: la pared no se deja encoger */
+.pared {
+    position: relative;
+    flex-shrink: 0;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--esp-7) var(--esp-6) calc(var(--esp-7) + 40px);
+    border-radius: var(--radio-lg);
+    background:
+        radial-gradient(70% 55% at 50% 0%, rgba(255, 250, 238, 0.85), transparent 70%),
+        linear-gradient(180deg, var(--pared), var(--pared-sombra));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -40px 60px -40px rgba(120, 85, 50, 0.18);
+}
+
+/* textura de pañete: un ruido muy suave dibujado con SVG */
+.pared::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='r'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23r)'/></svg>");
+}
+
+/* el zócalo de madera abajo de la pared */
+.pared__zocalo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 30%),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 9px),
+        linear-gradient(180deg, var(--madera-clara), var(--madera));
+    box-shadow: 0 -1px 0 rgba(90, 60, 30, 0.25);
+}
+
+.pared__cuadros {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--esp-7);
+    align-items: start;
+}
+
+
+/* ===== CADA CUADRO COLGADO ===== */
+/* El clavo, la cuerda, la luz y el cuadro van dentro de "colgante",
+   que gira desde el clavo cuando se balancea. */
+
+.colgado {
+    display: block;
+    min-width: 0;
+}
+
+.colgado__colgante {
+    position: relative;
+    width: var(--ancho-cuadro, 100%);
+    margin-inline: auto;
+    padding-top: 48px;
+    isolation: isolate;
+    transform-origin: 50% 6px;
+}
+
+/* alturas y tamaños distintos, como una pared de casa */
+.colgado:nth-child(2) {
+    margin-top: 44px;
+}
+
+.colgado:nth-child(3) {
+    margin-top: 16px;
+}
+
+.colgado:nth-child(4) {
+    margin-top: 56px;
+}
+
+.colgado--retablo {
+    --ancho-cuadro: 94%;
+}
+
+.colgado--funda {
+    --ancho-cuadro: 88%;
+}
+
+/* el clavo de bronce */
+.colgado__clavo {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFF4D6, #C9A55C 45%, #6E5222);
+    box-shadow: 1px 3px 4px rgba(60, 40, 20, 0.35);
+}
+
+/* la cuerda: dos líneas del clavo a las esquinas de arriba del cuadro */
+.colgado__cuerda {
+    position: absolute;
+    top: 6px;
+    left: 20%;
+    right: 20%;
+    height: 44px;
+    background:
+        linear-gradient(to top right, transparent calc(50% - 0.8px), #7C5A3A 50%, transparent calc(50% + 0.8px)) left / 50% 100% no-repeat,
+        linear-gradient(to top left, transparent calc(50% - 0.8px), #7C5A3A 50%, transparent calc(50% + 0.8px)) right / 50% 100% no-repeat;
+    filter: drop-shadow(1px 3px 1px rgba(60, 40, 20, 0.18));
+}
+
+.colgado--redondo .colgado__cuerda {
+    left: 34%;
+    right: 34%;
+}
+
+/* el foco: un charco de luz cálida en la pared, detrás del cuadro */
+.colgado__lampara {
+    position: absolute;
+    top: 10px;
+    left: -35%;
+    right: -35%;
+    height: 115%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(50% 48% at 50% 30%, rgba(255, 232, 180, 0.75), rgba(255, 232, 180, 0.25) 55%, transparent 72%);
+    transition: opacity 1200ms ease 450ms;
+}
+
+/* el aplique de bronce del foco, encima del cuadro */
+.colgado__lampara::after {
+    content: "";
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    width: 22%;
+    height: 7px;
+    transform: translateX(-50%);
+    border-radius: 4px 4px 8px 8px;
+    background: linear-gradient(180deg, var(--oro-1), var(--oro-2) 55%, var(--oro-3));
+    box-shadow: 0 3px 5px rgba(60, 40, 20, 0.3);
+}
+
+.colgado--redondo .colgado__lampara::after {
+    display: none;
+}
+
+
+/* ===== EL CUADRO: FRENTE Y ATRÁS ===== */
+/* El botón voltea el cuadro. --rx y --ry los pone js/pared.js al mover el mouse. */
+
+.colgado__voltear {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    perspective: 1100px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.colgado__voltear:focus-visible {
+    outline: 2px solid var(--lila-3);
+    outline-offset: 8px;
+    border-radius: 6px;
+}
+
+.colgado__cuerpo {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--giro, 0deg)));
+    transition: transform 800ms cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+
+.colgado--redondo .colgado__cuerpo {
+    aspect-ratio: 1;
+}
+
+.colgado.esta-volteado .colgado__cuerpo {
+    --giro: 180deg;
+}
+
+.colgado__cara {
+    position: absolute;
+    inset: 0;
+    display: block;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* la cara que queda de espaldas se esconde a mitad del giro,
+   para que la foto no se trasluzca detrás de la nota */
+.colgado__cara--frente {
+    transform: translateZ(1px);
+    transition: visibility 0s linear 320ms;
+}
+
+.colgado.esta-volteado .colgado__cara--frente {
+    visibility: hidden;
+}
+
+.colgado__cara--atras {
+    visibility: hidden;
+    transition: visibility 0s linear 320ms;
+}
+
+.colgado.esta-volteado .colgado__cara--atras {
+    visibility: visible;
+}
+
+.colgado__cara--frente img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* el brillo del vidrio, que se corre con la inclinación */
+.colgado__cara--frente::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.22) var(--brillo, 46%), transparent 62%);
+}
+
+/* Lienzo: tela templada en bastidor, sin marco, con el canto visible */
+.colgado--lienzo .colgado__cara--frente {
+    border-radius: 2px;
+    box-shadow:
+        1px 1px 0 #E9DCC6,
+        2px 2px 0 #E2D2B8,
+        3px 3px 0 #D9C6A8,
+        4px 4px 0 #D0BB9A,
+        5px 5px 0 #C8B08C,
+        0 30px 40px -18px rgba(70, 45, 20, 0.45),
+        14px 20px 30px -10px rgba(70, 45, 20, 0.25);
+}
+
+.colgado--lienzo .colgado__cara--frente img {
+    border-radius: 2px;
+}
+
+/* Retablo: madera redonda con las vetas en anillos */
+.colgado--retablo .colgado__cara--frente {
+    padding: 7%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 240, 210, 0.35), transparent 55%),
+        repeating-radial-gradient(circle at 48% 52%, var(--madera-clara) 0 3px, var(--madera) 3px 5px, #C59562 5px 8px);
+    box-shadow:
+        inset 0 0 0 1px rgba(90, 60, 30, 0.35),
+        inset 0 -6px 12px rgba(90, 60, 30, 0.25),
+        0 28px 36px -16px rgba(70, 45, 20, 0.5);
+}
+
+.colgado--retablo .colgado__cara--frente img {
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(90, 60, 30, 0.3);
+}
+
+/* Funda: marco dorado delgado y paspartú ancho */
+.colgado--funda .colgado__cara--frente {
+    padding: 6px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, var(--oro-1), var(--oro-2) 35%, var(--oro-1) 60%, var(--oro-3));
+    box-shadow: 0 28px 36px -16px rgba(70, 45, 20, 0.5);
+}
+
+.colgado--funda .colgado__cara--frente img {
+    border: 14px solid var(--papel);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+/* la etiqueta "Ver precios" que invita a tocar el cuadro */
+.colgado__pista {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px 6px 8px;
+    border-radius: 999px;
+    background: rgba(255, 252, 245, 0.92);
+    color: var(--tinta);
+    font: 600 12px/1 var(--letra-texto);
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(43, 44, 79, 0.2);
+}
+
+.colgado__pista::before {
+    content: "↻";
+    font-size: 14px;
+    line-height: 1;
+}
+
+.colgado--redondo .colgado__pista {
+    right: 50%;
+    bottom: 6%;
+    transform: translateX(50%);
+}
+
+/* atrás: el reverso del lienzo, con el bastidor de madera y sus grapas */
+.colgado__cara--atras {
+    display: grid;
+    place-items: center;
+    padding: 9% 7%;
+    transform: rotateY(180deg);
+    border-radius: 2px;
+    background:
+        radial-gradient(circle, #6E6A62 0 1.2px, transparent 1.6px) 4px 0 / 22px 12px repeat-x,
+        radial-gradient(circle, #6E6A62 0 1.2px, transparent 1.6px) 4px 100% / 22px 12px repeat-x,
+        linear-gradient(90deg, var(--madera-clara) 0 12px, transparent 12px calc(100% - 12px), var(--madera-clara) calc(100% - 12px)),
+        linear-gradient(180deg, var(--madera-clara) 0 12px, transparent 12px calc(100% - 12px), var(--madera-clara) calc(100% - 12px)),
+        linear-gradient(90deg, transparent calc(50% - 6px), rgba(205, 165, 118, 0.95) calc(50% - 6px) calc(50% + 6px), transparent 0),
+        repeating-linear-gradient(0deg, rgba(120, 90, 60, 0.05) 0 2px, transparent 2px 4px),
+        repeating-linear-gradient(90deg, rgba(120, 90, 60, 0.04) 0 2px, transparent 2px 4px),
+        #EDE0C9;
+    box-shadow: 0 28px 36px -16px rgba(70, 45, 20, 0.5);
+}
+
+.colgado--redondo .colgado__cara--atras {
+    padding: 16%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 40% 35%, rgba(255, 245, 225, 0.45), transparent 60%),
+        repeating-radial-gradient(circle at 50% 50%, #DDBB8F 0 4px, #D2AC7C 4px 7px);
+}
+
+/* la notica escrita a mano, pegada atrás */
+.nota {
+    display: grid;
+    gap: 5px;
+    width: 100%;
+    padding: 12px 10px 14px;
+    background: var(--papel);
+    color: var(--tinta);
+    text-align: left;
+    transform: rotate(-2deg);
+    box-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.04),
+        0 6px 12px rgba(60, 40, 20, 0.18);
+}
+
+/* el pedacito de cinta de enmascarar que la sostiene */
+.nota::before {
+    content: "";
+    justify-self: center;
+    width: 46px;
+    height: 14px;
+    margin: -20px 0 2px;
+    background: rgba(236, 224, 196, 0.9);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transform: rotate(3deg);
+}
+
+.nota__titulo {
+    font: 700 clamp(22px, 1.9vw, 28px)/1 var(--letra-titulo);
+    text-align: center;
+}
+
+.nota__texto {
+    font: 500 15px/1.25 var(--letra-titulo);
+    color: var(--tinta-suave);
+    text-align: center;
+}
+
+.nota__fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px dashed rgba(43, 44, 79, 0.25);
+    font: 500 clamp(10px, 0.85vw, 12px)/1.2 var(--letra-texto);
+    white-space: nowrap;
+}
+
+.nota__fila b {
+    font: 600 clamp(12px, 1.05vw, 15px)/1 var(--letra-serif);
+    white-space: nowrap;
+}
+
+.nota__firma {
+    margin-top: 2px;
+    font: 500 15px/1.1 var(--letra-titulo);
+    color: var(--lila-texto, #5B5CA0);
+    text-align: center;
+}
+
+.colgado--redondo .nota {
+    transform: rotate(-4deg);
+}
+
+/* el sello de Mundos en Lienzos en la esquina de atrás */
+.colgado__cara .colgado__sello {
+    position: absolute;
+    right: 9%;
+    bottom: 7%;
+    width: 22%;
+    max-width: 44px;
+    height: auto;
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+    transform: rotate(-14deg);
+}
+
+.colgado--redondo .colgado__cara .colgado__sello {
+    display: none;
+}
+
+
+/* ===== EL NICHO DE LA MACETA ===== */
+/* La maceta no va enmarcada: va en un nicho de la pared, con su repisa de madera
+   y el video de la maceta girando adentro. */
+
+.nicho {
+    position: relative;
+    isolation: isolate;
+    width: 92%;
+    margin-inline: auto;
+    padding-top: 48px;
+}
+
+/* luz cálida en la pared, igual que la de los cuadros */
+.nicho__lampara {
+    position: absolute;
+    top: 10px;
+    left: -35%;
+    right: -35%;
+    height: 115%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(50% 48% at 50% 30%, rgba(255, 232, 180, 0.75), rgba(255, 232, 180, 0.25) 55%, transparent 72%);
+    transition: opacity 1200ms ease 450ms;
+}
+
+/* el hueco con el arco arriba, hundido en la pared */
+.nicho__hueco {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4.2;
+    border-radius: 50% 50% 6px 6px / 30% 30% 6px 6px;
+    background: #E3CCAA;
+    box-shadow:
+        0 0 0 7px rgba(255, 250, 240, 0.7),
+        0 0 0 8px rgba(150, 110, 70, 0.18);
+}
+
+.nicho__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* la sombra de adentro, para que se sienta hondo */
+.nicho__hueco::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow:
+        inset 0 18px 26px rgba(70, 45, 20, 0.55),
+        inset 10px 0 18px rgba(70, 45, 20, 0.25),
+        inset -10px 0 18px rgba(70, 45, 20, 0.25);
+}
+
+/* la repisa de madera con sus dos soportes */
+.nicho__repisa {
+    position: relative;
+    display: block;
+    width: 116%;
+    height: 16px;
+    margin: -6px 0 0 -8%;
+    border-radius: 3px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent 35%),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 11px),
+        linear-gradient(180deg, var(--madera-clara), var(--madera));
+    box-shadow: 0 14px 18px -8px rgba(70, 45, 20, 0.5);
+}
+
+.nicho__repisa::before,
+.nicho__repisa::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: 0;
+    height: 0;
+    border-top: 18px solid var(--madera-oscura);
+    border-left: 12px solid transparent;
+}
+
+.nicho__repisa::before {
+    left: 14%;
+}
+
+.nicho__repisa::after {
+    right: 14%;
+    transform: scaleX(-1);
+}
+
+
+/* ===== LA PLACA DE CADA CUADRO ===== */
+/* Como las fichas del pasillo: nombre, precio y el botón para pedir. Siempre a la vista. */
+
+.placa {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    width: min(100%, 230px);
+    margin: 22px auto 0;
+    padding: 14px 14px 12px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #FFFBF4, #FBF3E6);
+    text-align: center;
+    box-shadow:
+        0 0 0 1px rgba(43, 44, 79, 0.06),
+        0 10px 24px -10px rgba(43, 30, 20, 0.35);
+}
+
+.placa::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, var(--lavanda), var(--lila-1));
+}
+
+.placa__nombre {
+    margin: 0;
+    font: 500 18px/1.2 var(--letra-serif);
+    font-style: italic;
+}
+
+.placa__precio {
+    margin: 0;
+    color: var(--tinta-suave);
+    font: 600 14px/1.3 var(--letra-texto);
+    font-variant-numeric: tabular-nums;
+}
+
+.placa__pedir {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    margin-top: 6px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--lavanda);
+    color: var(--tinta);
+    font: 600 14px/1 var(--letra-texto);
+    text-decoration: none;
+    transition: background 200ms ease, transform 200ms ease;
+}
+
+.placa__pedir::after {
+    content: "→";
+    transition: transform 200ms ease;
+}
+
+
+/* ===== MOVIMIENTO ===== */
+/* Solo cuando js/pared.js está listo ("esta-lista"): sin JavaScript todo se ve quieto. */
+
+.pared.esta-lista .colgado:not(.esta-visible) .colgado__colgante {
+    opacity: 0;
+    transform: translateY(-16px) rotate(-6deg);
+}
+
+.pared.esta-lista .colgado:not(.esta-visible) .colgado__lampara {
+    opacity: 0;
+}
+
+.pared.esta-lista .colgado.esta-visible .colgado__colgante {
+    animation: balanceo 1700ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+
+/* cada cuadro llega un poquito después del anterior */
+.pared.esta-lista .colgado:nth-child(2) .colgado__colgante {
+    animation-delay: 120ms;
+}
+
+.pared.esta-lista .colgado:nth-child(3) .colgado__colgante {
+    animation-delay: 240ms;
+}
+
+.pared.esta-lista .colgado:nth-child(4) .colgado__colgante {
+    animation-delay: 360ms;
+}
+
+/* el nicho no se mece: sube despacito y se le prende la luz */
+.pared.esta-lista .colgado--nicho:not(.esta-visible) .nicho {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+.pared.esta-lista .colgado--nicho:not(.esta-visible) .nicho__lampara {
+    opacity: 0;
+}
+
+.pared.esta-lista .colgado--nicho .nicho {
+    transition: opacity 900ms ease 240ms, transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+}
+
+/* el cuadro se cuelga y se mece como un péndulo hasta quedar quieto */
+@keyframes balanceo {
+    0% {
+        opacity: 0;
+        transform: translateY(-16px) rotate(-6deg);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translateY(0) rotate(4deg);
+    }
+
+    50% {
+        transform: rotate(-2.2deg);
+    }
+
+    72% {
+        transform: rotate(1deg);
+    }
+
+    88% {
+        transform: rotate(-0.4deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(0);
+    }
+}
+
+/* la etiqueta "Ver precios" late una vez para que se note */
+.pared.esta-lista .colgado.esta-visible .colgado__pista {
+    animation: latido 900ms ease 1700ms both;
+}
+
+@keyframes latido {
+    0%,
+    100% {
+        scale: 1;
+    }
+
+    40% {
+        scale: 1.12;
+    }
+}
+
+/* al voltear, la etiqueta se esconde */
+.colgado.esta-volteado .colgado__pista {
+    opacity: 0;
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .colgado__voltear:hover .colgado__cuerpo {
+        transition-duration: 300ms;
+    }
+
+    .placa__pedir:hover {
+        background: var(--lila-1);
+    }
+
+    .placa__pedir:hover::after {
+        transform: translateX(3px);
+    }
+}
+
+/* Tablet: dos cuadros por fila */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .pared {
+        padding: var(--esp-6) var(--esp-7) calc(var(--esp-7) + 18px);
+    }
+
+    .pared__cuadros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--esp-6) var(--esp-8);
+    }
+
+    .colgado:nth-child(n) {
+        margin-top: 0;
+    }
+
+    .colgado:nth-child(even) {
+        margin-top: 48px;
+    }
+}
+
+/* Celular: un cuadro grande por fila, en zigzag como en una escalera */
+@media (max-width: 639px) {
+    /* la pared llega de borde a borde y baja directo a la sección de Navidad */
+    main > .pared-seccion {
+        padding-bottom: 0;
+    }
+
+    .pared {
+        margin-inline: calc(-1 * var(--margen));
+        padding: var(--esp-6) var(--margen) calc(var(--esp-7) + 14px);
+        border-radius: 0;
+    }
+
+    .pared__zocalo {
+        height: 14px;
+    }
+
+    .pared__cuadros {
+        grid-template-columns: 1fr;
+        gap: var(--esp-6);
+    }
+
+    .colgado:nth-child(n) {
+        width: 66%;
+        margin-top: 0;
+        justify-self: start;
+    }
+
+    .colgado:nth-child(even) {
+        justify-self: end;
+    }
+
+    .colgado--redondo:nth-child(n) {
+        width: 60%;
+    }
+
+    .nota__titulo {
+        font-size: 28px;
+    }
+
+    .nota__fila {
+        font-size: 14px;
+    }
+
+    .nota__fila b {
+        font-size: 17px;
+    }
+
+    .nota__firma,
+    .nota__texto {
+        font-size: 17px;
+    }
+
+    .colgado__pista {
+        font-size: 13px;
+    }
+
+    /* en los redondos la nota tiene menos espacio: letra un poco más pequeña */
+    .colgado--redondo .colgado__cara--atras {
+        padding: 14% 3%;
+    }
+
+    .colgado--redondo .nota__fila {
+        font-size: 12px;
+    }
+
+    .colgado--redondo .nota__fila b {
+        font-size: 14px;
+    }
+
+    .colgado--redondo .nota__titulo {
+        font-size: 24px;
+    }
+}
+
+/* Si la persona pidió menos movimiento: nada se mece y el cuadro se voltea sin giro */
+@media (prefers-reduced-motion: reduce) {
+    .pared.esta-lista .colgado .colgado__colgante,
+    .pared.esta-lista .colgado.esta-visible .colgado__colgante {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .pared.esta-lista .colgado .colgado__lampara {
+        opacity: 1;
+        transition: none;
+    }
+
+    .colgado__cuerpo,
+    .pared.esta-lista .colgado.esta-visible .colgado__pista {
+        transition: none;
+        animation: none;
+    }
+}

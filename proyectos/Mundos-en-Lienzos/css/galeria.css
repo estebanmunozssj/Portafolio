@@ -1,0 +1,446 @@
+/* =========================================
+   MUNDOS EN LIENZOS - Retratos que ya están en su casa
+   La galería por tipo (js/galeria.js): cada tipo es un carrusel que se mueve
+   solo y despacio (js/carrusel-galeria.js). Al tocar una foto se abre el visor (js/visor.js).
+   ========================================= */
+
+
+/* ===== LA SECCIÓN ===== */
+
+main > #trabajos {
+    height: auto;
+    min-height: 0;
+    align-content: start;
+}
+
+#trabajos h2 em {
+    font-style: normal;
+}
+
+
+/* ===== LOS BOTONES DE TIPO ===== */
+/* Sin JavaScript no se ven y se muestran todos los grupos. */
+
+.galeria__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    margin-bottom: var(--esp-6);
+}
+
+.galeria__filtros[hidden] {
+    display: none;
+}
+
+.galeria__filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px 0 var(--esp-5);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: 999px;
+    background: var(--fondo);
+    color: var(--tinta);
+    font: 500 var(--txt-pequeno)/1 var(--letra-texto);
+    cursor: pointer;
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+/* el numerito de cuántos trabajos hay */
+.galeria__cuenta {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--lavanda) 35%, var(--fondo));
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.galeria__filtro[aria-pressed="true"] {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--fondo);
+}
+
+.galeria__filtro[aria-pressed="true"] .galeria__cuenta {
+    background: var(--lavanda);
+    color: var(--tinta);
+}
+
+.galeria__grupo {
+    scroll-margin-top: calc(44px + var(--esp-6));
+}
+
+.galeria__grupo + .galeria__grupo {
+    margin-top: var(--esp-7);
+}
+
+.galeria--filtrada .galeria__grupo + .galeria__grupo {
+    margin-top: 0;
+}
+
+.galeria__grupo[hidden] {
+    display: none;
+}
+
+.galeria__titulo {
+    margin: 0 0 var(--esp-4);
+    font-family: var(--letra-serif);
+    font-size: var(--txt-tarjeta);
+    font-weight: 500;
+}
+
+.galeria__titulo .suave {
+    margin-left: var(--esp-2);
+    font-family: var(--letra-texto);
+    font-size: var(--txt-pequeno);
+}
+
+
+/* ===== EL CARRUSEL ===== */
+/* Cada tipo es una fila de fotos que se mueve sola y despacio (js/carrusel-galeria.js).
+   Todas las fotos tienen la misma altura y conservan su forma. Se puede deslizar
+   con el dedo o arrastrar con el mouse. Sin JavaScript queda una fila que se corre de lado. */
+
+.galeria__grupo {
+    position: relative;
+}
+
+.muro {
+    --alto-fila: 380px;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 6px 0 22px;
+    margin-inline: calc(-1 * var(--margen));
+    padding-inline: var(--margen);
+    scrollbar-width: none;
+    cursor: grab;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.muro::-webkit-scrollbar {
+    display: none;
+}
+
+.muro.esta-arrastrando {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.muro__item {
+    position: relative;
+    flex: none;
+    display: block;
+    height: var(--alto-fila);
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--superficie);
+    box-shadow: 0 12px 24px -16px rgba(43, 30, 20, 0.55);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+}
+
+.muro .cuadro__imagen {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+}
+
+/* la altura manda y el ancho sale de la forma de la foto (width y height del HTML) */
+.muro .cuadro__imagen > img {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    -webkit-user-drag: none;
+}
+
+/* los videos verticales */
+.muro .muro__item--video .cuadro__imagen {
+    aspect-ratio: 9 / 16;
+}
+
+.muro .cuadro__imagen > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* las flechas del carrusel, solo en computador */
+.carrusel__flecha {
+    position: absolute;
+    top: calc(50% + 10px);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 252, 245, 0.95);
+    color: var(--tinta);
+    box-shadow: 0 8px 20px -6px rgba(43, 44, 79, 0.35);
+    cursor: pointer;
+    transition: transform 200ms ease;
+}
+
+.carrusel__flecha svg {
+    width: 20px;
+    height: 20px;
+}
+
+.carrusel__flecha--antes {
+    left: -12px;
+}
+
+.carrusel__flecha--despues {
+    right: -12px;
+}
+
+/* la lupita que aparece encima, para que se note que se abre */
+a.muro__item::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6' fill='none' stroke='%232B2C4F' stroke-width='2'/><path d='M15 15l5 5M10.5 8v5M8 10.5h5' stroke='%232B2C4F' stroke-width='2' stroke-linecap='round'/></svg>") center / 18px no-repeat,
+        rgba(255, 252, 245, 0.92);
+    box-shadow: 0 4px 10px rgba(43, 44, 79, 0.2);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .galeria__filtro:hover {
+        border-color: var(--tinta);
+    }
+
+    a.muro__item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 30px -16px rgba(43, 30, 20, 0.55);
+    }
+
+    a.muro__item:hover::after {
+        opacity: 1;
+        transform: none;
+    }
+
+    .carrusel__flecha:hover {
+        transform: scale(1.06);
+    }
+}
+
+/* Sin mouse no hacen falta las flechas: se desliza con el dedo */
+@media (hover: none), (max-width: 639px) {
+    .carrusel__flecha {
+        display: none;
+    }
+}
+
+/* En el celular la lupita se ve siempre, porque no hay "pasar el mouse" */
+@media (hover: none) {
+    a.muro__item::after {
+        width: 28px;
+        height: 28px;
+        right: 8px;
+        bottom: 8px;
+        background-size: 15px, auto;
+        opacity: 0.9;
+        transform: none;
+    }
+}
+
+
+/* ===== EL VISOR ===== */
+/* La foto grande sobre un fondo oscuro, con anterior, siguiente y "Pedir uno así". */
+
+.visor {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: var(--esp-6) var(--esp-8);
+    border: 0;
+    background: transparent;
+    color: var(--fondo);
+}
+
+.visor[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    justify-items: center;
+    gap: var(--esp-4);
+    animation: aparecer-visor 260ms ease;
+}
+
+.visor::backdrop {
+    background: rgba(24, 25, 46, 0.92);
+    backdrop-filter: blur(6px);
+}
+
+@keyframes aparecer-visor {
+    from {
+        opacity: 0;
+    }
+}
+
+.visor__marco {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: var(--esp-3);
+    min-height: 0;
+    margin: 0;
+}
+
+.visor__foto {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+    touch-action: pan-y;
+    user-select: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.visor__foto.esta-cambiando {
+    opacity: 0;
+    transform: scale(0.97);
+}
+
+.visor__texto {
+    max-width: 60ch;
+    color: rgba(255, 242, 224, 0.85);
+    font-size: var(--txt-pequeno);
+    text-align: center;
+}
+
+.visor__cuenta {
+    margin: 0;
+    color: rgba(255, 242, 224, 0.6);
+    font: 600 13px/1 var(--letra-texto);
+    font-variant-numeric: tabular-nums;
+}
+
+.visor__boton {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 242, 224, 0.12);
+    color: var(--fondo);
+    cursor: pointer;
+    transition: background 200ms ease;
+}
+
+.visor__boton svg {
+    width: 20px;
+    height: 20px;
+}
+
+.visor__boton--cerrar {
+    top: var(--esp-4);
+    right: var(--esp-4);
+}
+
+.visor__boton--antes,
+.visor__boton--despues {
+    top: 50%;
+    margin-top: -24px;
+}
+
+.visor__boton--antes {
+    left: var(--esp-4);
+}
+
+.visor__boton--despues {
+    right: var(--esp-4);
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .visor__boton:hover {
+        background: rgba(255, 242, 224, 0.25);
+    }
+}
+
+/* Tablet */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .muro {
+        --alto-fila: 320px;
+    }
+}
+
+/* Celular: fotos un poco más bajitas, botones de tipo en una fila que se corre
+   de lado y en el visor las flechas van abajo para el pulgar */
+@media (max-width: 639px) {
+    .muro {
+        --alto-fila: 260px;
+        gap: 10px;
+    }
+
+    .muro__item {
+        border-radius: 12px;
+    }
+
+    .galeria__filtros {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: calc(-1 * var(--margen));
+        padding-inline: var(--margen);
+        scrollbar-width: none;
+    }
+
+    .galeria__filtros::-webkit-scrollbar {
+        display: none;
+    }
+
+    .galeria__filtro {
+        flex: none;
+    }
+
+    .visor {
+        padding: 64px var(--esp-4) 96px;
+    }
+
+    .visor__boton--antes,
+    .visor__boton--despues {
+        top: auto;
+        bottom: var(--esp-4);
+        margin-top: 0;
+    }
+}
+
+/* Si la persona pidió menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .muro__item,
+    .visor__foto,
+    .visor[open] {
+        transition: none;
+        animation: none;
+    }
+}

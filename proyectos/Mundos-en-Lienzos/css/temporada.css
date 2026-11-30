@@ -1,0 +1,504 @@
+/* =========================================
+   MUNDOS EN LIENZOS - Temporada de Navidad
+   Una noche azul con nieve y una guirnalda de luces; de ella cuelgan
+   los adornos pintados, que se mecen despacito.
+   js/temporada.js la muestra solo en temporada y cuenta los días.
+   ========================================= */
+
+
+/* ===== LA NOCHE ===== */
+/* Fondo azul de noche con un brillo cálido abajo, como la luz de una casa. */
+
+.temporada {
+    --noche: #1E2140;
+    --noche-2: #2B2C4F;
+    --crema: #FFF2E0;
+    --oro-1: #F6E3A8;
+    --oro-2: #D2AE5E;
+    --oro-3: #9C7A36;
+    --rojo: #C9384A;
+    --verde: #5C9A6B;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--crema);
+    background:
+        radial-gradient(60% 50% at 80% 100%, rgba(255, 190, 120, 0.18), transparent 70%),
+        radial-gradient(50% 40% at 10% 0%, rgba(162, 170, 219, 0.18), transparent 70%),
+        linear-gradient(180deg, var(--noche), var(--noche-2));
+}
+
+/* fuera de temporada js/temporada.js le pone "hidden" */
+.temporada[hidden] {
+    display: none;
+}
+
+/* no ocupa una pantalla entera: mide lo que mide su contenido */
+main > #navidad {
+    height: auto;
+    min-height: 0;
+    align-content: start;
+}
+
+/* la regla general deja las envolturas en columna; esta la vuelve rejilla de dos */
+main > .temporada > .envoltura.temporada__contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--esp-7);
+    align-content: start;
+    align-items: start;
+}
+
+
+/* ===== LA NIEVE ===== */
+/* Dos capas de copitos regados al azar dentro de un cuadro de 320 px,
+   que bajan a distinta velocidad. */
+
+.temporada__nieve,
+.temporada__nieve::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.85) 0 1.8px, transparent 2.3px),
+        radial-gradient(circle at 37% 4%, rgba(255, 255, 255, 0.5) 0 1.2px, transparent 1.7px),
+        radial-gradient(circle at 71% 22%, rgba(255, 255, 255, 0.7) 0 2.2px, transparent 2.7px),
+        radial-gradient(circle at 92% 47%, rgba(255, 255, 255, 0.45) 0 1.3px, transparent 1.8px),
+        radial-gradient(circle at 21% 58%, rgba(255, 255, 255, 0.6) 0 1.5px, transparent 2px),
+        radial-gradient(circle at 54% 71%, rgba(255, 255, 255, 0.8) 0 1.9px, transparent 2.4px),
+        radial-gradient(circle at 83% 89%, rgba(255, 255, 255, 0.5) 0 1.1px, transparent 1.6px),
+        radial-gradient(circle at 4% 93%, rgba(255, 255, 255, 0.65) 0 1.6px, transparent 2.1px);
+    background-size: 320px 320px;
+    animation: nevar 30s linear infinite;
+}
+
+.temporada__nieve::after {
+    content: "";
+    opacity: 0.55;
+    background-size: 210px 230px;
+    background-position: 90px 40px;
+    animation-duration: 46s;
+}
+
+@keyframes nevar {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 60px 960px;
+    }
+}
+
+
+/* ===== LA GUIRNALDA DE LUCES ===== */
+/* Un cable que cae en curva y bombillos de colores que titilan. */
+
+.temporada__luces {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0 2%;
+    list-style: none;
+    pointer-events: none;
+}
+
+/* el cable: un óvalo muy ancho del que solo se ve la curva de abajo */
+.temporada__luces::before {
+    content: "";
+    position: absolute;
+    top: -46px;
+    left: -2%;
+    right: -2%;
+    height: 80px;
+    border-bottom: 2px solid #3E5A3A;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.temporada__luces li {
+    position: relative;
+    width: 10px;
+    height: 16px;
+    margin-top: calc(26px + var(--caida, 0px));
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    background: var(--foco, var(--oro-1));
+    box-shadow: 0 0 12px 3px var(--foco, var(--oro-1));
+    animation: titilar 2.6s ease-in-out infinite;
+}
+
+/* el portabombillo verde de cada luz */
+.temporada__luces li::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: #3E5A3A;
+}
+
+/* la curva del cable: las del centro cuelgan más */
+.temporada__luces li:nth-child(1),
+.temporada__luces li:nth-child(16) {
+    --caida: -18px;
+}
+
+.temporada__luces li:nth-child(2),
+.temporada__luces li:nth-child(15) {
+    --caida: -10px;
+}
+
+.temporada__luces li:nth-child(3),
+.temporada__luces li:nth-child(14) {
+    --caida: -4px;
+}
+
+.temporada__luces li:nth-child(4),
+.temporada__luces li:nth-child(13) {
+    --caida: 2px;
+}
+
+.temporada__luces li:nth-child(5),
+.temporada__luces li:nth-child(12) {
+    --caida: 6px;
+}
+
+.temporada__luces li:nth-child(6),
+.temporada__luces li:nth-child(11) {
+    --caida: 9px;
+}
+
+.temporada__luces li:nth-child(n+7):nth-child(-n+10) {
+    --caida: 11px;
+}
+
+/* los colores se repiten de cuatro en cuatro */
+.temporada__luces li:nth-child(4n+1) {
+    --foco: #FFD27A;
+}
+
+.temporada__luces li:nth-child(4n+2) {
+    --foco: #FF8A8A;
+    animation-delay: 0.6s;
+}
+
+.temporada__luces li:nth-child(4n+3) {
+    --foco: #9FE0B0;
+    animation-delay: 1.2s;
+}
+
+.temporada__luces li:nth-child(4n) {
+    --foco: #B9C2F2;
+    animation-delay: 1.8s;
+}
+
+@keyframes titilar {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 4px 1px var(--foco, var(--oro-1));
+    }
+}
+
+
+/* ===== EL TEXTO ===== */
+
+.temporada__texto {
+    display: grid;
+    gap: var(--esp-4);
+    justify-items: start;
+    padding-top: var(--esp-6);
+}
+
+.temporada__etiqueta {
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(246, 227, 168, 0.45);
+    border-radius: 999px;
+    color: var(--oro-1);
+    font: 600 12px/1 var(--letra-texto);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.temporada h2 {
+    margin: 0;
+    color: var(--crema);
+}
+
+.temporada h2 em {
+    font-style: normal;
+    color: var(--oro-1);
+}
+
+.temporada__texto > p:not([class]) {
+    margin: 0;
+    max-width: 44ch;
+    color: rgba(255, 242, 224, 0.82);
+    font-size: var(--txt-resumen);
+    line-height: 1.5;
+}
+
+.temporada__precio {
+    display: flex;
+    align-items: baseline;
+    gap: var(--esp-3);
+    margin: var(--esp-2) 0 0;
+}
+
+.temporada__precio b {
+    color: var(--oro-1);
+    font: 600 clamp(34px, 3.4vw, 46px)/1 var(--letra-serif);
+}
+
+.temporada__precio span {
+    color: rgba(255, 242, 224, 0.75);
+}
+
+.temporada__aviso {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    max-width: 44ch;
+    padding: var(--esp-3) var(--esp-4);
+    border-left: 3px solid var(--rojo);
+    border-radius: 0 8px 8px 0;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 242, 224, 0.82);
+    font-size: var(--txt-pequeno);
+}
+
+.temporada__cuenta {
+    color: var(--crema);
+    font: 600 16px/1.3 var(--letra-texto);
+}
+
+.temporada__cuenta:empty {
+    display: none;
+}
+
+.temporada__cuenta b {
+    color: var(--oro-1);
+    font-family: var(--letra-serif);
+    font-size: 22px;
+}
+
+.temporada__boton {
+    margin-top: var(--esp-2);
+    border-color: transparent;
+    background: linear-gradient(180deg, var(--oro-1), var(--oro-2));
+    color: var(--noche);
+    font-weight: 600;
+    box-shadow: 0 10px 24px -8px rgba(246, 227, 168, 0.45);
+}
+
+
+/* ===== LOS ADORNOS COLGADOS ===== */
+/* Cada adorno cuelga de la guirnalda con un hilo de distinto largo y se mece. */
+
+.temporada__adornos {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin: calc(-1 * var(--relleno-arriba) + 30px) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.adorno {
+    --hilo: 80px;
+    --tam: 20%;
+    position: relative;
+    flex: 0 0 var(--tam);
+    display: grid;
+    justify-items: center;
+    transform-origin: 50% 0;
+    animation: mecerse 5s ease-in-out infinite alternate;
+}
+
+.adorno--1 {
+    --hilo: 70px;
+    --tam: 20%;
+}
+
+.adorno--2 {
+    --hilo: 150px;
+    --tam: 26%;
+    animation-duration: 6.2s;
+    animation-delay: -2s;
+}
+
+.adorno--3 {
+    --hilo: 40px;
+    --tam: 17%;
+    animation-duration: 4.4s;
+    animation-delay: -1s;
+}
+
+.adorno--4 {
+    --hilo: 190px;
+    --tam: 21%;
+    animation-duration: 5.6s;
+    animation-delay: -3s;
+}
+
+.adorno--5 {
+    --hilo: 100px;
+    --tam: 15%;
+    animation-duration: 4.8s;
+    animation-delay: -0.5s;
+}
+
+/* el hilo dorado */
+.adorno__hilo {
+    display: block;
+    width: 1.5px;
+    height: var(--hilo);
+    background: linear-gradient(180deg, rgba(246, 227, 168, 0.2), var(--oro-1));
+}
+
+/* la bola con la foto, su brillo y la tapita dorada */
+.adorno__bola {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    margin-top: 12px;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 2px rgba(246, 227, 168, 0.35),
+        0 18px 40px -10px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(255, 210, 140, 0.18);
+}
+
+.adorno__bola img,
+.adorno__bola video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.adorno__bola::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(26% 20% at 32% 24%, rgba(255, 255, 255, 0.6), transparent 70%),
+        radial-gradient(circle at 50% 50%, transparent 60%, rgba(10, 12, 30, 0.45));
+}
+
+.adorno__bola::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    z-index: 1;
+    width: 20%;
+    height: 15px;
+    transform: translateX(-50%);
+    border-radius: 3px 3px 2px 2px;
+    background: repeating-linear-gradient(90deg, var(--oro-3) 0 2px, var(--oro-1) 2px 5px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes mecerse {
+    from {
+        transform: rotate(-3deg);
+    }
+
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+/* Tablet */
+@media (min-width: 640px) and (max-width: 1023px) {
+    main > .temporada > .envoltura.temporada__contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .temporada__adornos {
+        order: -1;
+    }
+
+    .adorno--4 {
+        --hilo: 120px;
+    }
+}
+
+/* Celular: los adornos arriba, colgando de la guirnalda, y el texto debajo */
+@media (max-width: 639px) {
+    main > .temporada > .envoltura.temporada__contenido {
+        grid-template-columns: 1fr;
+        gap: var(--esp-5);
+    }
+
+    .temporada__adornos {
+        order: -1;
+        justify-content: space-between;
+        margin-inline: -4px;
+    }
+
+    .adorno--1 {
+        --hilo: 40px;
+        --tam: 24%;
+    }
+
+    .adorno--2 {
+        --hilo: 90px;
+        --tam: 30%;
+    }
+
+    .adorno--3 {
+        --hilo: 20px;
+        --tam: 20%;
+    }
+
+    .adorno--4 {
+        --hilo: 70px;
+        --tam: 24%;
+    }
+
+    .adorno--5 {
+        display: none;
+    }
+
+    .temporada__texto {
+        padding-top: 0;
+    }
+
+    .temporada__luces li:nth-child(n+11) {
+        display: none;
+    }
+
+    .temporada__luces li:nth-child(n+6):nth-child(-n+8) {
+        --caida: 11px;
+    }
+}
+
+/* Si la persona pidió menos movimiento: sin nieve que cae, sin luces que titilan
+   y los adornos quietos */
+@media (prefers-reduced-motion: reduce) {
+    .temporada__nieve,
+    .temporada__nieve::after,
+    .temporada__luces li,
+    .adorno {
+        animation: none;
+    }
+}

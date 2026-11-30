@@ -24,6 +24,12 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..700&family=Dancing+Script:wght@500..700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/pasillo.css">
+<link rel="stylesheet" href="css/pared.css">
+<link rel="stylesheet" href="css/temporada.css">
+<link rel="stylesheet" href="css/medidor.css">
+<link rel="stylesheet" href="css/progreso.css">
+<link rel="stylesheet" href="css/vitrina.css">
+<link rel="stylesheet" href="css/galeria.css">
 <script src="js/entrada.js"></script>
 <script type="application/ld+json">
 {
@@ -55,9 +61,9 @@
             <div class="menu-columna ocupa-3">
               <p class="t-etiqueta">Dónde lo pinto</p>
               <a href="#trabajos">Galería<span>Trabajos ya entregados</span></a>
-              <a href="#productos">Lienzos y retablos<span>En tela o en madera</span></a>
-              <a href="#productos">Macetas<span>Pintadas alrededor</span></a>
-              <a href="#productos">Fundas<span>Para llevarlo contigo</span></a>
+              <a href="#galeria-retablos">Lienzos y retablos<span>En tela o en madera</span></a>
+              <a href="#macetas-fundas">Macetas<span>Pintadas alrededor</span></a>
+              <a href="#macetas-fundas">Fundas<span>Para llevarlo contigo</span></a>
             </div>
             <div class="menu-columna ocupa-3">
               <p class="t-etiqueta">Antes de pedir</p>
@@ -65,7 +71,7 @@
               <a href="#fotos">Qué foto mandar<span>Cuatro consejos rápidos</span></a>
               <a href="#preguntas">Preguntas<span>Precio, envíos y encargos</span></a>
             </div>
-            <a class="menu-tarjeta ocupa-3 inicia-10" href="#trabajos">
+            <a class="menu-tarjeta ocupa-3 inicia-10" href="#navidad">
               <div class="panel"><img class="marco__img" src="img/adorno-vino-800.avif" alt="Adorno de Navidad redondo color vino con un perro blanco y negro, copos de nieve y moños"></div>
               <span class="t-tarjeta">Adornos de Navidad</span>
               <span class="t-pequeno suave">Para colgar en el árbol</span>
@@ -109,137 +115,589 @@
     <ul class="solo-lector" id="lista-obras"></ul>
   </section>
 
-  <section class="seccion" id="productos" aria-labelledby="productos-titulo">
+  <!-- productos "La pared": cada producto es un cuadro colgado; al tocarlo se voltea y atrás
+       están las medidas y los precios escritos a mano. La maceta va en un nicho con repisa
+       (css/pared.css + js/pared.js) -->
+  <section class="seccion pared-seccion" id="productos" aria-labelledby="productos-titulo">
     <div class="envoltura">
       <div class="seccion-titulo">
-        <h2 id="productos-titulo">Elige dónde quieres verlo. <span class="suave">Pinto lo que me pidas, y otros diseños los cotizo según tu idea.</span></h2>
+        <h2 id="productos-titulo" data-trazo>Elige dónde quieres <em>verlo</em></h2>
+        <p>Pinto lo que me pidas, y otros diseños los cotizo según tu idea. Toca un cuadro para ver las medidas y los precios por detrás.</p>
       </div>
-      <div class="rejilla">
-        <a class="cuadro ocupa-3 cuadro--cuadrado" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20en%20lienzo">
-          <div class="cuadro__imagen"><img src="img/linda-800.avif" alt="Retrato de Linda, una gata de ojos verdes sobre fondo verde oliva, firmado D. Ortega" width="800" height="1067" loading="lazy"></div>
-          <div class="cuadro__titulo"><h3>Lienzos y retablos</h3></div>
-          <p>En tela o en madera, para la pared, con el nombre escrito si lo quieres. Desde $55.000.</p>
-          <span class="enlace cuadro__llamado">Pedir un lienzo</span>
-        </a>
-        <a class="cuadro ocupa-3 cuadro--cuadrado" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20maceta%20pintada">
-          <div class="cuadro__imagen"><img src="img/marco-2.svg" alt="Maceta de cerámica pintada con un perro negro" loading="lazy"></div>
-          <div class="cuadro__titulo"><h3>Macetas pintadas</h3></div>
-          <p>Tu mascota, tu casa o un paisaje alrededor de la maceta.</p>
-          <span class="enlace cuadro__llamado">Pedir una maceta</span>
-        </a>
-        <a class="cuadro ocupa-3 cuadro--cuadrado" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20funda%20pintada">
-          <div class="cuadro__imagen"><img src="img/funda-whanda-800.avif" alt="Funda de celular negra pintada con Whanda, una bull terrier blanca con collar rosado, y su nombre en dorado" width="600" height="800" loading="lazy"></div>
-          <div class="cuadro__titulo"><h3>Fundas de celular</h3></div>
-          <p>A quien más quieres, contigo todo el día. Con una mascota, $80.000.</p>
-          <span class="enlace cuadro__llamado">Pedir una funda</span>
-        </a>
-        <a class="cuadro ocupa-3 cuadro--cuadrado" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20pintado">
-          <div class="cuadro__imagen"><img src="img/adornos-gatos-par-800.avif" alt="Dos adornos de Navidad redondos con un gato naranja y un gato siamés pintados, con girasol, bolitas rojas y hoja de fieltro" width="800" height="800" loading="lazy"></div>
-          <div class="cuadro__titulo"><h3>Adornos de Navidad</h3></div>
-          <p>Lo cuelgas en el árbol y vuelve a salir cada diciembre. $25.000 cada uno.</p>
-          <span class="enlace cuadro__llamado">Pedir un adorno</span>
-        </a>
+      <div class="pared">
+        <ul class="pared__cuadros">
+          <li class="colgado colgado--lienzo">
+            <div class="colgado__colgante">
+              <span class="colgado__clavo" aria-hidden="true"></span>
+              <span class="colgado__cuerda" aria-hidden="true"></span>
+              <span class="colgado__lampara" aria-hidden="true"></span>
+              <button class="colgado__voltear" type="button" aria-pressed="false" aria-label="Ver medidas y precios de los lienzos">
+                <span class="colgado__cuerpo">
+                  <span class="colgado__cara colgado__cara--frente">
+                    <img src="img/lienzo-kira-800.avif" alt="Lienzo de Kira, una chihuahua con aureola rodeada de flores" width="800" height="954" loading="lazy">
+                    <span class="colgado__pista" aria-hidden="true">Ver precios</span>
+                  </span>
+                  <span class="colgado__cara colgado__cara--atras">
+                    <span class="nota">
+                      <span class="nota__titulo">Lienzos</span>
+                      <span class="nota__fila"><span>12,7 × 17,8 cm</span><b>$55.000</b></span>
+                      <span class="nota__fila"><span>23 × 30 cm</span><b>$70.000</b></span>
+                      <span class="nota__fila"><span>30,5 × 30,5 cm</span><b>$100.000</b></span>
+                      <span class="nota__firma">con el nombre, si lo quieres</span>
+                    </span>
+                    <img class="colgado__sello" src="img/logo-96.png" alt="" width="48" height="48" loading="lazy">
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="placa">
+              <h3 class="placa__nombre">Lienzos</h3>
+              <p class="placa__precio">Desde $55.000</p>
+              <a class="placa__pedir" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20en%20lienzo">Pedir el mío</a>
+            </div>
+          </li>
+          <li class="colgado colgado--redondo colgado--retablo">
+            <div class="colgado__colgante">
+              <span class="colgado__clavo" aria-hidden="true"></span>
+              <span class="colgado__cuerda" aria-hidden="true"></span>
+              <span class="colgado__lampara" aria-hidden="true"></span>
+              <button class="colgado__voltear" type="button" aria-pressed="false" aria-label="Ver medidas y precios de los retablos">
+                <span class="colgado__cuerpo">
+                  <span class="colgado__cara colgado__cara--frente">
+                    <img src="img/retablo-perrito-flores-800.avif" alt="Retablo redondo de madera con un perrito café entre flores amarillas" width="800" height="1072" loading="lazy">
+                    <span class="colgado__pista" aria-hidden="true">Ver precios</span>
+                  </span>
+                  <span class="colgado__cara colgado__cara--atras">
+                    <span class="nota">
+                      <span class="nota__titulo">Retablos</span>
+                      <span class="nota__fila"><span>19 × 19 cm</span><b>$55.000</b></span>
+                      <span class="nota__fila"><span>25 × 25 cm</span><b>$65.000</b></span>
+                      <span class="nota__fila"><span>35 × 40 cm</span><b>$120.000</b></span>
+                      <span class="nota__firma">redondos, con resina</span>
+                    </span>
+                    <img class="colgado__sello" src="img/logo-96.png" alt="" width="48" height="48" loading="lazy">
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="placa">
+              <h3 class="placa__nombre">Retablos de madera</h3>
+              <p class="placa__precio">Desde $55.000</p>
+              <a class="placa__pedir" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20de%20madera">Pedir el mío</a>
+            </div>
+          </li>
+          <li class="colgado colgado--nicho">
+            <div class="nicho">
+              <span class="nicho__lampara" aria-hidden="true"></span>
+              <div class="nicho__hueco">
+                <video class="nicho__video" src="video/video-maceta.mp4" poster="img/video-maceta-portada.avif" muted loop playsinline preload="none" aria-label="Video de la maceta del perro negro girando en la mano, con corazones dorados alrededor" data-video></video>
+              </div>
+              <span class="nicho__repisa" aria-hidden="true"></span>
+            </div>
+            <div class="placa">
+              <h3 class="placa__nombre">Macetas</h3>
+              <p class="placa__precio">Desde $67.000</p>
+              <a class="placa__pedir" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20maceta%20pintada">Pedir la mía</a>
+            </div>
+          </li>
+          <li class="colgado colgado--funda">
+            <div class="colgado__colgante">
+              <span class="colgado__clavo" aria-hidden="true"></span>
+              <span class="colgado__cuerda" aria-hidden="true"></span>
+              <span class="colgado__lampara" aria-hidden="true"></span>
+              <button class="colgado__voltear" type="button" aria-pressed="false" aria-label="Ver precios de las fundas">
+                <span class="colgado__cuerpo">
+                  <span class="colgado__cara colgado__cara--frente">
+                    <img src="img/funda-whanda-800.avif" alt="Funda de celular negra pintada con Whanda, una bull terrier blanca, y su nombre en dorado" width="600" height="800" loading="lazy">
+                    <span class="colgado__pista" aria-hidden="true">Ver precios</span>
+                  </span>
+                  <span class="colgado__cara colgado__cara--atras">
+                    <span class="nota">
+                      <span class="nota__titulo">Fundas</span>
+                      <span class="nota__fila"><span>Una mascota</span><b>$80.000</b></span>
+                      <span class="nota__fila"><span>Más mascotas</span><b>Te la cotizo</b></span>
+                      <span class="nota__firma">dime el modelo de tu celular</span>
+                    </span>
+                    <img class="colgado__sello" src="img/logo-96.png" alt="" width="48" height="48" loading="lazy">
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="placa">
+              <h3 class="placa__nombre">Fundas de celular</h3>
+              <p class="placa__precio">$80.000</p>
+              <a class="placa__pedir" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20funda%20pintada">Pedir la mía</a>
+            </div>
+          </li>
+        </ul>
+        <span class="pared__zocalo" aria-hidden="true"></span>
       </div>
     </div>
   </section>
 
-  <section class="seccion g2" id="precios" aria-labelledby="precios-titulo">
+  <!-- temporada de Navidad: los adornos cuelgan de una guirnalda de luces. Se muestra sola
+       del 1 de noviembre al 6 de enero (css/temporada.css + js/temporada.js) -->
+  <section class="seccion temporada" id="navidad" data-temporada data-desde="11-01" data-hasta="01-06" aria-labelledby="navidad-titulo">
+    <div class="temporada__nieve" aria-hidden="true"></div>
+    <ul class="temporada__luces" aria-hidden="true">
+      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    <div class="envoltura temporada__contenido">
+      <div class="temporada__texto">
+        <p class="temporada__etiqueta">Edición de temporada · Navidad</p>
+        <h2 id="navidad-titulo" data-trazo>Tu mascota, colgada en el <em>árbol</em></h2>
+        <p>Adornos redondos pintados a mano con tu mascota, su nombre o el diseño que quieras. Lo cuelgas este diciembre y vuelve a salir todos los años.</p>
+        <p class="temporada__precio"><b>$25.000</b><span>cada adorno con una mascota</span></p>
+        <p class="temporada__aviso"><span class="temporada__cuenta" data-cuenta-navidad></span>Cada pieza toma de 15 a 20 días hábiles: si es para regalar, escríbeme pronto.</p>
+        <a class="boton temporada__boton" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20pintado%20con%20mi%20mascota">Pedir mi adorno</a>
+      </div>
+      <ul class="temporada__adornos">
+        <li class="adorno adorno--1"><span class="adorno__hilo"></span><span class="adorno__bola"><img src="img/adorno-gato-naranja-800.avif" alt="Adorno azul cielo con un gato naranja y blanco de ojos verdes, girasol y bolitas rojas" width="800" height="800" loading="lazy"></span></li>
+        <li class="adorno adorno--2"><span class="adorno__hilo"></span><span class="adorno__bola"><video src="video/video-adorno.mp4" poster="img/video-adorno-portada.avif" muted loop playsinline preload="none" aria-label="Video del adorno verde con un perro café de pañoleta, en un caballete pequeño" data-video></video></span></li>
+        <li class="adorno adorno--3"><span class="adorno__hilo"></span><span class="adorno__bola"><img src="img/adorno-vino-800.avif" alt="Adorno color vino con un perro blanco y negro, copos de nieve y moños" width="800" height="800" loading="lazy"></span></li>
+        <li class="adorno adorno--4"><span class="adorno__hilo"></span><span class="adorno__bola"><img src="img/adorno-gato-siames-800.avif" alt="Adorno azul cielo con un gato siamés de ojos azules, girasol y bolitas rojas" width="800" height="800" loading="lazy"></span></li>
+        <li class="adorno adorno--5"><span class="adorno__hilo"></span><span class="adorno__bola"><img src="img/adorno-sasha-800.avif" alt="Adorno verde con el nombre Sasha en letra cursiva y copos dorados" width="800" height="800" loading="lazy"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- precios "¿De qué tamaño?": se escoge material y tamaño y la pieza se ve a escala real
+       sobre una cómoda, junto a una taza de 9 cm (css/medidor.css + js/medidor.js) -->
+  <section class="seccion precios-seccion" id="precios" aria-labelledby="precios-titulo">
+    <div class="cinta-pintada" aria-hidden="true">
+      <div class="cinta-pintada__recorrido">
+        <span>Mascotas</span><span>Familias</span><span>Casas</span><span>Lugares</span><span>Lo que más quieres</span><span>Mascotas</span><span>Familias</span><span>Casas</span><span>Lugares</span><span>Lo que más quieres</span>
+      </div>
+    </div>
     <div class="envoltura">
-      <div class="grupo">
-        <div class="seccion-titulo">
-          <h2 id="precios-titulo">Precios de lienzos, retablos, fundas y adornos</h2>
-          <p class="medida">Son precios base. El valor final depende del tamaño, el diseño, cuántos elementos lleva y el nivel de detalle, y te lo confirmo antes de empezar. Otros diseños los cotizo según la idea.</p>
+      <div class="seccion-titulo">
+        <h2 id="precios-titulo" data-trazo>¿De qué <em>tamaño</em> lo quieres?</h2>
+        <p>Escoge el material y el tamaño y mira cómo se vería en tu casa, a escala real. Son precios base: el valor final depende del diseño, de cuántos elementos lleva y del detalle, y te lo confirmo antes de empezar.</p>
+      </div>
+      <div class="medidor" data-medidor>
+        <div class="medidor__escena" aria-hidden="true">
+          <span class="medidor__ventana"></span>
+          <div class="medidor__cuadro medidor__cuadro--lienzo">
+            <img class="medidor__foto" src="img/pasillo/linda.avif" alt="" width="826" height="1100" loading="lazy">
+            <span class="medidor__cota medidor__cota--ancho">23 cm</span>
+            <span class="medidor__cota medidor__cota--alto">30 cm</span>
+          </div>
+          <div class="medidor__mueble">
+            <!-- la cómoda de madera: 70 cm de ancho; el dibujo mide en centímetros -->
+            <svg class="medidor__comoda" viewBox="0 0 72 26" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="roble" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99660"/><stop offset="1" stop-color="#A97546"/></linearGradient>
+                <linearGradient id="tapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B98A"/><stop offset="0.45" stop-color="#C48D58"/><stop offset="1" stop-color="#8E5E33"/></linearGradient>
+                <radialGradient id="perilla" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFF2C8"/><stop offset="0.5" stop-color="#D2AE5E"/><stop offset="1" stop-color="#7C5C22"/></radialGradient>
+              </defs>
+              <rect x="1" y="2.2" width="70" height="24" fill="url(#roble)"/>
+              <path d="M1 3.4h70M1 26" stroke="#5E3A1A" stroke-opacity=".35" stroke-width=".5"/>
+              <g stroke="#7A4E28" stroke-opacity=".18" stroke-width=".18" fill="none">
+                <path d="M3 6c12 1 20-1 34 0s22 1 32-.5"/><path d="M3 10c14-1 24 1 36 0s20-1 30 .6"/><path d="M3 17c10 1 22-1 34 .4s24-.6 32-.2"/><path d="M3 22c14-1 26 1 36-.2s20 .8 30 0"/>
+              </g>
+              <rect x="3" y="5" width="66" height="9" rx=".6" fill="none" stroke="#6E4422" stroke-opacity=".45" stroke-width=".35"/>
+              <rect x="3" y="15.6" width="66" height="9" rx=".6" fill="none" stroke="#6E4422" stroke-opacity=".45" stroke-width=".35"/>
+              <rect x="3.3" y="5.3" width="65.4" height=".5" fill="#FFF" fill-opacity=".18"/>
+              <rect x="3.3" y="15.9" width="65.4" height=".5" fill="#FFF" fill-opacity=".18"/>
+              <circle cx="24" cy="9.5" r="1.1" fill="url(#perilla)"/><circle cx="48" cy="9.5" r="1.1" fill="url(#perilla)"/>
+              <circle cx="24" cy="20.1" r="1.1" fill="url(#perilla)"/><circle cx="48" cy="20.1" r="1.1" fill="url(#perilla)"/>
+              <rect x="0" y="0" width="72" height="2.4" rx=".5" fill="url(#tapa)"/>
+              <rect x="0" y="0" width="72" height=".35" fill="#FFF" fill-opacity=".35"/>
+            </svg>
+            <!-- la matera de barro con una matica que cuelga -->
+            <svg class="medidor__planta" viewBox="0 0 18 26">
+              <defs>
+                <linearGradient id="barro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A65A3A"/><stop offset=".45" stop-color="#D98762"/><stop offset="1" stop-color="#9A4F32"/></linearGradient>
+              </defs>
+              <g fill="#5E8F4E">
+                <path d="M9 13C6 9 2 9 1 11c2 0 4 1 8 2z"/><path d="M9 13c1-5 4-8 7-7-1 2-3 4-7 7z" fill="#6FA35C"/>
+                <path d="M9 13C8 8 9 4 11 2c1 3 0 7-2 11z" fill="#4F7E42"/><path d="M8.5 13C6 10 5 6 6 3c2 2 3 6 2.5 10z" fill="#77AC63"/>
+                <path d="M4 15c-2 2-3 5-2 8 1-1 2-4 2-8z" fill="#6FA35C"/><path d="M15 15c2 2 2 5 1 7-1-1-1.5-4-1-7z"/>
+              </g>
+              <path d="M3 14h12l-1.4 11.2a1 1 0 0 1-1 .8H5.4a1 1 0 0 1-1-.8z" fill="url(#barro)"/>
+              <rect x="2.4" y="13" width="13.2" height="2.4" rx=".5" fill="#C7724E"/>
+              <g fill="#FFF2E0" fill-opacity=".85"><circle cx="6" cy="19" r=".45"/><circle cx="9" cy="20.5" r=".45"/><circle cx="12" cy="19" r=".45"/><circle cx="7.5" cy="22.5" r=".35"/><circle cx="10.5" cy="22.5" r=".35"/></g>
+            </svg>
+            <!-- dos libros y la taza de café pintada, con su vapor -->
+            <span class="medidor__bodegon">
+              <svg class="medidor__taza" viewBox="0 0 12 14">
+                <path class="medidor__vapor" d="M4 4c-1-1.2 1-2-.2-3.4"/>
+                <path class="medidor__vapor medidor__vapor--2" d="M6.6 4.2c-1-1.4 1-2.2-.2-3.6"/>
+                <path d="M1 5h8v6.6A2.4 2.4 0 0 1 6.6 14H3.4A2.4 2.4 0 0 1 1 11.6z" fill="#FBF6EE"/>
+                <path d="M9 6.4h.8a1.9 1.9 0 0 1 0 3.8H9" fill="none" stroke="#EDE5D8" stroke-width=".9"/>
+                <ellipse cx="5" cy="5.1" rx="4" ry=".7" fill="#6B4226"/>
+                <path d="M1 5h8" stroke="#E7DDCD" stroke-width=".3"/>
+                <path d="M5 11.2c-1.4-.9-1.8-1.8-1-2.3.5-.3.9 0 1 .3.1-.3.5-.6 1-.3.8.5.4 1.4-1 2.3z" fill="#A2AADB"/>
+                <path d="M1.4 6v5.4" stroke="#FFF" stroke-opacity=".7" stroke-width=".35" stroke-linecap="round"/>
+              </svg>
+              <span class="medidor__libros"><span></span><span></span></span>
+              <span class="medidor__etiqueta">taza de 9 cm</span>
+            </span>
+          </div>
         </div>
-        <h3 class="precios__grupo">En lienzo</h3>
-        <div class="rejilla">
-        <a class="precio ocupa-4" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20lienzo%20peque%C3%B1o">
-          <div class="precio__lienzo precio__lienzo--tela" aria-hidden="true"><span class="lienzo--12x18"></span></div>
-          <div class="precio__datos">
-            <h4>Pequeño</h4>
-            <p class="precio__medida">12,7 × 17,8 cm</p>
-            <p class="precio__valor">$55.000</p>
+        <form class="medidor__controles" action="#" aria-label="Escoger material y tamaño">
+          <fieldset class="medidor__grupo">
+            <legend>Material</legend>
+            <div class="medidor__materiales">
+              <label class="material"><input type="radio" name="material" value="lienzo" checked><span>Lienzo<small>en tela</small></span></label>
+              <label class="material"><input type="radio" name="material" value="retablo"><span>Retablo<small>en madera</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="medidor__grupo">
+            <legend>Tamaño</legend>
+            <div class="medidor__tallas">
+              <label class="talla" data-material="lienzo">
+                <input type="radio" name="talla" value="lienzo-p" data-foto="img/pasillo/gato-negro.avif" data-ancho="12.7" data-alto="17.8" data-precio="$55.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20un%20lienzo%20peque%C3%B1o%20de%2012%2C7%20%C3%97%2017%2C8%20cm%20%28%2455.000%29.%20Te%20mando%20la%20foto%3A%20">
+                <span class="talla__nombre">Pequeño</span>
+                <span class="talla__medida">12,7 × 17,8 cm</span>
+                <span class="talla__precio">$55.000</span>
+              </label>
+              <label class="talla" data-material="lienzo">
+                <input type="radio" name="talla" value="lienzo-m" data-foto="img/pasillo/linda.avif" data-ancho="23" data-alto="30" data-precio="$70.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20un%20lienzo%20mediano%20de%2023%20%C3%97%2030%20cm%20%28%2470.000%29.%20Te%20mando%20la%20foto%3A%20" checked>
+                <span class="talla__nombre">Mediano</span>
+                <span class="talla__medida">23 × 30 cm</span>
+                <span class="talla__precio">$70.000</span>
+              </label>
+              <label class="talla" data-material="lienzo">
+                <input type="radio" name="talla" value="lienzo-g" data-foto="img/pasillo/sammy.avif" data-ancho="30.5" data-alto="30.5" data-precio="$100.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20un%20lienzo%20grande%20de%2030%2C5%20%C3%97%2030%2C5%20cm%20%28%24100.000%29.%20Te%20mando%20la%20foto%3A%20">
+                <span class="talla__nombre">Grande</span>
+                <span class="talla__medida">30,5 × 30,5 cm</span>
+                <span class="talla__precio">$100.000</span>
+              </label>
+              <label class="talla" data-material="retablo">
+                <input type="radio" name="talla" value="retablo-p" data-foto="img/medida-retablo-pequeno.avif" data-redondo data-ancho="19" data-alto="19" data-precio="$55.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20un%20retablo%20de%20madera%20peque%C3%B1o%20de%2019%20%C3%97%2019%20cm%20%28%2455.000%29.%20Te%20mando%20la%20foto%3A%20">
+                <span class="talla__nombre">Pequeño</span>
+                <span class="talla__medida">19 × 19 cm</span>
+                <span class="talla__precio">$55.000</span>
+              </label>
+              <label class="talla" data-material="retablo">
+                <input type="radio" name="talla" value="retablo-m" data-foto="img/medida-retablo-mediano.avif" data-redondo data-ancho="25" data-alto="25" data-precio="$65.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20un%20retablo%20de%20madera%20mediano%20de%2025%20%C3%97%2025%20cm%20%28%2465.000%29.%20Te%20mando%20la%20foto%3A%20">
+                <span class="talla__nombre">Mediano</span>
+                <span class="talla__medida">25 × 25 cm</span>
+                <span class="talla__precio">$65.000</span>
+              </label>
+              <label class="talla" data-material="retablo">
+                <input type="radio" name="talla" value="retablo-g" data-foto="img/medida-retablo-grande.avif" data-ancho="35" data-alto="40" data-precio="$120.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20un%20retablo%20de%20madera%20grande%20de%2035%20%C3%97%2040%20cm%20%28%24120.000%29.%20Te%20mando%20la%20foto%3A%20">
+                <span class="talla__nombre">Grande</span>
+                <span class="talla__medida">35 × 40 cm</span>
+                <span class="talla__precio">$120.000</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="medidor__total">
+            <span class="medidor__elegido"><small>Precio base</small><span data-elegido>Lienzo mediano · 23 × 30 cm</span></span>
+            <strong data-total>$70.000</strong>
           </div>
-        </a>
-        <a class="precio ocupa-4" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20lienzo%20mediano">
-          <div class="precio__lienzo precio__lienzo--tela" aria-hidden="true"><span class="lienzo--23x30"></span></div>
-          <div class="precio__datos">
-            <h4>Mediano</h4>
-            <p class="precio__medida">23 × 30 cm</p>
-            <p class="precio__valor">$70.000</p>
-          </div>
-        </a>
-        <a class="precio ocupa-4" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20lienzo%20grande">
-          <div class="precio__lienzo precio__lienzo--tela" aria-hidden="true"><span class="lienzo--30x30"></span></div>
-          <div class="precio__datos">
-            <h4>Grande</h4>
-            <p class="precio__medida">30,5 × 30,5 cm</p>
-            <p class="precio__valor">$100.000</p>
-          </div>
-        </a>
+          <a class="boton boton--principal medidor__pedir" data-pedir href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20lienzo%20mediano%20de%2023%20%C3%97%2030%20cm%20%28%2470.000%29.%20Te%20mando%20la%20foto%3A%20">Pedir este tamaño</a>
+        </form>
+      </div>
+      <!-- otros precios: tarjetas con foto de cada pieza (css/medidor.css) -->
+      <div class="extras">
+        <h3 class="extras__titulo">Y también pinto…</h3>
+        <div class="extras__rejilla">
+          <article class="extra extra--foto">
+            <img class="extra__foto extra__foto--redonda" src="img/medida-retablo-pequeno.avif" alt="Retablo redondo de madera con resina y un loro verde de frente amarilla" width="640" height="640" loading="lazy">
+            <div class="extra__texto">
+              <h4>Retablo redondo con resina</h4>
+              <p>19 × 19 cm, brillante como el del loro.</p>
+              <p class="extra__precio">$55.000</p>
+            </div>
+          </article>
+          <article class="extra extra--foto">
+            <img class="extra__foto extra__foto--redonda" src="img/adorno-gato-siames-800.avif" alt="Adorno de Navidad azul cielo con un gato siamés pintado" width="600" height="800" loading="lazy">
+            <div class="extra__texto">
+              <h4>Adornos de Navidad</h4>
+              <p>Con una mascota, para el árbol.</p>
+              <p class="extra__precio">$25.000</p>
+            </div>
+          </article>
+          <article class="extra extra--resina">
+            <span class="extra__brillo" aria-hidden="true"></span>
+            <div class="extra__texto">
+              <h4>¿Con terminado en resina?</h4>
+              <p>Los lienzos y retablos pueden llevar resina: queda brillante y protegida. El precio cambia según la pieza.</p>
+              <a class="extra__pedir" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20saber%20el%20precio%20con%20resina">Preguntar el precio</a>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="grupo">
-        <h3 class="precios__grupo">En retablo de madera</h3>
-        <div class="rejilla">
-        <a class="precio ocupa-4" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20peque%C3%B1o">
-          <div class="precio__lienzo precio__lienzo--madera" aria-hidden="true"><span class="lienzo--19x19"></span></div>
-          <div class="precio__datos">
-            <h4>Pequeño</h4>
-            <p class="precio__medida">19 × 19 cm</p>
-            <p class="precio__valor">$55.000</p>
+    </div>
+  </section>
+
+  <!-- macetas y fundas: la maceta dibujada crece con el tamaño escogido y el celular muestra
+       una funda pintada de verdad (css/vitrina.css + js/vitrina.js) -->
+  <section class="seccion vitrina-seccion" id="macetas-fundas" aria-labelledby="vitrina-titulo">
+    <div class="envoltura">
+      <div class="seccion-titulo">
+        <h2 id="vitrina-titulo" data-trazo>Para tu mesa y para tu <em>bolsillo</em></h2>
+        <p>Macetas de barro y fundas de celular, pintadas a mano con lo que más quieres. Escoge y mira el precio.</p>
+      </div>
+      <div class="vitrina">
+
+        <article class="vitrina__tarjeta" data-vitrina="maceta">
+          <div class="vitrina__escena vitrina__escena--maceta" aria-hidden="true">
+            <!-- una mata que cuelga desde arriba, solo de adorno -->
+            <svg class="enredadera" viewBox="0 0 120 220">
+              <path d="M70 0c-4 30 8 52 2 80s-18 44-10 74 22 36 16 62" fill="none" stroke="#5E8F4E" stroke-width="2.4" stroke-linecap="round"/>
+              <g fill="#6FA35C">
+                <path d="M72 24c-14-6-24 2-24 12 10 4 20 0 24-12z"/><path d="M74 52c12-10 26-6 28 4-10 6-22 6-28-4z" fill="#5E8F4E"/>
+                <path d="M70 86c-16-4-26 6-24 16 12 2 22-4 24-16z"/><path d="M64 118c12-10 26-6 28 4-10 6-22 6-28-4z" fill="#77AC63"/>
+                <path d="M62 152c-16-2-24 8-22 18 12 0 20-6 22-18z" fill="#5E8F4E"/><path d="M76 186c12-8 24-2 24 8-10 4-20 2-24-8z"/>
+              </g>
+            </svg>
+            <figure class="vitrina__polaroid">
+              <img src="img/maceta-perro-negro-800.avif" alt="" width="800" height="1105" loading="lazy">
+              <figcaption>Así queda pintada</figcaption>
+            </figure>
+            <svg class="vitrina__maceta" viewBox="0 0 220 260">
+              <defs>
+                <linearGradient id="barro-vitrina" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9E5434"/><stop offset=".42" stop-color="#DA8A64"/><stop offset=".7" stop-color="#C46E4A"/><stop offset="1" stop-color="#8E4A2E"/></linearGradient>
+                <linearGradient id="borde-vitrina" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A85B3A"/><stop offset=".45" stop-color="#E29A74"/><stop offset="1" stop-color="#9A5032"/></linearGradient>
+              </defs>
+              <g class="vitrina__crece">
+                <g class="vitrina__mata">
+                  <path d="M110 150C80 128 70 90 84 60c14 26 22 56 26 90z" fill="#4F7E42" opacity=".8"/>
+                  <path d="M110 150c8-30 28-56 56-62-8 26-28 46-56 62z" fill="#4F7E42" opacity=".8"/>
+                  <path d="M110 150C90 120 52 112 36 124c18 6 44 14 74 26z" fill="#5E8F4E"/>
+                  <path d="M110 150c14-34 46-52 66-42-14 10-38 24-66 42z" fill="#6FA35C"/>
+                  <path d="M108 150C96 108 100 66 118 44c8 30 2 70-10 106z" fill="#4F7E42"/>
+                  <path d="M112 150c4-40 24-70 48-80-4 30-22 58-48 80z" fill="#77AC63"/>
+                  <path d="M106 150C88 130 74 96 80 70c18 18 24 50 26 80z" fill="#6FA35C"/>
+                  <path d="M118 46c-4 22-6 52-8 100" stroke="#3F6A36" stroke-width="1.4" fill="none" opacity=".6"/>
+                </g>
+                <path d="M46 160h128l-12 86a10 10 0 0 1-10 8H68a10 10 0 0 1-10-8z" fill="url(#barro-vitrina)"/>
+                <rect x="38" y="146" width="144" height="22" rx="5" fill="url(#borde-vitrina)"/>
+                <rect x="40" y="148" width="140" height="3" rx="1.5" fill="#FFF" fill-opacity=".25"/>
+                <!-- lo pintado a mano: un corazón lila, huellitas y pinceladas doradas -->
+                <path d="M110 222c-14-9-18-18-10-23 5-3 9 0 10 3 1-3 5-6 10-3 8 5 4 14-10 23z" fill="#A2AADB"/>
+                <path d="M110 222c-14-9-18-18-10-23 5-3 9 0 10 3" fill="none" stroke="#FFF" stroke-opacity=".5" stroke-width="1.4"/>
+                <g fill="#FFF2E0" fill-opacity=".85">
+                  <circle cx="74" cy="196" r="4"/><circle cx="68" cy="188" r="1.8"/><circle cx="74" cy="185" r="1.8"/><circle cx="80" cy="188" r="1.8"/>
+                  <circle cx="146" cy="232" r="3.4"/><circle cx="141" cy="225" r="1.5"/><circle cx="146" cy="222" r="1.5"/><circle cx="151" cy="225" r="1.5"/>
+                </g>
+                <path d="M52 176h116" fill="none" stroke="#F3DFA2" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round" opacity=".95"/>
+                <path d="M54 182c18 3 36-3 56 0s38 3 56 0" fill="none" stroke="#F3DFA2" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+              </g>
+            </svg>
+            <span class="vitrina__repisa"></span>
           </div>
-        </a>
-        <a class="precio ocupa-4" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20mediano">
-          <div class="precio__lienzo precio__lienzo--madera" aria-hidden="true"><span class="lienzo--25x25"></span></div>
-          <div class="precio__datos">
-            <h4>Mediano</h4>
-            <p class="precio__medida">25 × 25 cm</p>
-            <p class="precio__valor">$65.000</p>
+          <form class="vitrina__controles" action="#" aria-label="Escoger el tamaño de la maceta">
+            <h3>Macetas de barro</h3>
+            <p>Tu mascota, tu casa o un paisaje pintado alrededor. El valor final te lo confirmo según el diseño.</p>
+            <fieldset class="vitrina__opciones">
+              <legend>Tamaño</legend>
+              <label class="opcion">
+                <input type="radio" name="maceta" value="pequena" data-escala="0.66" data-precio="$67.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20una%20maceta%20pintada%20peque%C3%B1a%20%28%2467.000%29.%20Te%20mando%20la%20foto%3A%20">
+                <span class="opcion__nombre">Pequeña</span>
+                <span class="opcion__precio">$67.000</span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="maceta" value="mediana" data-escala="0.82" data-precio="$80.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20una%20maceta%20pintada%20mediana%20%28%2480.000%29.%20Te%20mando%20la%20foto%3A%20" checked>
+                <span class="opcion__nombre">Mediana</span>
+                <span class="opcion__precio">$80.000</span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="maceta" value="grande" data-escala="1" data-precio="$92.000" data-mensaje="Hola%20Dahiana%2C%20quiero%20una%20maceta%20pintada%20grande%20%28%2492.000%29.%20Te%20mando%20la%20foto%3A%20">
+                <span class="opcion__nombre">Grande</span>
+                <span class="opcion__precio">$92.000</span>
+              </label>
+            </fieldset>
+            <div class="vitrina__total"><span>Precio base</span><strong data-total>$80.000</strong></div>
+            <a class="boton boton--principal vitrina__pedir" data-pedir href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20maceta%20pintada%20mediana%20%28%2480.000%29.%20Te%20mando%20la%20foto%3A%20">Pedir mi maceta</a>
+          </form>
+        </article>
+
+        <article class="vitrina__tarjeta" data-vitrina="funda">
+          <div class="vitrina__escena vitrina__escena--funda" aria-hidden="true">
+            <span class="vitrina__huellas"></span>
+            <svg class="vitrina__celular" viewBox="0 0 200 400">
+              <defs>
+                <clipPath id="forma-funda"><rect x="8" y="8" width="184" height="384" rx="34"/></clipPath>
+                <linearGradient id="idea-funda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C0C9EE"/><stop offset="1" stop-color="#898AC4"/></linearGradient>
+              </defs>
+              <rect x="0" y="0" width="200" height="400" rx="40" fill="#2B2C4F"/>
+              <rect x="-3" y="96" width="4" height="40" rx="2" fill="#2B2C4F"/><rect x="199" y="120" width="4" height="60" rx="2" fill="#2B2C4F"/>
+              <g clip-path="url(#forma-funda)">
+                <image class="vitrina__arte" href="img/funda-diseno-sombrero.avif" x="0" y="0" width="200" height="400" preserveAspectRatio="xMidYMid slice"/>
+                <g class="vitrina__idea">
+                  <rect x="0" y="0" width="200" height="400" fill="url(#idea-funda)"/>
+                  <rect x="22" y="22" width="156" height="356" rx="24" fill="none" stroke="#FFF2E0" stroke-width="2" stroke-dasharray="7 7"/>
+                  <g transform="rotate(40 100 180)">
+                    <rect x="95" y="120" width="10" height="56" rx="5" fill="#2B2C4F"/>
+                    <rect x="94" y="174" width="12" height="14" rx="2" fill="#D2AE5E"/>
+                    <path d="M94 188h12c0 14-3 22-6 26-3-4-6-12-6-26z" fill="#FFF2E0"/>
+                  </g>
+                  <path d="M60 222c18-10 30 6 46-2s26-10 36 0" fill="none" stroke="#FFF2E0" stroke-width="6" stroke-linecap="round"/>
+                  <text x="100" y="262" text-anchor="middle" fill="#2B2C4F" font-family="Dancing Script, cursive" font-size="30" font-weight="700">Tu idea aquí</text>
+                </g>
+                <rect x="8" y="8" width="184" height="384" rx="34" fill="url(#brillo-funda)" opacity=".5"/>
+              </g>
+              <linearGradient id="brillo-funda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".35"/><stop offset=".35" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+            </svg>
+            <span class="vitrina__sombra"></span>
           </div>
-        </a>
-        <a class="precio ocupa-4" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20grande">
-          <div class="precio__lienzo precio__lienzo--madera" aria-hidden="true"><span class="lienzo--35x40"></span></div>
-          <div class="precio__datos">
-            <h4>Grande</h4>
-            <p class="precio__medida">35 × 40 cm</p>
-            <p class="precio__valor">$120.000</p>
-          </div>
-        </a>
-        </div>
-        <ul class="filas precios__otros">
-          <li><span class="filas__nombre">Retablo redondo de 19 × 19 cm con resina, como el del loro</span><span class="filas__valor">$55.000</span></li>
-          <li><span class="filas__nombre">Funda de celular con una mascota</span><span class="filas__valor">$80.000</span></li>
-          <li><span class="filas__nombre">Funda con más mascotas u otro diseño</span><span class="filas__valor">Te la cotizo</span></li>
-          <li><span class="filas__nombre">Adorno de Navidad con una mascota</span><span class="filas__valor">$25.000</span></li>
-          <li><span class="filas__nombre">Lienzo o retablo con terminado en resina</span><span class="filas__valor">El precio cambia, pregúntame</span></li>
-        </ul>
+          <form class="vitrina__controles" action="#" aria-label="Escoger el diseño de la funda">
+            <h3>Fundas de celular</h3>
+            <p>Para cualquier celular: dime el modelo y la pinto con tu mascota. Te acompaña todo el día.</p>
+            <fieldset class="vitrina__opciones">
+              <legend>Diseño</legend>
+              <label class="opcion">
+                <input type="radio" name="funda" value="una" data-precio="$80.000" data-foto="img/funda-diseno-sombrero.avif" data-mensaje="Hola%20Dahiana%2C%20quiero%20una%20funda%20pintada%20con%20una%20mascota%20%28%2480.000%29.%20Mi%20celular%20es%3A%20" checked>
+                <span class="opcion__nombre">Una mascota</span>
+                <span class="opcion__precio">$80.000</span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="funda" value="nombre" data-precio="$80.000" data-foto="img/funda-diseno-whanda.avif" data-mensaje="Hola%20Dahiana%2C%20quiero%20una%20funda%20pintada%20con%20mi%20mascota%20y%20su%20nombre%20%28%2480.000%29.%20Mi%20celular%20es%3A%20">
+                <span class="opcion__nombre">Con su nombre</span>
+                <span class="opcion__precio">$80.000</span>
+              </label>
+              <label class="opcion">
+                <input type="radio" name="funda" value="idea" data-precio="Te la cotizo" data-foto="" data-mensaje="Hola%20Dahiana%2C%20quiero%20una%20funda%20con%20m%C3%A1s%20mascotas%20u%20otro%20dise%C3%B1o.%20Te%20cuento%20la%20idea%20y%20mi%20celular%3A%20">
+                <span class="opcion__nombre">Más mascotas u otro diseño</span>
+                <span class="opcion__precio">Te la cotizo</span>
+              </label>
+            </fieldset>
+            <div class="vitrina__total"><span>Precio</span><strong data-total>$80.000</strong></div>
+            <a class="boton boton--principal vitrina__pedir" data-pedir href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20funda%20pintada%20con%20una%20mascota%20%28%2480.000%29.%20Mi%20celular%20es%3A%20">Pedir mi funda</a>
+          </form>
+        </article>
+
       </div>
     </div>
   </section>
 
   <section class="seccion seccion--alto-2" id="trabajos" aria-labelledby="trabajos-titulo">
     <div class="envoltura">
-      <div class="seccion-titulo seccion-titulo--fila">
-        <h2 id="trabajos-titulo">Retratos que ya están en su casa</h2>
+      <div class="seccion-titulo">
+        <h2 id="trabajos-titulo" data-trazo>Retratos que ya están en <em>su casa</em></h2>
+        <p>Más de 60 piezas pintadas a mano. Escoge el tipo, desliza para ver más y toca una foto para verla grande.</p>
       </div>
-      <div class="muro">
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/puky-800.avif" alt="Retrato de Puky, un perro negro y café con gorro de Navidad, pintado en lienzo" width="800" height="1067" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/linda-800.avif" alt="Retrato de Linda, una gata de ojos verdes sobre fondo verde oliva, firmado D. Ortega" width="800" height="1067" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/sammy-800.avif" alt="Retrato de Sammy, un perro blanco asomado entre hojas verdes, pintado en lienzo cuadrado" width="800" height="1067" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/loro-retablo-800.avif" alt="Retablo redondo de madera con un loro verde de frente amarilla, pintado a mano" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/bombon-800.avif" alt="Retrato de Bombón, una perra cocker con moños rosados, sobre fondo verde limón" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/gato-negro-800.avif" alt="Retrato de un gato negro de ojo verde asomado al borde del lienzo" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/funda-whanda-800.avif" alt="Funda de celular negra pintada con Whanda, una bull terrier blanca con collar rosado, y su nombre en dorado" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/funda-sombrero-800.avif" alt="Funda de celular dorada pintada con un golden retriever con sombrero negro y corazones" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-gato-naranja-800.avif" alt="Adorno de Navidad azul cielo con un gato naranja y blanco de ojos verdes, copos de nieve, girasol y bolitas rojas" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-gato-siames-800.avif" alt="Adorno de Navidad azul cielo con un gato siamés de ojos azules, copos de nieve, girasol y bolitas rojas" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-vino-800.avif" alt="Adorno de Navidad redondo color vino con un perro blanco y negro, copos de nieve y moños" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-verde-800.avif" alt="Adorno de Navidad verde con un perro café con suéter rojo, sobre un caballete pequeño" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-sasha-800.avif" alt="Adorno de Navidad verde con el nombre Sasha en letra cursiva y copos dorados" loading="lazy"></div></a>
-        <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20trabajo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/marco-5.svg" alt="Maceta con un perro salchicha" loading="lazy"></div></a>
-        <a class="muro__item muro__item--ancho" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adornos-gatos-ancho-1200.avif" alt="Los dos adornos de gatos juntos, el naranja y el siamés, entre luces de Navidad" loading="lazy"></div></a>
+      <div class="galeria__filtros" role="group" aria-label="Ver trabajos por tipo" hidden>
+        <button class="galeria__filtro" type="button" data-filtro="mascotas" aria-pressed="true">Mascotas <span class="galeria__cuenta">31</span></button>
+        <button class="galeria__filtro" type="button" data-filtro="personas" aria-pressed="false">Personas y lugares <span class="galeria__cuenta">6</span></button>
+        <button class="galeria__filtro" type="button" data-filtro="retablos" aria-pressed="false">Retablos <span class="galeria__cuenta">9</span></button>
+        <button class="galeria__filtro" type="button" data-filtro="macetas" aria-pressed="false">Macetas <span class="galeria__cuenta">2</span></button>
+        <button class="galeria__filtro" type="button" data-filtro="fundas" aria-pressed="false">Fundas <span class="galeria__cuenta">3</span></button>
+        <button class="galeria__filtro" type="button" data-filtro="adornos" aria-pressed="false">Adornos <span class="galeria__cuenta">6</span></button>
+        <button class="galeria__filtro" type="button" data-filtro="otros" aria-pressed="false">Otros diseños <span class="galeria__cuenta">6</span></button>
       </div>
-      <div class="ig" aria-labelledby="instagram-titulo">
+      <div class="galeria__grupo" id="galeria-mascotas" data-grupo="mascotas">
+        <h3 class="galeria__titulo">Mascotas en lienzo <span class="suave">31 trabajos</span></h3>
+        <div class="muro">
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/puky-800.avif" alt="Retrato de Puky, un perro negro y café con gorro de Navidad, pintado en lienzo" width="600" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-veto-800.avif" alt="Retrato de Veto, un perro blanco de orejas cafés, sobre fondo azul con ramas doradas" width="800" height="1069" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/linda-800.avif" alt="Retrato de Linda, una gata de ojos verdes sobre fondo verde oliva, firmado D. Ortega" width="600" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-lola-koky-800.avif" alt="Lola y Koky, dos perritos blanco y negro juntos, sobre un fondo de colores" width="800" height="1074" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-kira-800.avif" alt="Kira, una chihuahua con aureola, rodeada de flores sobre fondo azul" width="800" height="954" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-nino-800.avif" alt="Dos lienzos de Niño, un perro de pelo crespo, uno con fondo azul y otro con fondo rojo" width="800" height="866" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/sammy-800.avif" alt="Retrato de Sammy, un perro blanco asomado entre hojas verdes, pintado en lienzo cuadrado" width="600" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-negro-800.avif" alt="Lienzo de Negro, un gato negro de ojo verde, con su nombre sobre fondo verde" width="800" height="1074" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-atenea-800.avif" alt="Atenea, una gata atigrada naranja, sobre fondo lila" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-yago-800.avif" alt="Yago, un yorkshire con camisita roja, sobre fondo verde" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-ares-800.avif" alt="Ares, un pitbull blanco con pañoleta de cuadros, sobre fondo café" width="800" height="885" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/bombon-800.avif" alt="Retrato de Bombón, una perra cocker con moños rosados, sobre fondo verde limón" width="600" height="638" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-el-mijo-800.avif" alt="El mijo, un gato gris con capa de Navidad roja, sobre fondo café" width="800" height="1011" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-kiara-800.avif" alt="Kiara, una pastora alemana con arnés rosado, sobre fondo aguamarina" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-coco-800.avif" alt="Coco, un periquito verde y rojo parado en una rama con rosas" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-zacha-800.avif" alt="Zacha, un perro café y blanco que se asoma sobre fondo azul cielo" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-bruno-800.avif" alt="Bruno, un perro café con pañoleta roja, dormido sobre las patas" width="1000" height="735" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-luna-800.avif" alt="Luna, una perrita blanca peluda, sobre fondo rosado" width="800" height="1070" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-barbie-800.avif" alt="Barbie, una bulldog inglesa sacando la lengua, sobre fondo fucsia" width="800" height="1084" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-canela-800.avif" alt="Canela, una perrita blanca con suéter rosado, sobre fondo azul" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-zeus-800.avif" alt="Zeus, un perro blanco con un corazón en la frente, sobre fondo fucsia" width="800" height="978" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-molly-800.avif" alt="Molly, una gata naranja y blanca lamiéndose, sobre fondo morado" width="800" height="1033" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-rocky-800.avif" alt="Rocky, un bulldog inglés con dos huesitos, sobre fondo negro" width="800" height="1033" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-gato-mariposa-800.avif" alt="Gato negro oliendo una mariposa azul, sobre fondo dorado" width="800" height="1033" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-sasha-toby-800.avif" alt="Sasha y Toby, dos perros juntos sobre fondo rosado" width="800" height="1067" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-cerdito-perro-800.avif" alt="Un cerdito y un perrito shih tzu juntos sobre fondo azul" width="800" height="841" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-pitbull-flores-800.avif" alt="Pitbull blanco y café con aureola, rodeado de flores de colores" width="800" height="1033" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-gato-siempre-800.avif" alt="Gato de tres colores mirando hacia arriba, con la frase Siempre me quedará" width="800" height="820" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-tres-perros-800.avif" alt="Tres perritos pintados juntos en un lienzo alto con fondo lila" width="800" height="1138" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-perro-playa-800.avif" alt="Perro de pelo largo café con collar morado, con el mar de fondo" width="800" height="980" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20mi%20mascota%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lienzo-caballete-800.avif" alt="Lienzo de un perro corriendo en el pasto, puesto en un caballete al aire libre" width="800" height="1072" loading="lazy"></div></a>
+        </div>
+      </div>
+      <div class="galeria__grupo" id="galeria-personas" data-grupo="personas">
+        <h3 class="galeria__titulo">Personas, familias y lugares <span class="suave">6 trabajos</span></h3>
+        <div class="muro">
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20personas%20o%20de%20un%20lugar%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/persona-familia-800.avif" alt="Retrato de una familia de cuatro sentada en un mirador con montañas de fondo" width="800" height="948" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20personas%20o%20de%20un%20lugar%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/persona-papa-hijo-800.avif" alt="Un papá con gorra abrazando a su hijo, pintado con mucho detalle" width="800" height="1067" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20personas%20o%20de%20un%20lugar%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/persona-por-siempre-800.avif" alt="Retrato de una mujer sentada frente al atardecer, con la frase Por siempre vivirás en mi corazón" width="800" height="1067" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20personas%20o%20de%20un%20lugar%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/persona-playa-800.avif" alt="Una pareja caminando de la mano por la playa, pintada de espaldas" width="800" height="856" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20personas%20o%20de%20un%20lugar%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lugar-piamonte-800.avif" alt="Pintura de la fachada de Piamonte Café, puesta en la calle frente al café de verdad" width="800" height="979" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20de%20personas%20o%20de%20un%20lugar%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/lugar-paisaje-cafetero-800.avif" alt="Tabla alta pintada con un paisaje cafetero, guaduas, un yipao y un barranquero" width="674" height="1200" loading="lazy"></div></a>
+        </div>
+      </div>
+      <div class="galeria__grupo" id="galeria-retablos" data-grupo="retablos">
+        <h3 class="galeria__titulo">Retablos de madera <span class="suave">9 trabajos</span></h3>
+        <div class="muro">
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/retablo-pandebono-800.avif" alt="Retablo redondo de Pandebono, un cachorro claro sobre un círculo naranja, en un caballete" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/loro-retablo-800.avif" alt="Retablo redondo de madera con un loro verde de frente amarilla, pintado a mano" width="600" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/retablo-seis-perros-800.avif" alt="Seis retablos redondos, cada uno con un perro distinto sobre fondo azul o verde" width="800" height="1009" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/retablo-castiano-maluco-800.avif" alt="Dos retablos redondos: Castiano, un perro con la boca abierta sobre rojo, y El Maluco sobre café" width="847" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/retablo-pinscher-800.avif" alt="Retablo redondo verde con un pinscher de orejas grandes, entre flores naranja" width="800" height="1070" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/retablo-perro-lengua-800.avif" alt="Retablo redondo verde con un perro negro sacando la lengua" width="800" height="1070" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/retablo-perrito-blanco-800.avif" alt="Retablo redondo gris con un perrito blanco de pañoleta" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/retablo-perrito-flores-800.avif" alt="Retablo redondo de madera con un perrito café entre flores amarillas" width="800" height="1072" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20retablo%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/retablo-loro-azul-800.avif" alt="Retablo de madera con resina y un loro azul oscuro de pico amarillo" width="800" height="1067" loading="lazy"></div></a>
+        </div>
+      </div>
+      <div class="galeria__grupo" id="galeria-macetas" data-grupo="macetas">
+        <h3 class="galeria__titulo">Macetas pintadas <span class="suave">2 trabajos</span></h3>
+        <div class="muro">
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20maceta%20pintada%20como%20las%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/maceta-perro-negro-800.avif" alt="Maceta de madera pintada con un perro negro de suéter rojo y corazones dorados" width="800" height="1105" loading="lazy"></div></a>
+          <div class="muro__item muro__item--video"><div class="cuadro__imagen"><video src="video/video-maceta.mp4" poster="img/video-maceta-portada.avif" muted loop playsinline preload="none" aria-label="Video de la maceta del perro negro girando en la mano, con corazones dorados alrededor" data-video></video></div></div>
+        </div>
+      </div>
+      <div class="galeria__grupo" id="galeria-fundas" data-grupo="fundas">
+        <h3 class="galeria__titulo">Fundas de celular <span class="suave">3 trabajos</span></h3>
+        <div class="muro">
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20funda%20pintada%20como%20las%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/funda-whanda-800.avif" alt="Funda de celular negra pintada con Whanda, una bull terrier blanca con collar rosado, y su nombre en dorado" width="600" height="800" loading="lazy"></div></a>
+          <div class="muro__item muro__item--video"><div class="cuadro__imagen"><video src="video/video-recuerdo.mp4" poster="img/video-recuerdo-portada.avif" muted loop playsinline preload="none" aria-label="Video de un lienzo, una funda dorada con un golden retriever de sombrero y una maceta pintados a mano" data-video></video></div></div>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20una%20funda%20pintada%20como%20las%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/funda-sombrero-800.avif" alt="Funda de celular dorada pintada con un golden retriever con sombrero negro y corazones" width="600" height="946" loading="lazy"></div></a>
+        </div>
+      </div>
+      <div class="galeria__grupo" id="galeria-adornos" data-grupo="adornos">
+        <h3 class="galeria__titulo">Adornos de Navidad <span class="suave">6 trabajos</span></h3>
+        <div class="muro">
+          <div class="muro__item muro__item--video"><div class="cuadro__imagen"><video src="video/video-adorno.mp4" poster="img/video-adorno-portada.avif" muted loop playsinline preload="none" aria-label="Video del adorno de Navidad verde con un perro café de pañoleta, en un caballete pequeño" data-video></video></div></div>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-gato-naranja-800.avif" alt="Adorno de Navidad azul cielo con un gato naranja y blanco de ojos verdes, copos de nieve, girasol y bolitas rojas" width="600" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-gato-siames-800.avif" alt="Adorno de Navidad azul cielo con un gato siamés de ojos azules, copos de nieve, girasol y bolitas rojas" width="600" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-vino-800.avif" alt="Adorno de Navidad redondo color vino con un perro blanco y negro, copos de nieve y moños" width="600" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adorno-sasha-800.avif" alt="Adorno de Navidad verde con el nombre Sasha en letra cursiva y copos dorados" width="600" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20como%20los%20de%20tu%20galer%C3%ADa"><div class="cuadro__imagen"><img src="img/adornos-gatos-ancho-1200.avif" alt="Los dos adornos de gatos juntos, el naranja y el siamés, entre luces de Navidad" width="1200" height="600" loading="lazy"></div></a>
+        </div>
+      </div>
+      <div class="galeria__grupo" id="galeria-otros" data-grupo="otros">
+        <h3 class="galeria__titulo">Otros diseños por encargo <span class="suave">6 trabajos</span></h3>
+        <div class="muro">
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20dise%C3%B1o%20especial%2C%20te%20cuento%20la%20idea"><div class="cuadro__imagen"><img src="img/otro-florero-800.avif" alt="Lienzo de una sala azul con una mesa, un florero lleno de flores y un cuadro de mariposa" width="800" height="1067" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20dise%C3%B1o%20especial%2C%20te%20cuento%20la%20idea"><div class="cuadro__imagen"><img src="img/otro-stay-high-800.avif" alt="Lienzo negro con hongos de colores y las letras Stay High" width="800" height="922" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20dise%C3%B1o%20especial%2C%20te%20cuento%20la%20idea"><div class="cuadro__imagen"><img src="img/otro-casco-800.avif" alt="Casco plateado y dorado sobre fondo negro, inspirado en una portada de disco" width="800" height="978" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20dise%C3%B1o%20especial%2C%20te%20cuento%20la%20idea"><div class="cuadro__imagen"><img src="img/otro-arana-800.avif" alt="La cara de un superhéroe araña en rojo sobre fondo gris" width="800" height="1028" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20dise%C3%B1o%20especial%2C%20te%20cuento%20la%20idea"><div class="cuadro__imagen"><img src="img/otro-raton-cocinero-800.avif" alt="Un ratón cocinero sobre una mano, junto a una cuchara de palo" width="876" height="800" loading="lazy"></div></a>
+          <a class="muro__item" href="https://wa.me/?text=Hola%20Dahiana%2C%20quiero%20un%20dise%C3%B1o%20especial%2C%20te%20cuento%20la%20idea"><div class="cuadro__imagen"><img src="img/otro-torre-grafiti-800.avif" alt="Una torre cubierta de grafitis y calcomanías contra un cielo azul" width="800" height="1067" loading="lazy"></div></a>
+        </div>
+      </div>
+            <!-- el visor: muestra la foto grande al tocarla (js/visor.js) -->
+      <dialog class="visor" aria-label="Foto del trabajo">
+        <figure class="visor__marco">
+          <img class="visor__foto" src="" alt="">
+          <figcaption class="visor__texto"></figcaption>
+        </figure>
+        <p class="visor__cuenta"></p>
+        <a class="boton boton--principal visor__pedir" href="#">Pedir uno así</a>
+        <button class="visor__boton visor__boton--cerrar" type="button" aria-label="Cerrar" autofocus>
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="visor__boton visor__boton--antes" type="button" aria-label="Foto anterior">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="visor__boton visor__boton--despues" type="button" aria-label="Foto siguiente">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </dialog>
+<div class="ig" aria-labelledby="instagram-titulo">
         <div class="ig__perfil">
           <span class="ig__avatar"><img src="img/logo-192.png" alt="Logo de Mundos en Lienzos" width="96" height="96"></span>
           <div class="pila-4">
@@ -249,13 +707,13 @@
           <a class="boton boton--secundario" href="https://www.instagram.com/mundosenlienzos/">Seguir a @mundosenlienzos</a>
         </div>
         <ul class="ig__destacadas" aria-label="Historias destacadas">
-          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/marco-3.svg" alt="" loading="lazy"></span>Clientes</a></li>
-          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/marco-2.svg" alt="" loading="lazy"></span>Macetas</a></li>
-          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/marco-5.svg" alt="" loading="lazy"></span>Navidad</a></li>
-          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/marco-6.svg" alt="" loading="lazy"></span>Fundas</a></li>
-          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/marco-4.svg" alt="" loading="lazy"></span>Procesos</a></li>
-          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/marco-1.svg" alt="" loading="lazy"></span>Personalizados</a></li>
-          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/marco-3.svg" alt="" loading="lazy"></span>Mascotas</a></li>
+          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/resena-vecina.avif" alt="" loading="lazy"></span>Clientes</a></li>
+          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy"></span>Macetas</a></li>
+          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/adorno-vino-800.avif" alt="" loading="lazy"></span>Navidad</a></li>
+          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/funda-whanda-800.avif" alt="" loading="lazy"></span>Fundas</a></li>
+          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/artista-caballete-800.avif" alt="" loading="lazy"></span>Procesos</a></li>
+          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/otro-florero-800.avif" alt="" loading="lazy"></span>Personalizados</a></li>
+          <li><a class="ig__destacada" href="https://www.instagram.com/mundosenlienzos/"><span class="ig__circulo"><img src="img/lienzo-ares-800.avif" alt="" loading="lazy"></span>Mascotas</a></li>
         </ul>
       </div>
     </div>
@@ -268,8 +726,11 @@
         <p class="medida">Soy Dahiana Ortega y pinto cada pieza a mano en Yotoco, mirando tu foto detalle por detalle: mascotas, personas, familias, casas o lo que me pidas. Lo que te llega es pintura, no una impresión.</p>
       </div>
       <div class="rejilla">
-        <div class="marco marco--foto ocupa-6 marco--4x3"><img class="marco__img" src="img/marco-7.svg" alt="Dahiana Ortega pintando un retrato en su caballete" loading="lazy"></div>
-        <div class="marco marco--foto ocupa-6 marco--4x3"><img class="marco__img" src="img/marco-2.svg" alt="Pinceles y un retrato a medio pintar" loading="lazy"></div>
+        <div class="marco marco--foto ocupa-6 marco--4x3"><img class="marco__img" src="img/artista-paleta-800.avif" alt="Las manos de Dahiana mezclando pintura en la paleta" width="1000" height="750" loading="lazy"></div>
+        <div class="marco marco--foto ocupa-6 marco--4x3"><video class="marco__img" src="video/video-artista.mp4" poster="img/video-artista-portada.avif" muted loop playsinline preload="none" aria-label="Video de Dahiana pintando en su caballete dentro de un café" data-video></video></div>
+        <div class="marco marco--foto ocupa-4 marco--4x5"><img class="marco__img" src="img/artista-sonriendo-800.avif" alt="Dahiana Ortega sonriendo con la paleta en la mano junto a su caballete" width="800" height="1067" loading="lazy"></div>
+        <div class="marco marco--foto ocupa-4 marco--4x5"><img class="marco__img" src="img/artista-caballete-800.avif" alt="Dahiana sentada frente al caballete, pintando un retrato" width="800" height="1067" loading="lazy"></div>
+        <div class="marco marco--foto ocupa-4 marco--4x5"><img class="marco__img" src="img/artista-pintando-800.avif" alt="Dahiana mojando el pincel en la paleta mientras pinta" width="800" height="1067" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -283,10 +744,12 @@
         </div>
         <a class="enlace" href="https://www.instagram.com/mundosenlienzos/">Ver más en mis historias de Clientes</a>
       </div>
-      <div class="rejilla">
-        <div class="marco marco--foto ocupa-4 resena"><img class="marco__img" src="img/marco-3.svg" alt="Mensaje de una clienta agradeciendo el retrato de su perro" loading="lazy"></div>
-        <div class="marco marco--foto ocupa-4 resena"><img class="marco__img" src="img/marco-6.svg" alt="Cliente sosteniendo el retrato pintado de su familia" loading="lazy"></div>
-        <div class="marco marco--foto ocupa-4 resena"><img class="marco__img" src="img/marco-1.svg" alt="Retrato de mascota colgado en la pared de un cliente" loading="lazy"></div>
+      <div class="resenas">
+        <figure class="resena"><img src="img/resena-papa.avif" alt="Chat de WhatsApp: la clienta cuenta que el niño reconoció a su papá en el retrato y dice que quedó muy lindo" width="600" height="1023" loading="lazy"></figure>
+        <figure class="resena"><img src="img/resena-vecina.avif" alt="Chat de WhatsApp: la clienta dice muy lindo y que se ven igualitos" width="600" height="1023" loading="lazy"></figure>
+        <figure class="resena"><img src="img/resena-funda.avif" alt="Chat de WhatsApp: la clienta recibe la foto de su funda con Whanda y responde lindaaa" width="600" height="1023" loading="lazy"></figure>
+        <figure class="resena"><img src="img/resena-cuadros.avif" alt="Chat de WhatsApp: el cliente dice que el trabajo es muy bonito y que le faltan manos para hacer muchos cuadros" width="600" height="1023" loading="lazy"></figure>
+        <figure class="resena"><img src="img/resena-benito.avif" alt="Chat de Instagram: la clienta pide el nombre Benito en el retrato y agradece" width="600" height="1023" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -308,8 +771,17 @@
           </li>
           <li class="cap__paso">
             <h3>3. La pinto a mano</h3>
-            <p>Toma de 15 a 20 días hábiles, porque cada pieza la pinto detalle por detalle.</p>
-            <figure class="cap__visual"><img src="img/sammy.avif" alt="Retrato de Sammy, un perro blanco asomado entre hojas verdes, pintado en lienzo cuadrado" width="1200" height="1600"></figure>
+            <p>Toma de 15 a 20 días hábiles, porque cada pieza la pinto detalle por detalle. Así avanza un lienzo, del boceto a la última pincelada.</p>
+            <figure class="cap__visual progreso" data-progreso>
+              <img class="progreso__foto" src="img/progreso-10.avif" alt="El lienzo del cerdito y el perrito al 10 %: solo el boceto y la primera capa de color" loading="lazy" data-porcentaje="10">
+              <img class="progreso__foto" src="img/progreso-40.avif" alt="El lienzo del cerdito y el perrito al 40 %: el perrito ya tiene su pelaje y el cerdito sigue en boceto" loading="lazy" data-porcentaje="40">
+              <img class="progreso__foto" src="img/progreso-50.avif" alt="El lienzo del cerdito y el perrito al 50 %: el perrito casi terminado" loading="lazy" data-porcentaje="50">
+              <img class="progreso__foto" src="img/progreso-60.avif" alt="El lienzo del cerdito y el perrito al 60 %: el cerdito empieza a tomar color" loading="lazy" data-porcentaje="60">
+              <img class="progreso__foto" src="img/progreso-75.avif" alt="El lienzo del cerdito y el perrito al 75 %: los dos con casi todos los detalles" loading="lazy" data-porcentaje="75">
+              <img class="progreso__foto" src="img/progreso-90.avif" alt="El lienzo del cerdito y el perrito al 90 %: los últimos retoques del cerdito" loading="lazy" data-porcentaje="90">
+              <img class="progreso__foto esta-visible" src="img/progreso-100.avif" alt="El lienzo del cerdito y el perrito al 100 %: el lienzo terminado, el cerdito rosado y el perrito juntos sobre fondo azul" loading="lazy" data-porcentaje="100">
+              <figcaption class="progreso__barra" aria-hidden="true"><span class="progreso__relleno"></span><span class="progreso__texto">100 %</span></figcaption>
+            </figure>
           </li>
           <li class="cap__paso">
             <h3>4. Pagas el resto y te llega</h3>
@@ -351,7 +823,7 @@
           <a class="enlace" href="https://wa.me/?text=Hola%20Dahiana%2C%20tengo%20una%20pregunta">Escribir una pregunta</a>
         </div>
         <div class="preguntas ocupa-6 inicia-7">
-          <div class="preguntas__item"><h3>¿Cuánto cuesta un retrato?</h3><p>Lienzos y retablos desde $55.000, una funda con una mascota, $80.000, y un adorno de Navidad, $25.000. Te confirmo el valor final antes de empezar.</p></div>
+          <div class="preguntas__item"><h3>¿Cuánto cuesta un retrato?</h3><p>Lienzos y retablos desde $55.000, macetas desde $67.000, una funda con una mascota, $80.000, y un adorno de Navidad, $25.000. Te confirmo el valor final antes de empezar.</p></div>
           <div class="preguntas__item"><h3>¿Puede llevar resina?</h3><p>Sí, los lienzos y retablos pueden llevar terminado en resina; el precio cambia según la pieza.</p></div>
           <div class="preguntas__item"><h3>¿Cuánto se demora?</h3><p>De 15 a 20 días hábiles desde que haces el anticipo.</p></div>
           <div class="preguntas__item"><h3>¿Cómo se paga?</h3><p>El 50 % para empezar y el otro 50 % cuando la pieza está lista, antes de la entrega o el envío.</p></div>
@@ -403,5 +875,14 @@
 <script src="js/pasillo.js" defer></script>
 <script src="js/trazo-pincel.js" defer></script>
 <script src="js/capitulos.js" defer></script>
+<script src="js/progreso.js" defer></script>
+<script src="js/pared.js" defer></script>
+<script src="js/temporada.js" defer></script>
+<script src="js/medidor.js" defer></script>
+<script src="js/vitrina.js" defer></script>
+<script src="js/galeria.js" defer></script>
+<script src="js/carrusel-galeria.js" defer></script>
+<script src="js/visor.js" defer></script>
+<script src="js/videos.js" defer></script>
 </body>
 </html>

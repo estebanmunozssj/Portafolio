@@ -1,0 +1,98 @@
+/* =========================================
+   MUNDOS EN LIENZOS - Así avanza un lienzo
+   En el paso 3 de "Cómo se pide": las fotos del mismo lienzo al 10, 40, 50, 60,
+   75, 90 y 100 % se van cruzando, con una barra que se llena (js/progreso.js).
+   Sin JavaScript se ve la foto del lienzo terminado.
+   ========================================= */
+
+
+/* ===== LAS FOTOS ===== */
+/* Todas van una encima de otra; solo se ve la que tiene "esta-visible". */
+
+.progreso {
+    position: relative;
+}
+
+[data-momento="capitulos"] .progreso > .progreso__foto {
+    object-position: 50% 30%;
+    transition: opacity 500ms ease;
+}
+
+/* la primera foto da el tamaño; las demás van encima de ella */
+.progreso__foto:not(:first-child) {
+    position: absolute;
+    inset: 0;
+}
+
+.progreso__foto:not(.esta-visible) {
+    opacity: 0;
+}
+
+
+/* ===== LA BARRA DE AVANCE ===== */
+/* Una barra lila abajo de la foto que se llena con el porcentaje. */
+
+.progreso__barra {
+    position: absolute;
+    left: var(--esp-4);
+    right: var(--esp-4);
+    bottom: var(--esp-4);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 252, 245, 0.92);
+    box-shadow: 0 6px 18px rgba(43, 44, 79, 0.25);
+}
+
+/* el riel de la barra */
+.progreso__barra::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 70px;
+    top: 50%;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 999px;
+    background: rgba(43, 44, 79, 0.12);
+}
+
+.progreso__relleno {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: calc((100% - 70px) * var(--avance, 1));
+    height: 6px;
+    margin-left: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--lavanda), var(--lila-3));
+    transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progreso__texto {
+    margin-left: auto;
+    min-width: 48px;
+    color: var(--tinta);
+    font: 600 15px/1 var(--letra-serif);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Celular y tablet (los pasos uno debajo del otro): la foto más alta,
+   para que se vean los dos animales y el porcentaje */
+[data-momento="capitulos"]:not(.esta-activo) .progreso > .progreso__foto {
+    aspect-ratio: 4 / 5;
+    max-height: 70svh;
+    object-position: 50% 20%;
+}
+
+/* Si la persona pidió menos movimiento: se queda en el lienzo terminado */
+@media (prefers-reduced-motion: reduce) {
+    [data-momento="capitulos"] .progreso > .progreso__foto,
+    .progreso__relleno {
+        transition: none;
+    }
+}

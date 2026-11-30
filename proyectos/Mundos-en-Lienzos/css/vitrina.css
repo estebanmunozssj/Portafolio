@@ -1,0 +1,387 @@
+/* =========================================
+   MUNDOS EN LIENZOS - Macetas y fundas
+   Dos tarjetas: la maceta de barro dibujada crece y se encoge con el tamaño
+   escogido, y el celular muestra una funda pintada de verdad.
+   El precio y el mensaje de WhatsApp cambian con lo escogido (js/vitrina.js).
+   ========================================= */
+
+
+/* ===== LA SECCIÓN ===== */
+
+main > #macetas-fundas {
+    height: auto;
+    min-height: 0;
+    align-content: start;
+}
+
+.vitrina-seccion h2 em {
+    font-style: normal;
+}
+
+.vitrina {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--esp-5);
+    align-items: stretch;
+}
+
+.vitrina__tarjeta {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border-radius: var(--radio-lg);
+    background: var(--superficie);
+    box-shadow: 0 18px 40px -24px rgba(43, 30, 20, 0.45);
+}
+
+
+/* ===== LA ESCENA DE LA MACETA ===== */
+/* Pared crema, una repisa de madera, una mata que cuelga y la foto de una maceta real. */
+
+.vitrina__escena {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 380px;
+}
+
+.vitrina__escena--maceta {
+    background:
+        radial-gradient(60% 55% at 55% 20%, rgba(255, 250, 238, 0.95), transparent 70%),
+        linear-gradient(180deg, #F2E2C9, #E6D1B1);
+}
+
+/* la repisa sobre la que está la maceta */
+.vitrina__repisa {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent 14%),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 14px),
+        linear-gradient(180deg, #C99660, #A97546);
+    box-shadow: 0 -10px 20px -12px rgba(70, 45, 20, 0.5);
+}
+
+/* la maceta: el grupo "crece" se escala desde abajo con --escala */
+.vitrina__maceta {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    width: min(62%, 340px);
+    transform: translateX(-50%);
+    overflow: visible;
+    filter: drop-shadow(0 14px 12px rgba(70, 40, 20, 0.28));
+}
+
+.vitrina__crece {
+    transform: scale(var(--escala, 0.82));
+    transform-box: view-box;
+    transform-origin: 50% 97%;
+    transition: transform 700ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* la mata se mece apenas */
+.vitrina__mata {
+    transform-box: view-box;
+    transform-origin: 50% 58%;
+    animation: mecer-mata 6s ease-in-out infinite alternate;
+}
+
+@keyframes mecer-mata {
+    from {
+        transform: rotate(-1.5deg);
+    }
+
+    to {
+        transform: rotate(1.5deg);
+    }
+}
+
+/* la mata que cuelga desde arriba a la derecha */
+.enredadera {
+    position: absolute;
+    top: -6px;
+    right: 4%;
+    width: 90px;
+    transform-origin: 58% 0;
+    animation: mecer-mata 7s ease-in-out infinite alternate-reverse;
+}
+
+/* la foto de una maceta de verdad, como una polaroid pegada en la pared */
+.vitrina__polaroid {
+    position: absolute;
+    top: 24px;
+    left: 5%;
+    width: min(26%, 150px);
+    margin: 0;
+    padding: 8px 8px 0;
+    background: #FFFDF8;
+    transform: rotate(-5deg);
+    box-shadow: 0 10px 20px -8px rgba(43, 30, 20, 0.4);
+}
+
+.vitrina__polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.vitrina__polaroid figcaption {
+    padding: 6px 0 8px;
+    color: var(--tinta-suave);
+    font: 600 15px/1.1 var(--letra-titulo);
+    text-align: center;
+}
+
+/* el pedacito de cinta que sostiene la polaroid */
+.vitrina__polaroid::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 46px;
+    height: 16px;
+    margin-left: -23px;
+    background: rgba(236, 224, 196, 0.9);
+    transform: rotate(4deg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ===== LA ESCENA DE LA FUNDA ===== */
+/* Fondo lila con huellitas y el celular que flota despacio. */
+
+.vitrina__escena--funda {
+    display: grid;
+    place-items: center;
+    padding: var(--esp-6) 0 var(--esp-7);
+    background:
+        radial-gradient(60% 50% at 50% 40%, rgba(255, 255, 255, 0.45), transparent 70%),
+        linear-gradient(160deg, #D5DBF5, #B7BEEA);
+}
+
+/* huellitas regadas por el fondo */
+.vitrina__huellas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='%23FFF2E0'><circle cx='24' cy='30' r='7'/><circle cx='15' cy='18' r='3.2'/><circle cx='24' cy='14' r='3.2'/><circle cx='33' cy='18' r='3.2'/><circle cx='86' cy='86' r='6'/><circle cx='78' cy='76' r='2.8'/><circle cx='86' cy='72' r='2.8'/><circle cx='94' cy='76' r='2.8'/></g></svg>");
+}
+
+.vitrina__celular {
+    display: block;
+    width: min(46%, 200px);
+    overflow: visible;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 24px 22px rgba(43, 44, 79, 0.35));
+    animation: flotar 5s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%,
+    100% {
+        transform: rotate(-6deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-4deg) translateY(-10px);
+    }
+}
+
+/* la sombra en el piso, que se achica cuando el celular sube */
+.vitrina__sombra {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    width: 34%;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(43, 44, 79, 0.22);
+    filter: blur(4px);
+    transform: translateX(-50%);
+    animation: sombra-flotar 5s ease-in-out infinite;
+}
+
+@keyframes sombra-flotar {
+    50% {
+        transform: translateX(-50%) scaleX(0.82);
+        opacity: 0.7;
+    }
+}
+
+/* el diseño "tu idea aquí" solo se ve con esa opción */
+.vitrina__idea {
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.vitrina__escena--funda.es-idea .vitrina__idea {
+    opacity: 1;
+}
+
+.vitrina__arte {
+    transition: opacity 220ms ease;
+}
+
+.vitrina__escena--funda.esta-cambiando .vitrina__arte {
+    opacity: 0;
+}
+
+
+/* ===== LOS CONTROLES ===== */
+
+.vitrina__controles {
+    display: grid;
+    align-content: start;
+    gap: var(--esp-4);
+    padding: var(--esp-5) var(--esp-5) var(--esp-6);
+}
+
+.vitrina__controles h3 {
+    margin: 0;
+    font: 500 24px/1.2 var(--letra-serif);
+}
+
+.vitrina__controles > p {
+    margin: 0;
+    color: var(--tinta-suave);
+}
+
+.vitrina__opciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--esp-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.vitrina__opciones legend {
+    margin-bottom: var(--esp-3);
+    padding: 0;
+    color: var(--tinta-suave);
+    font: 600 12px/1 var(--letra-texto);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.opcion {
+    display: grid;
+    align-content: center;
+    gap: 4px;
+    padding: 12px 10px;
+    border: 1.5px solid var(--linea-fuerte);
+    border-radius: 12px;
+    background: var(--fondo);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 200ms ease, background 200ms ease;
+}
+
+.opcion input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opcion__nombre {
+    font: 600 15px/1.2 var(--letra-serif);
+}
+
+.opcion__precio {
+    font: 600 14px/1.2 var(--letra-texto);
+    font-variant-numeric: tabular-nums;
+}
+
+.opcion:has(input:checked) {
+    border-color: var(--tinta);
+    background: color-mix(in oklab, var(--lavanda) 30%, var(--fondo));
+}
+
+.opcion:has(input:focus-visible) {
+    outline: 2px solid var(--lila-3);
+    outline-offset: 2px;
+}
+
+.vitrina__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--esp-3);
+    padding-top: var(--esp-4);
+    border-top: 1px dashed var(--linea-fuerte);
+}
+
+.vitrina__total span {
+    color: var(--tinta-suave);
+}
+
+.vitrina__total strong {
+    font: 600 clamp(28px, 2.6vw, 38px)/1 var(--letra-serif);
+    font-variant-numeric: tabular-nums;
+}
+
+.vitrina__pedir {
+    justify-content: center;
+    width: 100%;
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .opcion:hover {
+        border-color: var(--tinta-suave);
+    }
+}
+
+/* Tablet y celular: una tarjeta debajo de la otra */
+@media (max-width: 1023px) {
+    .vitrina {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Celular */
+@media (max-width: 639px) {
+    .vitrina__escena {
+        min-height: 320px;
+    }
+
+    .vitrina__maceta {
+        width: 70%;
+    }
+
+    .vitrina__polaroid {
+        width: 30%;
+    }
+
+    .enredadera {
+        width: 64px;
+    }
+
+    .vitrina__celular {
+        width: 44%;
+    }
+
+    .vitrina__controles {
+        padding: var(--esp-5) var(--esp-4) var(--esp-6);
+    }
+}
+
+/* Si la persona pidió menos movimiento: nada se mece ni flota */
+@media (prefers-reduced-motion: reduce) {
+    .vitrina__mata,
+    .enredadera,
+    .vitrina__celular,
+    .vitrina__sombra {
+        animation: none;
+    }
+
+    .vitrina__crece {
+        transition: none;
+    }
+}

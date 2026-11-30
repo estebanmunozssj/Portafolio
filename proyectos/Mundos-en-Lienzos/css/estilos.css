@@ -455,13 +455,6 @@ ol {
     outline-color: var(--lila-texto) !important;
 }
 
-/* Celular */
-@media (max-width: 639px) {
-    #precios {
-        --portada-margen: 2;
-    }
-}
-
 a,
 button {
     -webkit-tap-highlight-color: transparent;
@@ -679,6 +672,12 @@ main > :is(section, .seccion) {
     height: calc(var(--h, 1) * 100vh);
     height: calc(var(--h, 1) * 100svh);
     padding: var(--relleno-arriba) 0 calc(var(--relleno-abajo) + var(--bar));
+}
+
+/* La galería y la artista tienen mucho contenido: crecen con él en vez de quedar
+   de una o dos pantallas y montarse sobre la sección de abajo */
+main > :is(#trabajos, #artista) {
+    height: auto;
 }
 
 main > :is(section, .seccion) > .envoltura {
@@ -2238,194 +2237,15 @@ html:not([data-movimiento="off"]) :is(.marco__img, .cuadro__imagen > img) {
     margin-top: calc(-1 * var(--esp-2));
 }
 
-.muro .cuadro__imagen {
-    --cuadro-proporcion: 1 / 1;
-    border-radius: 0;
-}
-
-/* la foto ancha de los dos adornos de gatos cierra la última fila del muro */
-.muro__item--ancho {
-    grid-column: span 2;
-}
-
-.muro .muro__item--ancho .cuadro__imagen {
-    --cuadro-proporcion: 2 / 1;
-}
-
 .cuadro--cuadrado {
     --cuadro-proporcion: 1 / 1;
 }
 
-/* ===== PRECIOS ===== */
-/* Cada lienzo y retablo se dibuja a escala real con su medida. */
-
-.precio {
-    display: grid;
-    align-content: start;
-    gap: var(--esp-4);
-    color: var(--tinta);
-    text-decoration: none;
-    --cm: 6px;
-}
-
-.precio__lienzo {
-    height: 280px;
-    border-radius: var(--radio-lg);
-    background: var(--cielo);
-    display: grid;
-    place-items: end center;
-    padding-bottom: 32px;
-    transition: transform 200ms ease;
-}
-
-.precio__lienzo span {
-    display: block;
-    background: #FFFFFF;
-    border: 2px solid var(--tinta);
-    border-radius: 3px;
-    box-shadow: 0 6px 14px rgba(43,44,79,.16);
-}
-
-.precio:hover .precio__lienzo {
-    transform: translateY(-2px);
-}
-
-.precio__datos {
-    display: grid;
-    gap: var(--esp-2);
-}
-
-.precios__otros {
-    margin-top: var(--esp-7);
-    max-width: 760px;
-}
-
-.precios__otros li {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--esp-5);
-    align-items: baseline;
-}
-
-.precios__otros .filas__valor {
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* Celular */
-@media (max-width: 639px) {
-    .precios__otros li {
-        flex-direction: column;
-        gap: var(--esp-1);
-    }
-
-    .precios__otros .filas__valor {
-        white-space: normal;
-        text-align: left;
-        align-self: stretch;
-        margin: 0;
-        width: 100%;
-        max-width: none;
-        flex: none;
-    }
-}
-
-.precios__grupo {
-    font-family: var(--letra-serif);
-    font-size: var(--txt-tarjeta);
-    font-weight: 500;
-    margin: 0 0 var(--esp-5);
-}
-
-.precio__lienzo--madera span {
-    background: linear-gradient(180deg, #C99A66, #B07F4C);
-    border-color: #6E4A2A;
-}
-
-.precio__datos h4 {
-    font-family: var(--letra-serif);
-    font-size: var(--txt-tarjeta);
-    font-weight: 500;
-    margin: 0;
-}
-
-.precio__medida {
-    color: var(--tinta-suave);
-    margin: 0;
-}
-
-.precio__valor {
-    font-family: var(--letra-serif);
-    font-size: clamp(28px, 2.6vw, 36px);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    margin: 0;
-}
-
-/* Celular */
-@media (max-width: 639px) {
-    .precio {
-        --cm: 4.5px;
-    }
-
-    .precio__lienzo {
-        height: 210px;
-        padding-bottom: 24px;
-    }
-}
-
-.lienzo--12x18 {
-    width: calc(12.7 * var(--cm));
-    height: calc(17.8 * var(--cm));
-}
-
-.lienzo--23x30 {
-    width: calc(23 * var(--cm));
-    height: calc(30 * var(--cm));
-}
-
-.lienzo--30x30 {
-    width: calc(30.5 * var(--cm));
-    height: calc(30.5 * var(--cm));
-}
-
-.lienzo--19x19 {
-    width: calc(19 * var(--cm));
-    height: calc(19 * var(--cm));
-}
-
-.lienzo--25x25 {
-    width: calc(25 * var(--cm));
-    height: calc(25 * var(--cm));
-}
-
-.lienzo--35x40 {
-    width: calc(35 * var(--cm));
-    height: calc(40 * var(--cm));
-}
-
 /* ===== TRABAJOS ENTREGADOS ===== */
-/* El muro de fotos de retratos. */
+/* El fondo de la sección; la galería está en css/galeria.css. */
 
 #trabajos {
     background: var(--beige-banda);
-}
-
-.muro {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
-}
-
-/* Celular */
-@media (max-width: 639px) {
-    .muro {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    #trabajos {
-        --portada-margen: 2;
-    }
 }
 
 /* ===== INSTAGRAM ===== */
@@ -2661,19 +2481,52 @@ html:not([data-movimiento="off"]) :is(.marco__img, .cuadro__imagen > img) {
     background: radial-gradient(ellipse 70% 62% at var(--vx, 50%) var(--vy, 62%), color-mix(in oklab, var(--calma, var(--card)) var(--calma-k, 34%), transparent), transparent 72%);
 }
 
-.resena {
-    aspect-ratio: 4 / 5;
+/* Los chats de los clientes: cinco en fila en el computador
+   y una fila que se corre de lado en el celular y la tablet. */
+.resenas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--esp-4);
 }
 
-/* Celular */
-@media (max-width: 639px) {
+.resena {
+    margin: 0;
+    overflow: clip;
+    border-radius: var(--radio-lg);
+    border: 1px solid var(--linea);
+    background: var(--superficie-local);
+}
+
+.resena img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Celular y tablet */
+@media (max-width: 1023px) {
+    .resenas {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: min(62vw, 280px);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: calc(-1 * var(--margen));
+        padding: 0 var(--margen) var(--esp-2);
+        scroll-padding-inline: var(--margen);
+    }
+
     .resena {
-        aspect-ratio: 3 / 4;
+        scroll-snap-align: start;
     }
 }
 
 .marco--4x3 {
     aspect-ratio: 4 / 3;
+}
+
+.marco--4x5 {
+    aspect-ratio: 4 / 5;
 }
 
 .foto--arriba {
