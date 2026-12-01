@@ -1,0 +1,276 @@
+/* ===== FRASES REALES EN PRODUCTOS ===== */
+/* Tres frases de los chats de clientes debajo del título de productos.
+   Todo el bloque lleva a la sección de reseñas. */
+
+.pruebas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: var(--esp-4);
+    text-decoration: none;
+    color: var(--tinta);
+}
+
+.pruebas__frase {
+    position: relative;
+    padding: 8px 14px;
+    border-radius: 16px 16px 16px 4px;
+    background: #DCF8C6;
+    box-shadow: 0 6px 14px -10px rgba(43, 30, 20, .45);
+    font: 500 15px/1.2 var(--letra-texto);
+}
+
+.pruebas__frase:nth-child(2) {
+    rotate: -1.5deg;
+}
+
+.pruebas__frase:nth-child(3) {
+    rotate: 1deg;
+}
+
+.pruebas__ver {
+    padding: 4px 2px;
+    font: 600 14px/1.2 var(--letra-texto);
+    color: var(--oro-oscuro);
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .pruebas:hover .pruebas__ver {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+
+/* ===== FRANJA DE CONFIANZA ===== */
+/* Las tres respuestas que quitan el miedo a pedir, junto a los botones
+   de WhatsApp del simulador y de "Arma tu pedido". */
+
+.confianza,
+footer.pie ul.confianza {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 500 13px/1.3 var(--letra-texto);
+    color: var(--tinta-suave);
+}
+
+.confianza li {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+/* ===== MINI RESEÑA DEL SIMULADOR ===== */
+/* Una frase real de un chat debajo de "Pedir este tamaño", justo
+   cuando la persona está decidiendo. Lleva a las reseñas. */
+
+.mini-resena {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(43, 44, 79, .05);
+    text-decoration: none;
+    color: var(--tinta);
+}
+
+.mini-resena__comillas {
+    flex: none;
+    font: 600 44px/0.6 var(--letra-serif);
+    color: var(--oro-medio);
+    translate: 0 8px;
+}
+
+.mini-resena__texto {
+    display: grid;
+    gap: 3px;
+}
+
+.mini-resena__texto b {
+    font: 600 18px/1.2 var(--letra-serif);
+}
+
+.mini-resena__texto small {
+    font: 500 13px/1.2 var(--letra-texto);
+    color: var(--tinta-suave);
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .mini-resena:hover small {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+/* Celular */
+@media (max-width: 639px) {
+    .pruebas__frase {
+        padding: 7px 12px;
+        font-size: 14px;
+    }
+
+    .confianza,
+    footer.pie ul.confianza {
+        justify-content: flex-start;
+        gap: 6px 12px;
+    }
+}
+
+
+/* ===== PARA QUIÉN ES, EN PRODUCTOS ===== */
+/* Una línea suave debajo del título: recuerdo o regalo. */
+
+.seccion-titulo .seccion-titulo__para {
+    margin-top: 6px;
+    font: italic 500 19px/1.35 var(--letra-serif);
+    color: var(--oro-oscuro);
+}
+
+
+/* ===== INVITACIÓN A PROBAR CON SU FOTO ===== */
+/* Debajo de la pared: lleva a "Prueba con tu foto" de Arma tu pedido
+   y abre la galería (js/probar-foto.js). */
+
+.probar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--esp-5);
+    margin-top: var(--esp-6);
+    padding: var(--esp-4) var(--esp-5);
+    border-radius: var(--radio-lg);
+    background: linear-gradient(120deg, #E9ECFB, #FBEFF4);
+    box-shadow:
+        0 0 0 1px rgba(43, 44, 79, .08),
+        0 18px 36px -24px rgba(43, 44, 79, .45);
+    text-decoration: none;
+    color: var(--tinta);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.probar:active {
+    transform: scale(.99);
+}
+
+.probar__fotos {
+    position: relative;
+    width: 72px;
+}
+
+.probar__pintura {
+    display: block;
+    width: 72px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    padding: 4px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #6B4729, #3F2715 60%, #5B3B22);
+    box-shadow: 0 10px 18px -10px rgba(40, 26, 14, .6);
+    rotate: -4deg;
+}
+
+.probar__celular {
+    position: absolute;
+    right: -12px;
+    bottom: -8px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 6px 14px -6px rgba(43, 44, 79, .5);
+    font-size: 18px;
+}
+
+.probar__texto {
+    display: grid;
+    gap: 4px;
+}
+
+.probar__texto strong {
+    font: 600 21px/1.2 var(--letra-serif);
+}
+
+.probar__texto span {
+    font: 500 15px/1.4 var(--letra-texto);
+    color: var(--tinta-suave);
+}
+
+.probar__boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--oro-claro), var(--oro-medio));
+    box-shadow: 0 8px 16px -10px rgba(160, 122, 44, .8);
+    font: 600 15px/1 var(--letra-texto);
+    white-space: nowrap;
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .probar:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            0 0 0 1px rgba(43, 44, 79, .1),
+            0 24px 40px -24px rgba(43, 44, 79, .5);
+    }
+}
+
+/* Celular: foto y texto arriba, botón ancho abajo */
+@media (max-width: 639px) {
+    .probar {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--esp-4) var(--esp-4);
+        margin-top: var(--esp-5);
+        padding: var(--esp-4);
+    }
+
+    .probar__fotos,
+    .probar__pintura {
+        width: 60px;
+    }
+
+    .probar__texto strong {
+        font-size: 18px;
+    }
+
+    .probar__texto span {
+        font-size: 14px;
+    }
+
+    .probar__boton {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* ===== BARRA DE WHATSAPP CON LA CARA DE DAHIANA ===== */
+/* En el celular el botón de abajo lleva su foto: se le escribe a una persona. */
+
+.barra-acciones__dahiana {
+    gap: 10px;
+}
+
+.barra-acciones__dahiana img {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px #FFF8EE;
+}

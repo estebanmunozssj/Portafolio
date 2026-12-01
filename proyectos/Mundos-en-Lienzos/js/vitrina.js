@@ -22,7 +22,7 @@
     /* ---------- Mostrar la opción escogida ---------- */
     function mostrar(opcion) {
       total.textContent = opcion.dataset.precio;
-      botonPedir.href = 'https://wa.me/?text=' + opcion.dataset.mensaje;
+      botonPedir.href = 'https://wa.me/573157349489?text=' + opcion.dataset.mensaje;
 
       // Maceta: tamaño
       if (crece) crece.style.setProperty('--escala', opcion.dataset.escala);

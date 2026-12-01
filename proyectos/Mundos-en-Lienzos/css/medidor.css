@@ -662,18 +662,47 @@ main > #precios {
     }
 }
 
-/* Celular: una tarjeta debajo de otra */
+/* Celular: las dos tarjetas con foto lado a lado, foto arriba y texto
+   debajo; la de resina ocupa la fila de abajo entera */
 @media (max-width: 639px) {
+    .extras {
+        margin-top: var(--esp-7);
+    }
+
     .extras__rejilla {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--esp-3);
+    }
+
+    .extra {
+        padding: var(--esp-4);
     }
 
     .extra--foto {
-        grid-template-columns: 88px minmax(0, 1fr);
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: var(--esp-3);
+        text-align: center;
     }
 
     .extra__foto {
-        width: 88px;
+        width: 76px;
+    }
+
+    .extra h4 {
+        font-size: 17px;
+    }
+
+    .extra p {
+        font-size: 14px;
+    }
+
+    .extra__precio {
+        font-size: 22px;
+    }
+
+    .extra--resina {
+        grid-column: 1 / -1;
     }
 }
 
@@ -727,4 +756,18 @@ main > #precios {
     .medidor__cuadro {
         transition: none;
     }
+}
+
+
+/* ===== CUÁNTO SE PAGA PARA EMPEZAR ===== */
+/* Debajo del total: la mitad del precio, que cambia con el tamaño (js/medidor.js). */
+
+.medidor__separas {
+    margin: calc(-1 * var(--esp-3)) 0 0;
+    font: 500 14px/1.4 var(--letra-texto);
+    color: var(--tinta-suave);
+}
+
+.medidor__separas b {
+    color: var(--tinta);
 }

@@ -163,3 +163,121 @@ main > section.pasillo:not(.portada) { height: 100vh; height: 100svh; min-height
 .luz-final__trazo { width: 200px; color: var(--lila-2); margin-top: -4px; }
 .luz-final__flecha { margin-top: 8px; font-size: 28px; color: var(--lila-texto); animation: paso 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .luz-final__flecha { animation: none; } }
+
+/* ===== BAJADA Y "VER PRECIOS" DE LA PORTADA ===== */
+/* Una línea que dice qué hago y desde cuánto; al final, un enlace
+   para saltar el pasillo e ir directo a los precios. */
+
+.titulo .titulo__bajada {
+    max-width: 30em;
+    margin: 14px 0 0;
+    font: 500 17px/1.45 var(--f-text);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--tinta);
+}
+
+.titulo__precios {
+    font-weight: 700;
+    color: #A07A2C;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .titulo__precios:hover {
+        color: var(--tinta);
+    }
+}
+
+
+/* ===== CELULAR Y TABLET: LUZ DEL CIELO ===== */
+/* El resplandor crema ya no es una mancha detrás del texto: baja desde
+   arriba, como luz del cielo, y se apaga antes del cuadro. Unos rayos
+   muy suaves caen sobre la obra. */
+
+@media (max-width: 1023px) {
+    .titulo .titulo__bajada {
+        max-width: 26em;
+        margin-top: 8px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .titulo::before {
+        inset: calc(-1 * (var(--nav) + 40px)) -16px -28px;
+        background:
+            linear-gradient(180deg,
+                rgba(255, 249, 238, 1) 0%,
+                rgba(255, 245, 230, .94) 45%,
+                rgba(255, 242, 224, .72) 72%,
+                rgba(255, 242, 224, 0) 100%);
+    }
+
+    .titulo::after {
+        content: "";
+        position: absolute;
+        z-index: -2;
+        top: calc(-1 * (var(--nav) + 40px));
+        left: 50%;
+        width: 170%;
+        height: 72svh;
+        translate: -50% 0;
+        pointer-events: none;
+        background:
+            repeating-conic-gradient(from 160deg at 50% 0%,
+                rgba(255, 248, 232, .5) 0deg 3deg,
+                rgba(255, 248, 232, 0) 3deg 9deg);
+        -webkit-mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 30%, transparent 85%);
+        mask-image: radial-gradient(ellipse 60% 100% at 50% 0%, #000 30%, transparent 85%);
+        opacity: .55;
+    }
+
+    .titulo h1 {
+        text-shadow: 0 0 22px rgba(255, 249, 238, .9);
+    }
+
+    /* el aviso se pone justo encima de la ficha, sin taparla */
+    .aviso {
+        bottom: calc(var(--bar, 0px) + 24px + var(--alto-ficha, 96px));
+    }
+}
+
+/* Celulares angostos: la ficha con letra un poco más pequeña para que el
+   nombre de la obra no se parta en tres renglones */
+@media (max-width: 379px) {
+    .titulo h1 {
+        font-size: 36px;
+    }
+
+    .fichas .cartela__titulo {
+        font-size: 19px;
+    }
+
+    .fichas .cartela__valor strong {
+        font-size: 20px;
+    }
+}
+
+/* Tablet y celular: en la ficha compacta se esconde "Precio base",
+   pero "Desde" se deja para que el precio no parezca el de esa obra */
+@media (max-width: 1023px) {
+    .fichas .cartela__valor--desde span {
+        display: block;
+    }
+}
+
+/* Celulares bajitos: se quitan la línea "Exposición" y el aviso
+   para que el cuadro tenga sitio entre el texto y la ficha */
+@media (max-width: 1023px) and (max-height: 700px) {
+    .titulo > p:first-child {
+        display: none;
+    }
+
+    .aviso {
+        visibility: hidden;
+    }
+}

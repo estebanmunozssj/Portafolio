@@ -524,11 +524,6 @@
         margin-left: 0;
     }
 
-    [data-momento="capitulos"]:not(.esta-activo) .escena--entrega,
-    [data-momento="capitulos"]:not(.esta-activo) .escena.progreso {
-        aspect-ratio: 4 / 4.6;
-    }
-
     [data-momento="capitulos"] .cap__paso p {
         padding-left: 0;
     }

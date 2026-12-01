@@ -476,6 +476,13 @@ html:not([data-movimiento="off"]) .ig.ig--visible .ig__post {
     }
 }
 
+/* Celular: la lista de lo que subo sobra, el celular de Instagram ya lo muestra */
+@media (max-width: 639px) {
+    .ig__lista {
+        display: none;
+    }
+}
+
 @media (max-width: 399px) {
     .ig {
         margin-inline: calc(var(--esp-2) * -1);

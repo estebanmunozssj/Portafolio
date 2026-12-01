@@ -492,6 +492,33 @@ footer.pie .pie2__columnas a:focus-visible::after {
         gap: var(--esp-3);
     }
 
+    /* en celular los enlaces de cada tarjeta van en dos columnas, sin flechita */
+    .pie2__columna {
+        padding: var(--esp-3) var(--esp-4);
+    }
+
+    footer.pie .pie2__columnas h3 {
+        font-size: 23px;
+    }
+
+    footer.pie .pie2__columnas ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--esp-4);
+    }
+
+    footer.pie .pie2__columnas a {
+        padding: 8px 0;
+        font-size: 14px;
+    }
+
+    footer.pie .pie2__columnas li:nth-last-child(2):nth-child(odd) a {
+        border-bottom: 0;
+    }
+
+    footer.pie .pie2__columnas a::after {
+        display: none;
+    }
+
     .pie2__miniaturas a {
         width: 64px;
         height: 64px;

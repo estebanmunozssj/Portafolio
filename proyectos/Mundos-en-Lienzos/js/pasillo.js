@@ -6,7 +6,7 @@
 // Las obras que se exhiben en las pruebas del hero.
 // Precio según el tamaño de la lista de Dahiana. El tamaño de cada lienzo se dedujo por la forma de la foto
 // (el único lienzo cuadrado es el grande): confirmarlo con ella. El retablo redondo de 19 × 19 sí está confirmado.
-const WA = "https://wa.me/?text=";
+const WA = "https://wa.me/573157349489?text=";
 const T = {
   pequeño: { tamaño: "Pequeño", medida: "12,7 × 17,8 cm", cm: [12.7, 17.8], precio: "$55.000" },
   mediano: { tamaño: "Mediano", medida: "23 × 30 cm", cm: [23, 30], precio: "$70.000" },
@@ -15,9 +15,9 @@ const T = {
 };
 const OBRAS = [
   // la primera obra siempre: el retrato del abrazo (muy especial para Dahiana; el señor ya falleció,
-  // por eso el nombre no dice "papá"). El tamaño no se sabe: se cotiza.
+  // por eso el nombre no dice "papá"). El tamaño no se sabe: se muestra el precio desde.
   { id: "papa-hijo", titulo: "Un abrazo para siempre", img: "img/pasillo/papa-hijo.avif", w: 710, h: 938, tecnica: "Pintura a mano sobre madera",
-    tamaño: "Retrato familiar", medida: "El tamaño lo eliges", precio: "Se cotiza", etiquetaPrecio: "Precio",
+    tamaño: "Retrato familiar", medida: "El tamaño lo eliges", precio: "$55.000", etiquetaPrecio: "Desde",
     alt: "Retrato pintado a mano de un hombre con gorra negra y amarilla abrazando a un niño pequeño, los dos sonriendo, sobre fondo verde", como: "el del abrazo", tipo: "un retrato familiar" },
   { id: "linda", titulo: "Linda", img: "img/pasillo/linda.avif", w: 826, h: 1100, tecnica: "Pintura a mano sobre lienzo", ...T.mediano,
     alt: "Retrato de Linda, una gata carey de ojos verdes sobre fondo verde oliva", como: "el de Linda", tipo: "un lienzo" },
@@ -60,7 +60,7 @@ const htmlCartela = (o, i, total, opciones = {}) => {
    <p class="cartela__autora">${opciones.autora ?? "Dahiana Ortega · Yotoco"}</p>
    <div class="cartela__medida">${escala(o)}<p><span>${o.tecnica}</span><strong>${o.medida}</strong></p></div>
    <div class="cartela__pie">
-     <p class="cartela__valor"><span>${opciones.etiquetaPrecio ?? o.etiquetaPrecio ?? "Precio base"}</span><strong>${o.precio}</strong></p>
+     <p class="cartela__valor${(opciones.etiquetaPrecio ?? o.etiquetaPrecio) === "Desde" ? " cartela__valor--desde" : ""}"><span>${opciones.etiquetaPrecio ?? o.etiquetaPrecio ?? "Precio base"}</span><strong>${o.precio}</strong></p>
      <a class="cartela__boton" href="${WA}${encodeURIComponent(msj)}">
        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 0 0-5.6 9.8L1.5 14.5l3.3-.9A6.5 6.5 0 1 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
        ${opciones.boton ?? "Quiero uno así"}</a>
@@ -109,20 +109,30 @@ const htmlCartela = (o, i, total, opciones = {}) => {
     const u = h / 900;
     const verEsc = P / (P + VER);
     const HW = movil ? w * .64 : Math.max(w * .62, 640 * u);     // medio ancho del pasillo
-    capa.style.perspective = P + "px"; capa.style.perspectiveOrigin = `${w / 2}px ${h * .46}px`;
+    // en celular el cuadro va en el hueco libre entre el texto de arriba y la ficha de abajo
+    // (dejando sitio para el aviso), y nunca más alto que ese hueco: así el texto no lo tapa
+    let vy = h * .46, altoLibre = Infinity;
+    if (movil) {
+      const arriba = titulo.getBoundingClientRect().bottom + 14;
+      const conAviso = getComputedStyle(document.getElementById("aviso")).visibility !== "hidden";
+      const abajo = cartelas[0].getBoundingClientRect().top - (conAviso ? 58 : 16);
+      if (abajo - arriba > h * .2) { vy = (arriba + abajo) / 2; altoLibre = (abajo - arriba) / verEsc; }
+    }
+    capa.style.perspective = P + "px"; capa.style.perspectiveOrigin = `${w / 2}px ${vy}px`;
     const ox = movil ? 0 : Math.min(HW * .34, w * .16 / verEsc); // corrimiento de las obras a los lados
     const tamaños = ITEMS.map((o) => {
       const asp = o.w / o.h;
       let ph = (movil ? 600 : 700) * u;
       ph = Math.min(ph, (movil ? .74 : .4) * w / (verEsc * asp));
       if (movil && asp > .95) ph *= .84;   // las cuadradas y redondas un poco más pequeñas en celular
+      ph = Math.min(ph, altoLibre);
       return { pw: ph * asp, ph };
     });
     const maxPh = Math.max(...tamaños.map((t) => t.ph));
     const techo = -(maxPh / 2 + 420 * u);
     const suelo = maxPh / 2 + (movil ? 420 : 300) * u;
     els.forEach((el, i) => { el.style.width = tamaños[i].pw + "px"; el.style.height = tamaños[i].ph + "px"; });
-    medidas = { w, h, vx: w / 2, vy: h * .46, HW, techo, suelo, ox, tamaños, movil, zocalo: 90 * u, riel: techo + (suelo - techo) * .055 };
+    medidas = { w, h, vx: w / 2, vy, HW, techo, suelo, ox, tamaños, movil, zocalo: 90 * u, riel: techo + (suelo - techo) * .055 };
   };
 
   // dibuja el pasillo con perspectiva de un punto: sala oscura de galería, rieles en el techo, piso de madera oscura
@@ -362,8 +372,12 @@ const htmlCartela = (o, i, total, opciones = {}) => {
 
   // la ficha va del lado contrario a la obra
   const estado = { cam: 0 };
-  medir(); pintar(0);
-  addEventListener("resize", () => { medir(); pintar(estado.cam); });
+  // el alto de la primera ficha: el aviso "Baja para recorrer" se pone justo encima (pasillo.css)
+  const medirFicha = () => document.querySelector(".pasillo").style.setProperty("--alto-ficha", cartelas[0].offsetHeight + "px");
+  medirFicha(); medir(); pintar(0);
+  addEventListener("resize", () => { medirFicha(); medir(); pintar(estado.cam); });
+  // cuando cargan las letras el título cambia de alto: se vuelve a medir
+  document.fonts?.ready.then(() => { medirFicha(); medir(); pintar(estado.cam); });
   if (!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;

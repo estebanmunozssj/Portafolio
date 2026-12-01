@@ -27,6 +27,10 @@
   // 30,5 se escribe con coma, como en Colombia
   const conComa = (numero) => String(numero).replace('.', ',');
 
+  // la mitad del precio, con puntos de miles: "$70.000" → "$35.000"
+  const separas = medidor.querySelector('[data-separas]');
+  const mitad = (texto) => '$' + (Number(texto.replace(/\D/g, '')) / 2).toLocaleString('es-CO');
+
 
   // Las fotos de todos los tamaños se cargan de una vez, para que el cambio sea inmediato
   tallas.forEach((talla) => {
@@ -63,7 +67,8 @@
     cotaAncho.textContent = conComa(talla.dataset.ancho) + ' cm';
     cotaAlto.textContent = conComa(talla.dataset.alto) + ' cm';
     precio.textContent = talla.dataset.precio;
-    botonPedir.href = 'https://wa.me/?text=' + talla.dataset.mensaje;
+    if (separas) separas.textContent = mitad(talla.dataset.precio);
+    botonPedir.href = 'https://wa.me/573157349489?text=' + talla.dataset.mensaje;
   }
 
 

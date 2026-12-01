@@ -133,7 +133,7 @@
         mensaje += " Te mando la foto.";
 
         burbuja.textContent = mensaje;
-        boton.href = "https://wa.me/?text=" + encodeURIComponent(mensaje);
+        boton.href = "https://wa.me/573157349489?text=" + encodeURIComponent(mensaje);
     }
 
     /* ---------- "Prueba con tu foto": efecto de pintura al óleo ----------
