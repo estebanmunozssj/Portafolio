@@ -150,3 +150,16 @@ main > section.pasillo:not(.portada) { height: 100vh; height: 100svh; min-height
 .sin-js img { display: block; width: 100%; height: auto; padding: 3%; background: linear-gradient(160deg, #7A5232, #4A2E19 45%, #5E3C22 70%, #3A2313); box-shadow: 0 30px 50px -22px rgba(40,26,14,.55); }
 .sin-js figcaption { margin-top: 12px; font-size: 14px; color: var(--tinta-2); }
 @media (max-width: 1023px) { .sin-js { right: auto; left: 50%; top: auto; bottom: 6svh; width: min(62vw, 360px); transform: translateX(-50%); } }
+
+/* Mensaje dentro de la luz al salir del pasillo: llena el espacio crema
+   mientras la pared sube (se ve con la misma opacidad que la luz). */
+.luz-final__mensaje { position: absolute; left: 50%; top: calc(var(--nav, 64px) + 6svh); translate: -50% 0; display: grid; justify-items: center; gap: 6px;
+  width: min(92vw, 520px); text-align: center; isolation: isolate; color: var(--tinta); }
+.luz-final__mancha { position: absolute; z-index: -1; border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%; opacity: .7; }
+.luz-final__mancha--1 { width: 230px; height: 170px; left: -4%; top: -20px; background: radial-gradient(circle at 45% 45%, #C9CFF0, transparent 70%); }
+.luz-final__mancha--2 { width: 220px; height: 170px; right: -4%; top: 30px; background: radial-gradient(circle at 55% 55%, #F6CDB9, transparent 70%); }
+.luz-final__antes { margin: 0; font: 600 13px/1 var(--f-text); letter-spacing: .14em; text-transform: uppercase; color: var(--lila-texto); }
+.luz-final__titulo { margin: 0; font: 600 clamp(40px, 9vw, 72px)/1.05 var(--f-script); }
+.luz-final__trazo { width: 200px; color: var(--lila-2); margin-top: -4px; }
+.luz-final__flecha { margin-top: 8px; font-size: 28px; color: var(--lila-texto); animation: paso 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .luz-final__flecha { animation: none; } }

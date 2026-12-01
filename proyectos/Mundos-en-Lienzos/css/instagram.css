@@ -1,0 +1,712 @@
+/* ===== INSTAGRAM ===== */
+/* Texto a la izquierda y, a la derecha, un celular con el perfil de
+   @mundosenlienzos: cabecera, destacadas y cuadrícula con trabajos reales.
+   Detrás asoman dos polaroids y un sticker. Todo el celular es un enlace. */
+
+.ig {
+    --ig-borde: color-mix(in oklab, var(--tinta) 12%, transparent);
+    --ig-gris: color-mix(in oklab, var(--tinta) 55%, var(--fondo));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--esp-8);
+    margin-top: var(--esp-8);
+    padding: var(--esp-8);
+    border-radius: 32px;
+    background:
+        radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--lavanda) 35%, transparent), transparent 60%),
+        radial-gradient(90% 70% at 0% 100%, color-mix(in oklab, #F2B8A0 30%, transparent), transparent 60%),
+        var(--fondo);
+    box-shadow: 0 1px 0 var(--ig-borde), 0 24px 60px -36px color-mix(in oklab, var(--tinta) 45%, transparent);
+    overflow: hidden;
+}
+
+/* --- Texto --- */
+
+.ig__texto {
+    display: grid;
+    gap: var(--esp-5);
+    justify-items: start;
+}
+
+.ig__usuario {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    margin: 0;
+    padding: 6px 14px 6px 10px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--lavanda) 30%, var(--fondo));
+    font-weight: 600;
+    font-size: var(--txt-pequeno);
+    color: var(--tinta);
+}
+
+.ig__usuario svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ig__titulo {
+    font-family: var(--letra-titulo);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: 0;
+    margin: 0;
+}
+
+.ig__intro {
+    margin: 0;
+    max-width: 34ch;
+    color: var(--tinta-suave);
+    font-size: var(--txt-cuerpo);
+}
+
+.ig__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--esp-4);
+}
+
+.ig__lista li {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    align-items: center;
+    gap: var(--esp-3);
+    color: var(--tinta-suave);
+    font-size: var(--txt-pequeno);
+}
+
+.ig__lista strong {
+    display: block;
+    color: var(--tinta);
+    font-size: var(--txt-cuerpo);
+    font-weight: 600;
+}
+
+.ig__icono {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--tinta);
+    color: var(--fondo);
+    font-size: 14px;
+    line-height: 1;
+}
+
+.ig__boton {
+    margin-top: var(--esp-2);
+}
+
+/* --- Escena: polaroids, celular y sticker --- */
+
+.ig__escena {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    padding-block: var(--esp-7);
+}
+
+.ig__polaroid {
+    position: absolute;
+    margin: 0;
+    width: 150px;
+    padding: 8px 8px 30px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 18px 40px -20px color-mix(in oklab, var(--tinta) 60%, transparent);
+    transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.ig__polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.ig__polaroid--1 {
+    top: 12%;
+    left: 0;
+    transform: rotate(-9deg);
+}
+
+.ig__polaroid--2 {
+    bottom: 10%;
+    right: 0;
+    transform: rotate(8deg);
+}
+
+.ig__sticker {
+    position: absolute;
+    top: 4%;
+    right: 6%;
+    z-index: 2;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--fondo);
+    font-family: var(--letra-titulo);
+    font-size: 22px;
+    line-height: 1;
+    transform: rotate(6deg);
+    box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--tinta) 80%, transparent);
+}
+
+/* El celular */
+.ig__telefono {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(320px, 100%);
+    padding: 10px;
+    border-radius: 44px;
+    background: var(--tinta);
+    box-shadow:
+        inset 0 0 0 2px color-mix(in oklab, #fff 14%, transparent),
+        0 40px 70px -30px color-mix(in oklab, var(--tinta) 70%, transparent);
+    color: #1d1d27;
+    text-decoration: none;
+    transform: rotate(-2deg);
+    transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.ig__telefono:focus-visible {
+    outline: 3px solid var(--lila-3);
+    outline-offset: 6px;
+}
+
+.ig__pantalla {
+    display: grid;
+    gap: 12px;
+    padding: 18px 0 0;
+    border-radius: 34px;
+    background: #fff;
+    overflow: hidden;
+    font-family: var(--letra-texto);
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.ig__barra,
+.ig__cabecera,
+.ig__bio,
+.ig__acciones {
+    padding-inline: 14px;
+}
+
+.ig__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.ig__barra svg {
+    width: 20px;
+    height: 20px;
+}
+
+.ig__cabecera {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ig__avatar {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    padding: 3px;
+    border-radius: 50%;
+    background: conic-gradient(from 200deg, var(--lavanda), #F2B8A0, var(--lila-3), var(--lavanda));
+}
+
+.ig__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    object-fit: cover;
+    background: #fff;
+}
+
+.ig__datos {
+    flex: 1;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    font-size: 11px;
+    color: #555;
+}
+
+.ig__datos strong {
+    display: block;
+    color: #1d1d27;
+    font-size: 15px;
+}
+
+.ig__bio {
+    display: grid;
+    gap: 1px;
+}
+
+.ig__bio span:nth-child(2) {
+    color: #8a8a99;
+}
+
+.ig__acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.ig__accion {
+    display: grid;
+    place-items: center;
+    height: 30px;
+    border-radius: 8px;
+    background: #efeff4;
+    font-weight: 600;
+}
+
+.ig__accion--seguir {
+    background: var(--tinta);
+    color: #fff;
+    transition: background-color 200ms ease;
+}
+
+.ig__telefono:hover .ig__accion--seguir {
+    background: var(--lila-3);
+}
+
+.ig__destacadas {
+    display: flex;
+    gap: 12px;
+    padding-inline: 14px;
+    overflow: hidden;
+}
+
+.ig__destacada {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    white-space: nowrap;
+}
+
+.ig__circulo {
+    width: 52px;
+    height: 52px;
+    padding: 2px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5px #d6d6df;
+}
+
+.ig__circulo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ig__pestanas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    border-top: 1px solid #ececf2;
+    color: #a3a3b2;
+}
+
+.ig__pestanas svg {
+    width: 20px;
+    height: 20px;
+    margin-block: 8px;
+}
+
+.ig__pestanas svg:first-child {
+    color: #1d1d27;
+}
+
+.ig__cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: -12px;
+}
+
+.ig__post {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #eee;
+}
+
+.ig__post img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Íconos de reel y de varias fotos, como en Instagram */
+.ig__post--reel::after,
+.ig__post--varias::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5));
+}
+
+.ig__post--reel::after {
+    clip-path: polygon(20% 10%, 90% 50%, 20% 90%);
+}
+
+.ig__post--varias::after {
+    clip-path: polygon(0 25%, 75% 25%, 75% 100%, 0 100%, 0 25%, 25% 25%, 25% 0, 100% 0, 100% 75%, 75% 75%, 75% 25%);
+}
+
+/* --- Movimiento --- */
+
+@media (hover: hover) {
+    .ig__escena:hover .ig__telefono {
+        transform: rotate(0deg) translateY(-6px);
+    }
+
+    .ig__escena:hover .ig__polaroid--1 {
+        transform: rotate(-14deg) translate(-12px, -6px);
+    }
+
+    .ig__escena:hover .ig__polaroid--2 {
+        transform: rotate(13deg) translate(12px, 6px);
+    }
+
+    .ig__post:hover img {
+        transform: scale(1.08);
+    }
+}
+
+/* Al entrar en pantalla las fotos de la cuadrícula aparecen una a una
+   (js/instagram.js pone .ig--visible). Sin JS se ven desde el principio. */
+html:not([data-movimiento="off"]) .ig[data-ig-listo] .ig__post {
+    opacity: 0;
+    transform: scale(.92);
+    transition: opacity 500ms ease, transform 500ms cubic-bezier(.2, .8, .2, 1);
+    transition-delay: calc(var(--i, 0) * 70ms + 200ms);
+}
+
+html:not([data-movimiento="off"]) .ig.ig--visible .ig__post {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ig .ig__post,
+    .ig .ig__telefono,
+    .ig .ig__polaroid {
+        transition: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* --- Tableta --- */
+@media (max-width: 1023px) {
+    .ig {
+        gap: var(--esp-6);
+        padding: var(--esp-6);
+    }
+
+    .ig__polaroid {
+        width: 120px;
+    }
+}
+
+/* --- Celular y tableta vertical: texto arriba, celular abajo --- */
+@media (max-width: 799px) {
+    .ig {
+        grid-template-columns: 1fr;
+        padding: var(--esp-6) var(--esp-5) var(--esp-5);
+        border-radius: 24px;
+    }
+
+    .ig__boton {
+        justify-self: stretch;
+    }
+
+    .ig__escena {
+        padding-block: var(--esp-4) 0;
+    }
+
+    .ig__polaroid {
+        width: 110px;
+    }
+
+    .ig__polaroid--1 {
+        top: 18%;
+        left: -24px;
+    }
+
+    .ig__polaroid--2 {
+        bottom: 14%;
+        right: -24px;
+    }
+
+    .ig__sticker {
+        top: 0;
+        right: 0;
+        font-size: 19px;
+    }
+
+    .ig__telefono {
+        width: min(300px, 100%);
+    }
+}
+
+@media (max-width: 399px) {
+    .ig {
+        margin-inline: calc(var(--esp-2) * -1);
+        padding-inline: var(--esp-4);
+    }
+
+    .ig__telefono {
+        width: min(280px, 100%);
+    }
+
+    .ig__destacadas {
+        gap: 9px;
+    }
+}
+
+/* ===== MÁS DECORACIÓN ALREDEDOR DEL CELULAR ===== */
+/* Cuatro polaroids con cinta de papel, manchas de pintura, brillos,
+   una huella, un trazo de pincel y dos burbujas que flotan. */
+
+/* cinta de papel en cada polaroid */
+.ig__polaroid::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 54px;
+    height: 18px;
+    translate: -50% 0;
+    rotate: -5deg;
+    background: color-mix(in oklab, var(--lavanda) 70%, transparent);
+}
+
+.ig__polaroid:nth-of-type(even)::before {
+    background: color-mix(in oklab, #F2B8A0 80%, transparent);
+    rotate: 6deg;
+}
+
+.ig__polaroid--3 {
+    bottom: 34%;
+    left: -2%;
+    width: 120px;
+    transform: rotate(7deg);
+    z-index: 0;
+}
+
+.ig__polaroid--4 {
+    top: 30%;
+    right: -3%;
+    width: 120px;
+    transform: rotate(-6deg);
+    z-index: 0;
+}
+
+/* manchas de acuarela detrás de todo */
+.ig__mancha {
+    position: absolute;
+    z-index: -1;
+    border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+    filter: blur(2px);
+    opacity: .7;
+}
+
+.ig__mancha--1 {
+    width: 240px;
+    height: 220px;
+    top: 6%;
+    left: 14%;
+    background: radial-gradient(circle at 40% 40%, color-mix(in oklab, var(--lavanda) 80%, #fff), transparent 70%);
+}
+
+.ig__mancha--2 {
+    width: 260px;
+    height: 230px;
+    bottom: 2%;
+    right: 12%;
+    background: radial-gradient(circle at 60% 60%, color-mix(in oklab, #F2B8A0 85%, #fff), transparent 70%);
+}
+
+.ig__garabato {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.ig__garabato--brillo {
+    width: 34px;
+    top: 22%;
+    left: 22%;
+    color: var(--lila-3);
+    animation: ig-titilar 3.2s ease-in-out infinite;
+}
+
+.ig__garabato--brillo-2 {
+    width: 22px;
+    bottom: 24%;
+    right: 20%;
+    color: #E59A7D;
+    animation: ig-titilar 2.6s ease-in-out .8s infinite;
+}
+
+.ig__garabato--huella {
+    width: 40px;
+    bottom: 6%;
+    left: 16%;
+    color: color-mix(in oklab, var(--tinta) 75%, transparent);
+    rotate: -18deg;
+}
+
+.ig__garabato--trazo {
+    width: 140px;
+    top: -2%;
+    left: 4%;
+    color: color-mix(in oklab, #E59A7D 80%, transparent);
+    rotate: -8deg;
+}
+
+.ig__burbuja {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 12px 24px -12px color-mix(in oklab, var(--tinta) 70%, transparent);
+    font-size: 22px;
+    animation: ig-flotar 4.5s ease-in-out infinite;
+}
+
+.ig__burbuja svg {
+    width: 24px;
+    height: 24px;
+}
+
+.ig__burbuja--corazon {
+    top: 40%;
+    left: 15%;
+    color: #E5566B;
+}
+
+.ig__burbuja--pincel {
+    bottom: 26%;
+    right: 14%;
+    animation-delay: -2s;
+}
+
+@keyframes ig-titilar {
+    0%, 100% { transform: scale(.7) rotate(0deg); opacity: .5; }
+    50% { transform: scale(1.1) rotate(20deg); opacity: 1; }
+}
+
+@keyframes ig-flotar {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+@media (hover: hover) {
+    .ig__escena:hover .ig__polaroid--3 {
+        transform: rotate(11deg) translate(-10px, 6px);
+    }
+
+    .ig__escena:hover .ig__polaroid--4 {
+        transform: rotate(-10deg) translate(10px, -6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ig__garabato,
+    .ig__burbuja {
+        animation: none;
+    }
+}
+
+html[data-movimiento="off"] :is(.ig__garabato, .ig__burbuja) {
+    animation: none;
+}
+
+@media (max-width: 1023px) {
+    .ig__polaroid--3,
+    .ig__polaroid--4 {
+        width: 100px;
+    }
+}
+
+@media (max-width: 799px) {
+    .ig__polaroid--3 {
+        left: -30px;
+        bottom: 40%;
+        width: 92px;
+    }
+
+    .ig__polaroid--4 {
+        right: -30px;
+        top: 34%;
+        width: 92px;
+    }
+
+    .ig__burbuja {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .ig__burbuja--corazon {
+        left: -4px;
+        top: 30%;
+    }
+
+    .ig__burbuja--pincel {
+        right: -4px;
+        bottom: 20%;
+    }
+
+    .ig__garabato--brillo {
+        left: 2%;
+        top: 12%;
+    }
+
+    .ig__garabato--brillo-2 {
+        right: 4%;
+    }
+
+    .ig__garabato--huella {
+        left: 0;
+        bottom: 2%;
+    }
+
+    .ig__garabato--trazo {
+        width: 110px;
+        left: -10px;
+        top: -10px;
+    }
+}

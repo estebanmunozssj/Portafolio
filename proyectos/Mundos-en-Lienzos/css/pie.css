@@ -1,0 +1,519 @@
+/* ===== PIE DE PÁGINA ===== */
+/* Fondo azul tinta de borde a borde con una orilla de pintura arriba,
+   la firma "Por amor al arte", contacto en fichas, tres columnas de enlaces,
+   una mini galería de trabajos y "Volver arriba". */
+
+footer.despedida {
+    overflow-x: clip;
+    padding-bottom: 0;
+}
+
+.pie2 {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr);
+    grid-template-areas:
+        "marca columnas"
+        "marca galeria"
+        "legal legal"
+        "credito credito";
+    gap: var(--esp-7) var(--esp-8);
+    margin-top: var(--esp-8);
+    padding: var(--esp-8) 0 calc(var(--esp-6) + var(--bar));
+    color: var(--osc-tinta);
+    /* el fondo se estira de borde a borde de la pantalla sin crear scroll */
+    background: var(--osc-fondo);
+    box-shadow: 0 0 0 100vmax var(--osc-fondo);
+    clip-path: inset(0 -100vmax);
+}
+
+/* orilla de pintura: festón crema que cuelga sobre el azul, de borde a borde */
+.pie2::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: -1px;
+    width: 100vw;
+    height: 18px;
+    translate: -50% 0;
+    background: radial-gradient(circle at 14px 0, var(--fondo) 0 15px, transparent 15.5px) 0 0 / 28px 18px repeat-x;
+}
+
+/* manchas de color suaves sobre el azul */
+.pie2::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    translate: -50% 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(420px 320px at 92% 0%, rgba(162, 170, 219, .2), transparent 70%),
+        radial-gradient(360px 300px at 4% 100%, rgba(242, 184, 160, .14), transparent 70%);
+}
+
+.pie2 > * {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+/* --- Marca --- */
+
+.pie2__marca {
+    grid-area: marca;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--esp-3);
+}
+
+.pie2__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-3);
+    color: var(--osc-tinta);
+    text-decoration: none;
+    font: 600 22px/1 var(--letra-serif);
+}
+
+.pie2__logo img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--osc-fondo), 0 0 0 5px var(--osc-acento);
+}
+
+.pie2__logo em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--osc-acento);
+}
+
+.pie2__firma {
+    margin: var(--esp-3) 0 0;
+    font: 600 clamp(44px, 5vw, 68px)/1 var(--letra-titulo);
+    color: var(--fondo);
+    rotate: -3deg;
+}
+
+.pie2__trazo {
+    width: 200px;
+    margin-top: -14px;
+    color: #F2B8A0;
+}
+
+.pie2__intro {
+    max-width: 34ch;
+    margin: 0;
+    color: var(--osc-tinta-suave);
+}
+
+.pie2__contacto {
+    list-style: none;
+    margin: var(--esp-3) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+}
+
+.pie2__contacto :is(a, li > span) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 242, 224, .08);
+    box-shadow: inset 0 0 0 1px rgba(255, 242, 224, .16);
+    color: var(--osc-tinta);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.pie2__contacto a {
+    transition: background-color 200ms ease, transform 150ms ease;
+}
+
+.pie2__contacto a:hover {
+    background: rgba(255, 242, 224, .16);
+    transform: translateY(-2px);
+}
+
+/* --- Enlaces: cada grupo es una tarjetica con título en letra de pincel --- */
+
+.pie2__columnas {
+    grid-area: columnas;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--esp-3);
+}
+
+.pie2__columna {
+    padding: var(--esp-4) var(--esp-4) var(--esp-3);
+    border-radius: 20px;
+    background: rgba(255, 242, 224, .05);
+    box-shadow: inset 0 0 0 1px rgba(255, 242, 224, .1);
+}
+
+footer.pie .pie2__columnas h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    margin: 0 0 var(--esp-2);
+    font: 600 26px/1.1 var(--letra-titulo);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--fondo);
+}
+
+footer.pie .pie2__columnas h3 span {
+    font-size: 16px;
+}
+
+footer.pie .pie2__columnas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+}
+
+footer.pie .pie2__columnas a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-2);
+    padding: 9px 2px;
+    border-bottom: 1px dashed rgba(255, 242, 224, .12);
+    font: 500 15px/1.2 var(--letra-texto);
+    color: var(--osc-tinta-suave);
+    text-decoration: none;
+    transition: color 200ms ease, padding 250ms cubic-bezier(.2, .8, .2, 1);
+}
+
+footer.pie .pie2__columnas li:last-child a {
+    border-bottom: 0;
+}
+
+/* flechita que aparece y se corre al pasar */
+footer.pie .pie2__columnas a::after {
+    content: "→";
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    scale: 1;
+    color: #F2B8A0;
+    opacity: .5;
+    transition: transform 250ms cubic-bezier(.2, .8, .2, 1), opacity 200ms ease;
+}
+
+footer.pie .pie2__columnas a:hover,
+footer.pie .pie2__columnas a:focus-visible {
+    color: var(--fondo);
+    padding-left: 6px;
+}
+
+footer.pie .pie2__columnas a:hover::after,
+footer.pie .pie2__columnas a:focus-visible::after {
+    opacity: 1;
+    transform: translateX(3px);
+}
+
+/* --- Mini galería: se desliza de lado (con el dedo, arrastrando o con las flechas) --- */
+
+.pie2__galeria {
+    grid-area: galeria;
+    display: grid;
+    gap: var(--esp-3);
+    min-width: 0;
+}
+
+.pie2__galeria-cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-3);
+}
+
+.pie2__galeria-cabeza p {
+    margin: 0;
+    font: 600 13px/1.2 var(--letra-texto);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--osc-acento);
+}
+
+.pie2__flechas {
+    display: flex;
+    gap: var(--esp-2);
+}
+
+.pie2__flechas[hidden] {
+    display: none;
+}
+
+.pie2__flecha {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 242, 224, .1);
+    box-shadow: inset 0 0 0 1px rgba(255, 242, 224, .2);
+    color: var(--osc-tinta);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 200ms ease, opacity 200ms ease;
+}
+
+.pie2__flecha:hover {
+    background: rgba(255, 242, 224, .2);
+}
+
+.pie2__flecha:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.pie2__miniaturas {
+    list-style: none;
+    margin: 0;
+    padding: 6px 2px 10px;
+    display: flex;
+    gap: var(--esp-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    cursor: grab;
+    /* las orillas se desvanecen para que se note que hay más */
+    mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 40px), transparent);
+}
+
+.pie2__miniaturas::-webkit-scrollbar {
+    display: none;
+}
+
+.pie2__miniaturas.esta-arrastrando {
+    cursor: grabbing;
+    scroll-snap-type: none;
+}
+
+.pie2__miniaturas li {
+    flex: none;
+    scroll-snap-align: start;
+}
+
+.pie2__miniaturas a {
+    display: block;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px var(--osc-fondo), 0 0 0 5px rgba(192, 201, 238, .35);
+    transition: transform 250ms cubic-bezier(.2, .8, .2, 1), box-shadow 250ms ease;
+}
+
+.pie2__miniaturas li:nth-child(odd) a {
+    transform: translateY(4px);
+}
+
+.pie2__miniaturas a:hover {
+    transform: translateY(-4px) rotate(-4deg);
+    box-shadow: 0 0 0 3px var(--osc-fondo), 0 0 0 5px #F2B8A0;
+}
+
+.pie2__miniaturas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* --- Legal: derechos, firma del desarrollador y volver arriba --- */
+
+.pie2__legal {
+    grid-area: legal;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    flex-wrap: wrap;
+    padding-top: var(--esp-5);
+    border-top: 1px dashed rgba(255, 242, 224, .2);
+    font-size: var(--txt-pequeno);
+    color: var(--osc-tinta-suave);
+}
+
+/* la firma del desarrollador va de última, sola y centrada, pequeña */
+.pie2__credito {
+    grid-area: credito;
+    display: flex;
+    justify-content: center;
+    margin-top: calc(-1 * var(--esp-4));
+}
+
+/* firma "Hecho por Esteban Muñoz" con la iguana de estebandev.online (como en Piamonte) */
+.pie-autor {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px 0 6px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--osc-tinta-suave);
+    font-size: 13px;
+    text-decoration: none;
+    transition: background-color 200ms ease;
+}
+
+.pie-autor > span:not(.pie-insignia) {
+    opacity: .75;
+}
+
+.pie-autor strong {
+    font-weight: 600;
+}
+
+.pie-insignia {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #0A0A12;
+    box-shadow: 0 0 0 2px rgba(180, 255, 0, .35);
+    transition: transform 250ms cubic-bezier(.2, .8, .2, 1), box-shadow 250ms ease;
+}
+
+.pie-iguana {
+    width: 23px;
+    height: auto;
+    margin-left: 1px;
+    overflow: visible;
+}
+
+/* la iguana parpadea cada 5 segundos, como en el portafolio */
+.pie-iguana-parpado {
+    transform-box: fill-box;
+    transform-origin: top;
+    transform: scaleY(0);
+    animation: iguana-parpadeo 5s infinite;
+}
+
+@keyframes iguana-parpadeo {
+    0%, 92%, 100% { transform: scaleY(0); }
+    96% { transform: scaleY(1); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pie-autor:hover {
+        background: rgba(255, 242, 224, .16);
+    }
+
+    .pie-autor:hover .pie-insignia {
+        transform: rotate(-10deg) scale(1.1);
+        box-shadow: 0 0 0 2px #B4FF00;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pie-iguana-parpado {
+        animation: none;
+    }
+}
+
+.pie2__arriba {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 150ms ease;
+}
+
+.pie2__arriba:hover {
+    transform: translateY(-3px);
+}
+
+.pie2 :is(a):focus-visible {
+    outline: 3px solid var(--osc-acento);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* --- Tableta y celular --- */
+@media (min-width: 640px) and (max-width: 899px) {
+    .pie2__columnas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 899px) {
+    .pie2 {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "marca"
+            "columnas"
+            "galeria"
+            "legal"
+            "credito";
+        gap: var(--esp-7);
+        padding-top: var(--esp-7);
+    }
+}
+
+@media (max-width: 639px) {
+    .pie2__columnas {
+        grid-template-columns: 1fr;
+        gap: var(--esp-3);
+    }
+
+    .pie2__miniaturas a {
+        width: 64px;
+        height: 64px;
+    }
+
+    .pie2__legal {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--esp-3);
+    }
+
+
+    .pie2__arriba {
+        align-self: stretch;
+        justify-content: center;
+    }
+}
+
+/* estilos.css le pone display:grid a las listas del pie: la fila de trabajos va en línea */
+footer.pie .pie2__miniaturas {
+    display: flex;
+    gap: var(--esp-3);
+    margin: 0;
+    padding: 6px 2px 10px;
+}

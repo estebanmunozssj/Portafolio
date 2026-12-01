@@ -1,0 +1,751 @@
+/* ===== ARMA TU PEDIDO (cierre) ===== */
+/* Formulario de 5 pasos + un caballete donde el cuadro cambia en vivo:
+   lienzo (rectángulo), retablo (redondo de madera), maceta, funda o adorno.
+   Abajo, la burbuja con el mensaje que se va a mandar por WhatsApp.
+   js/pedido.js hace los cambios. */
+
+/* el pie ya no es de una pantalla fija: crece con su contenido */
+footer.despedida,
+footer.despedida:has(> .envoltura > .despedida__llamado) {
+    height: auto;
+    min-height: 0;
+    padding-top: var(--esp-8);
+}
+
+footer.despedida > .envoltura,
+footer.despedida:has(> .envoltura > .despedida__llamado) > .envoltura {
+    height: auto;
+    grid-template-rows: auto auto;
+    row-gap: var(--esp-8);
+}
+
+.pedido-zona {
+    position: relative;
+    display: grid;
+    gap: var(--esp-6);
+    padding: var(--esp-7);
+    border-radius: 36px;
+    background:
+        radial-gradient(50% 60% at 100% 0%, color-mix(in oklab, var(--lavanda) 45%, transparent), transparent 70%),
+        radial-gradient(45% 55% at 0% 100%, color-mix(in oklab, #F2B8A0 40%, transparent), transparent 70%),
+        #FFF8EE;
+    box-shadow: 0 30px 70px -45px rgba(43, 44, 79, 0.6);
+    overflow: hidden;
+}
+
+.pedido-zona__cabeza {
+    display: grid;
+    gap: var(--esp-3);
+    justify-items: start;
+}
+
+.pedido-zona__cabeza h2 {
+    margin: 0;
+    max-width: none;
+}
+
+.pedido-zona__cabeza h2 em {
+    font-style: normal;
+    color: var(--lila-3);
+}
+
+.pedido-zona__cabeza .frase-pincel {
+    margin: 0;
+}
+
+.pedido-zona__etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 8px 20px -14px rgba(43, 44, 79, 0.5);
+    font-size: var(--txt-pequeno);
+    font-weight: 600;
+    color: var(--tinta);
+}
+
+/* --- Distribución --- */
+
+.pedido {
+    display: grid;
+    gap: var(--esp-6);
+}
+
+.pedido--activo {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+        "form caballete"
+        "form subir"
+        "form mensaje"
+        "form boton"
+        "form nota";
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: var(--esp-8);
+    row-gap: var(--esp-4);
+}
+
+.pedido--activo .pedido__vista {
+    display: contents;
+}
+
+.pedido__formulario { grid-area: form; }
+.pedido--activo .caballete { grid-area: caballete; }
+.pedido--activo .pedido__mensaje { grid-area: mensaje; }
+.pedido--activo .pedido__subir { grid-area: subir; }
+.pedido--activo .pedido__boton { grid-area: boton; }
+.pedido--activo .pedido__nota { grid-area: nota; }
+
+/* sin JS: solo el botón */
+.pedido:not(.pedido--activo) .caballete,
+.pedido:not(.pedido--activo) .pedido__mensaje {
+    display: none;
+}
+
+.pedido:not(.pedido--activo) .pedido__vista {
+    display: grid;
+    gap: var(--esp-3);
+    justify-items: start;
+}
+
+/* --- Formulario --- */
+
+.pedido__formulario {
+    display: grid;
+    gap: var(--esp-5);
+    align-content: start;
+}
+
+.pedido__grupo {
+    display: grid;
+    gap: var(--esp-3);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.pedido__grupo[hidden] {
+    display: none;
+}
+
+.pedido__grupo legend,
+.pedido__rotulo {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+    padding: 0;
+    margin-bottom: var(--esp-3);
+    font: 600 var(--txt-cuerpo)/1.2 var(--letra-texto);
+    color: var(--tinta);
+}
+
+.pedido__rotulo {
+    margin-bottom: 0;
+}
+
+.pedido__grupo legend > span,
+.pedido__rotulo > span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--fondo);
+    font: 600 13px/1 var(--letra-serif);
+}
+
+.pedido__rotulo small {
+    font-weight: 400;
+    color: var(--tinta-suave);
+}
+
+.pedido__opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+}
+
+.pedido__opcion {
+    position: relative;
+    cursor: pointer;
+}
+
+.pedido__opcion input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pedido__opcion span {
+    display: inline-flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tinta) 14%, transparent);
+    color: var(--tinta);
+    font: 500 15px/1 var(--letra-texto);
+    white-space: nowrap;
+    transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 150ms ease;
+}
+
+.pedido__opcion:hover span {
+    box-shadow: inset 0 0 0 1.5px var(--lila-3);
+}
+
+.pedido__opcion input:checked + span {
+    background: var(--tinta);
+    color: var(--fondo);
+    box-shadow: 0 8px 18px -10px rgba(43, 44, 79, 0.8);
+}
+
+.pedido__opcion:active span {
+    transform: scale(.96);
+}
+
+.pedido__opcion input:focus-visible + span {
+    outline: 3px solid var(--lila-3);
+    outline-offset: 2px;
+}
+
+.pedido__campo {
+    width: min(100%, 320px);
+    height: 46px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tinta) 14%, transparent);
+    color: var(--tinta);
+    font: 600 20px/1 var(--letra-titulo);
+}
+
+.pedido__campo::placeholder {
+    color: color-mix(in oklab, var(--tinta) 35%, transparent);
+}
+
+.pedido__campo:focus {
+    outline: 3px solid var(--lila-3);
+    outline-offset: 1px;
+}
+
+/* --- El caballete --- */
+
+.caballete {
+    position: relative;
+    height: 380px;
+    display: grid;
+    justify-items: center;
+}
+
+.caballete__pata {
+    position: absolute;
+    bottom: 0;
+    width: 12px;
+    height: 92%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #A9774A, #C99766 50%, #8E5F37);
+    transform-origin: top center;
+}
+
+.caballete__pata--1 { left: calc(50% - 6px); rotate: 14deg; }
+.caballete__pata--2 { left: calc(50% - 6px); rotate: -14deg; }
+.caballete__pata--3 { left: calc(50% - 5px); width: 10px; height: 86%; rotate: 0deg; opacity: .55; }
+
+.caballete__repisa {
+    position: absolute;
+    left: 50%;
+    bottom: 26%;
+    width: 64%;
+    height: 14px;
+    translate: -50% 0;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #C99766, #8E5F37);
+    box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .4);
+    z-index: 1;
+}
+
+/* la pieza se apoya en la repisa */
+.caballete__pieza {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: calc(26% + 10px);
+    translate: -50% 0;
+    width: var(--ancho, 200px);
+    aspect-ratio: var(--proporcion, 4 / 5);
+    transition: width 450ms cubic-bezier(.2, .8, .2, 1), aspect-ratio 450ms ease, border-radius 450ms ease, opacity 200ms ease, scale 200ms ease;
+}
+
+.caballete__pieza.esta-cambiando {
+    opacity: .2;
+    scale: .96;
+}
+
+.caballete__foto {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* el nombre pintado sobre la pieza */
+.caballete__nombre {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    translate: -50% 0;
+    max-width: 90%;
+    padding: 2px 12px 4px;
+    border-radius: 999px;
+    background: rgba(255, 252, 245, .88);
+    color: var(--tinta);
+    font: 700 clamp(18px, 2vw, 26px)/1.1 var(--letra-titulo);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 4px 10px -4px rgba(43, 44, 79, .4);
+}
+
+.caballete__nombre[hidden] {
+    display: none;
+}
+
+/* Lienzo: rectángulo con borde blanco de tela */
+.caballete__pieza[data-forma="lienzo"] {
+    --proporcion: 4 / 5;
+    padding: 6px;
+    background: #FFFCF5;
+    box-shadow: 0 18px 30px -16px rgba(43, 44, 79, .6), inset 0 0 0 1px rgba(0, 0, 0, .06);
+}
+
+.caballete__pieza[data-forma="lienzo"][data-tam="pequeno"] { --ancho: 130px; --proporcion: 5 / 7; }
+.caballete__pieza[data-forma="lienzo"][data-tam="mediano"] { --ancho: 180px; --proporcion: 23 / 30; }
+.caballete__pieza[data-forma="lienzo"][data-tam="grande"]  { --ancho: 224px; --proporcion: 1 / 1; }
+
+/* Retablo: redondo con canto de madera (el grande es rectangular) */
+.caballete__pieza[data-forma="retablo"] {
+    --proporcion: 1 / 1;
+    padding: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #C99766 60%, #8E5F37 100%);
+    box-shadow: 0 18px 30px -16px rgba(43, 44, 79, .6);
+}
+
+.caballete__pieza[data-forma="retablo"] .caballete__foto {
+    border-radius: 50%;
+}
+
+.caballete__pieza[data-forma="retablo"][data-tam="pequeno"] { --ancho: 140px; }
+.caballete__pieza[data-forma="retablo"][data-tam="mediano"] { --ancho: 180px; }
+.caballete__pieza[data-forma="retablo"][data-tam="grande"]  {
+    --ancho: 200px;
+    --proporcion: 35 / 40;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #C99766, #8E5F37);
+}
+
+.caballete__pieza[data-forma="retablo"][data-tam="grande"] .caballete__foto {
+    border-radius: 4px;
+}
+
+/* Maceta: se ve solo la maceta real de la foto, recortada por su contorno
+   (la foto es img/maceta-perro-negro: la maceta ocupa del 23 al 93 % de ancho
+   y del 38 al 95,6 % de alto). La pieza tiene la proporción de la maceta y la
+   foto se agranda y se corre para que la maceta la llene. */
+.caballete__pieza[data-forma="maceta"] {
+    --proporcion: 561 / 636;
+    filter: drop-shadow(0 16px 14px rgba(43, 44, 79, .35));
+}
+
+.caballete__pieza[data-forma="maceta"]:not(.con-foto-usuario) .caballete__foto {
+    position: absolute;
+    left: -32.81%;
+    top: -65.97%;
+    width: 142.65%;
+    height: 173.61%;
+    max-width: none;
+    object-fit: fill;
+    clip-path: polygon(23% 41.5%, 25% 40%, 30% 39.2%, 40% 38.4%, 50% 38.1%, 58% 38%, 66% 38.1%, 76% 38.4%, 86% 39.2%, 91% 40%, 93% 41.5%, 93.1% 60%, 92.4% 74%, 91.6% 78%, 89.8% 82%, 87.3% 84%, 86.9% 88%, 84.9% 90%, 80.8% 92%, 72.9% 94%, 65% 95.3%, 58% 95.6%, 51% 95.3%, 43.1% 94%, 35.2% 92%, 31.1% 90%, 29.1% 88%, 28.7% 84%, 26.2% 82%, 24.4% 78%, 23.6% 74%, 23% 60%);
+}
+
+/* con la foto de la persona: la misma silueta de maceta, con el borde de barro arriba */
+.caballete__pieza[data-forma="maceta"].con-foto-usuario {
+    clip-path: polygon(0.0% 6.1%, 2.9% 3.5%, 10.0% 2.1%, 24.3% 0.7%, 38.5% 0.2%, 49.9% 0.0%, 61.3% 0.2%, 75.6% 0.7%, 89.9% 2.1%, 97.0% 3.5%, 99.9% 6.1%, 100.0% 38.2%, 99.0% 62.5%, 97.9% 69.4%, 95.3% 76.4%, 91.7% 79.9%, 91.2% 86.8%, 88.3% 90.3%, 82.5% 93.8%, 71.2% 97.2%, 59.9% 99.5%, 49.9% 100.0%, 39.9% 99.5%, 28.7% 97.2%, 17.4% 93.8%, 11.6% 90.3%, 8.7% 86.8%, 8.1% 79.9%, 4.6% 76.4%, 2.0% 69.4%, 0.9% 62.5%, 0.0% 38.2%);
+    background:
+        radial-gradient(60% 50% at 30% 30%, rgba(255, 255, 255, .35), transparent 70%),
+        linear-gradient(90deg, #C9973F, #EBC97F 35%, #E2B866 65%, #B98432);
+}
+
+/* la foto pintada va en un medallón en el frente de la maceta */
+.caballete__pieza[data-forma="maceta"].con-foto-usuario .caballete__foto {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    width: 64%;
+    height: auto;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px rgba(255, 252, 245, .85), 0 6px 14px -6px rgba(0, 0, 0, .45);
+}
+
+.caballete__pieza[data-forma="maceta"].con-foto-usuario::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 12%;
+    background: linear-gradient(180deg, #F3DCA4, #C9973F);
+    box-shadow: 0 4px 6px -3px rgba(0, 0, 0, .35);
+}
+
+.caballete__pieza[data-forma="maceta"].con-foto-usuario::after {
+    border-radius: 0;
+}
+
+.caballete__pieza[data-forma="maceta"][data-tam="pequeno"] { --ancho: 150px; }
+.caballete__pieza[data-forma="maceta"][data-tam="mediano"] { --ancho: 185px; }
+.caballete__pieza[data-forma="maceta"][data-tam="grande"]  { --ancho: 220px; }
+
+/* Funda: celular */
+.caballete__pieza[data-forma="funda"] {
+    --ancho: 130px;
+    --proporcion: 9 / 18;
+    padding: 5px;
+    border-radius: 24px;
+    background: #2B2C4F;
+    box-shadow: 0 18px 30px -16px rgba(43, 44, 79, .7);
+}
+
+.caballete__pieza[data-forma="funda"] .caballete__foto {
+    border-radius: 19px;
+}
+
+/* Adorno: esfera con su tapita y la cinta para colgar */
+.caballete__pieza[data-forma="adorno"] {
+    --ancho: 160px;
+    --proporcion: 1 / 1;
+    padding: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #E9E2F5);
+    box-shadow: 0 18px 30px -16px rgba(43, 44, 79, .6);
+    bottom: calc(26% + 40px);
+}
+
+.caballete__pieza[data-forma="adorno"] .caballete__foto {
+    border-radius: 50%;
+}
+
+.caballete__pieza[data-forma="adorno"]::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -16px;
+    width: 30px;
+    height: 18px;
+    translate: -50% 0;
+    border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(90deg, #C9A55C, #F3DFA2, #9C7A36);
+}
+
+/* etiquetas del caballete: precio y fecha */
+.caballete__precio,
+.caballete__fecha {
+    position: absolute;
+    z-index: 3;
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: 0 12px 24px -12px rgba(43, 44, 79, .6);
+    white-space: nowrap;
+}
+
+.caballete__precio {
+    top: 0;
+    right: 0;
+    background: var(--tinta);
+    color: var(--fondo);
+    rotate: 5deg;
+}
+
+.caballete__precio small {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.caballete__precio b {
+    font: 600 20px/1 var(--letra-serif);
+}
+
+.caballete__fecha {
+    top: 18%;
+    left: 0;
+    background: #fff;
+    color: var(--tinta);
+    font: 600 14px/1 var(--letra-texto);
+    rotate: -4deg;
+}
+
+.caballete__fecha[hidden] {
+    display: none;
+}
+
+/* --- Mensaje y botón --- */
+
+.pedido__mensaje {
+    display: grid;
+    gap: var(--esp-2);
+    padding: var(--esp-4);
+    border-radius: 20px;
+    background: #EFE7DD;
+}
+
+.pedido__mensaje-titulo {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+}
+
+.pedido__burbuja {
+    justify-self: end;
+    max-width: 92%;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 14px 4px 14px 14px;
+    background: #D9FDD3;
+    color: #1d1d27;
+    font-size: 15px;
+    line-height: 1.45;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .08);
+}
+
+.pedido__boton {
+    justify-self: stretch;
+}
+
+.pedido__nota {
+    margin: 0;
+    font-size: var(--txt-pequeno);
+    color: var(--tinta-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .caballete__pieza {
+        transition: none;
+    }
+}
+
+/* --- Tableta y celular: caballete arriba, luego el formulario y el mensaje --- */
+@media (max-width: 899px) {
+    .pedido-zona {
+        padding: var(--esp-6) var(--esp-5);
+        border-radius: 28px;
+    }
+
+    .pedido--activo {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "caballete"
+            "subir"
+            "form"
+            "mensaje"
+            "boton"
+            "nota";
+        grid-template-rows: none;
+    }
+
+    .caballete {
+        height: 320px;
+    }
+}
+
+@media (max-width: 639px) {
+    footer.despedida,
+    footer.despedida:has(> .envoltura > .despedida__llamado) {
+        padding-top: var(--esp-6);
+    }
+
+    .pedido-zona {
+        margin-inline: calc(var(--esp-2) * -1);
+        padding: var(--esp-5) var(--esp-4);
+    }
+
+    .pedido__opcion span {
+        height: 38px;
+        padding: 0 13px;
+        font-size: 14px;
+    }
+
+    .caballete {
+        height: 290px;
+    }
+
+    .caballete__pieza[data-forma="lienzo"][data-tam="pequeno"] { --ancho: 110px; }
+    .caballete__pieza[data-forma="lienzo"][data-tam="mediano"] { --ancho: 150px; }
+    .caballete__pieza[data-forma="lienzo"][data-tam="grande"]  { --ancho: 180px; }
+    .caballete__pieza[data-forma="retablo"][data-tam="pequeno"] { --ancho: 120px; }
+    .caballete__pieza[data-forma="retablo"][data-tam="mediano"] { --ancho: 150px; }
+    .caballete__pieza[data-forma="retablo"][data-tam="grande"]  { --ancho: 165px; }
+    .caballete__pieza[data-forma="maceta"][data-tam="pequeno"] { --ancho: 125px; }
+    .caballete__pieza[data-forma="maceta"][data-tam="mediano"] { --ancho: 150px; }
+    .caballete__pieza[data-forma="maceta"][data-tam="grande"]  { --ancho: 175px; }
+    .caballete__pieza[data-forma="funda"] { --ancho: 92px; }
+    .caballete__pieza[data-forma="adorno"] { --ancho: 140px; }
+
+    .caballete__precio b {
+        font-size: 17px;
+    }
+
+    .caballete__fecha {
+        font-size: 12.5px;
+        top: 14%;
+    }
+}
+
+/* el logo del pie es un PNG cuadrado con fondo blanco: se recorta en círculo */
+.despedida .navegacion__logo .logo-icono {
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--lavanda);
+}
+
+
+/* ===== PRUEBA CON TU FOTO ===== */
+/* La persona sube su foto y js/pedido.js la "pinta" (filtro de óleo) y la
+   pone en la pieza del caballete. */
+
+.pedido__subir {
+    display: grid;
+    justify-items: center;
+    gap: var(--esp-2);
+    text-align: center;
+}
+
+.pedido__subir[hidden] {
+    display: none;
+}
+
+.pedido__subir-boton {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--lila-3), 0 12px 24px -16px rgba(43, 44, 79, .6);
+    color: var(--tinta);
+    font: 600 16px/1 var(--letra-texto);
+    cursor: pointer;
+    transition: transform 150ms ease, background-color 200ms ease;
+}
+
+.pedido__subir-boton:hover {
+    background: color-mix(in oklab, var(--lavanda) 18%, #fff);
+}
+
+.pedido__subir-boton:active {
+    transform: scale(.97);
+}
+
+/* el input real queda invisible encima del botón */
+.pedido__archivo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 0;
+}
+
+.pedido__subir-boton:focus-within {
+    outline: 3px solid var(--lila-3);
+    outline-offset: 3px;
+}
+
+.pedido__quitar {
+    border: 0;
+    background: none;
+    color: var(--tinta-suave);
+    font: 500 14px/1 var(--letra-texto);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.pedido__quitar[hidden] {
+    display: none;
+}
+
+.pedido__subir-nota {
+    max-width: 40ch;
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--tinta-suave);
+}
+
+.pedido__subir-nota.es-error {
+    color: #B4323F;
+}
+
+.caballete__simulacion {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 2%;
+    translate: -50% 0;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--fondo);
+    font: 600 12.5px/1 var(--letra-texto);
+    white-space: nowrap;
+}
+
+.caballete__simulacion[hidden] {
+    display: none;
+}
+
+/* textura de tela sobre la foto pintada */
+.caballete__pieza::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+    transition: opacity 300ms ease;
+}
+
+.pedido:has(.caballete__simulacion:not([hidden])) .caballete__pieza::after {
+    opacity: 1;
+}
+
+/* mientras se pinta: un brillo que recorre la pieza */
+.caballete__pieza.esta-pintando::after {
+    opacity: 1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%) 0 0 / 250% 100%;
+    mix-blend-mode: normal;
+    animation: pieza-pintando 900ms linear infinite;
+}
+
+@keyframes pieza-pintando {
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
+}

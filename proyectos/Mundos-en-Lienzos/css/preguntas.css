@@ -1,0 +1,441 @@
+/* ===== PREGUNTAS ===== */
+/* A la izquierda el título con un "?" gigante pintado detrás y una tarjeta de
+   chat con la foto de Dahiana y el botón de WhatsApp. A la derecha las
+   preguntas como tarjetas que se abren (details/summary, sin JS). */
+
+main > #preguntas {
+    height: auto;
+    overflow: clip;
+}
+
+.preguntas-zona {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: var(--esp-8);
+}
+
+.preguntas-zona__lado {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--esp-4);
+    justify-items: start;
+}
+
+@media (min-width: 1024px) {
+    .preguntas-zona__lado {
+        position: sticky;
+        top: calc(var(--nav) + var(--esp-6));
+    }
+}
+
+.preguntas-zona__lado h2,
+.preguntas-zona__lado > p {
+    margin: 0;
+}
+
+.preguntas-zona__lado h2 em {
+    font-style: normal;
+    color: var(--lila-3);
+}
+
+.preguntas-zona__signo {
+    position: absolute;
+    z-index: -1;
+    top: -0.35em;
+    right: 4%;
+    font: 700 clamp(200px, 22vw, 300px)/1 var(--letra-titulo);
+    color: color-mix(in oklab, #F2B8A0 45%, transparent);
+    rotate: 12deg;
+    pointer-events: none;
+}
+
+/* tarjeta de chat con Dahiana */
+.charla {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: end;
+    gap: var(--esp-3) var(--esp-3);
+    width: 100%;
+    margin-top: var(--esp-4);
+    padding: var(--esp-5);
+    border-radius: 24px;
+    background:
+        radial-gradient(80% 90% at 100% 0%, color-mix(in oklab, var(--lavanda) 35%, transparent), transparent 70%),
+        #fff;
+    box-shadow: 0 20px 40px -28px rgba(43, 44, 79, 0.6);
+}
+
+.charla__foto {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--lavanda);
+}
+
+.charla__burbuja {
+    padding: 12px 16px;
+    border-radius: 18px 18px 18px 4px;
+    background: color-mix(in oklab, var(--lavanda) 22%, var(--fondo));
+}
+
+.charla__burbuja strong {
+    display: block;
+    font-size: 13px;
+    color: var(--lila-3);
+}
+
+.charla__burbuja p {
+    margin: 2px 0 0;
+    font-size: var(--txt-pequeno);
+    color: var(--tinta);
+}
+
+.charla__boton {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+}
+
+/* --- Las preguntas --- */
+
+.preguntas-lista {
+    display: grid;
+    gap: var(--esp-3);
+}
+
+.pregunta {
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 28px -24px rgba(43, 44, 79, 0.55);
+    border: 1px solid color-mix(in oklab, var(--tinta) 7%, transparent);
+    transition: background-color 250ms ease, box-shadow 250ms ease;
+}
+
+.pregunta[open] {
+    background: color-mix(in oklab, var(--lavanda) 16%, #fff);
+    box-shadow: 0 18px 36px -24px rgba(43, 44, 79, 0.6);
+}
+
+.pregunta summary {
+    display: grid;
+    grid-template-columns: 44px 1fr 28px;
+    align-items: center;
+    gap: var(--esp-3);
+    padding: var(--esp-4) var(--esp-5) var(--esp-4) var(--esp-4);
+    cursor: pointer;
+    list-style: none;
+}
+
+.pregunta summary::-webkit-details-marker {
+    display: none;
+}
+
+.pregunta summary:focus-visible {
+    outline: 3px solid var(--lila-3);
+    outline-offset: 2px;
+    border-radius: 20px;
+}
+
+.pregunta__icono {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--fondo);
+    font-size: 20px;
+}
+
+.pregunta__texto {
+    font-family: var(--letra-serif);
+    font-size: clamp(17px, 1.4vw, 20px);
+    font-weight: 600;
+    color: var(--tinta);
+    line-height: 1.25;
+}
+
+/* el + que se vuelve − */
+.pregunta__mas {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--tinta);
+}
+
+.pregunta__mas::before,
+.pregunta__mas::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    translate: -50% -50%;
+    border-radius: 2px;
+    background: var(--fondo);
+    transition: rotate 250ms ease;
+}
+
+.pregunta__mas::after {
+    rotate: 90deg;
+}
+
+.pregunta[open] .pregunta__mas::after {
+    rotate: 0deg;
+}
+
+.respuesta {
+    display: grid;
+    gap: var(--esp-3);
+    padding: 0 var(--esp-5) var(--esp-5) calc(var(--esp-4) + 44px + var(--esp-3));
+}
+
+.respuesta p {
+    margin: 0;
+    color: var(--tinta-suave);
+    line-height: 1.55;
+}
+
+/* precios en fichas */
+.respuesta__precios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-2);
+}
+
+.respuesta__precios span {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tinta) 8%, transparent);
+    font: 600 17px/1.1 var(--letra-serif);
+    color: var(--tinta);
+}
+
+.respuesta__precios small {
+    font: 500 12px/1.2 var(--letra-texto);
+    color: var(--tinta-suave);
+}
+
+/* tamaños en dos columnas */
+.respuesta__tallas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-2);
+}
+
+.respuesta__tallas > div {
+    display: grid;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tinta) 8%, transparent);
+}
+
+.respuesta__tallas strong {
+    font: 600 16px/1 var(--letra-serif);
+    color: var(--tinta);
+}
+
+.respuesta__tallas span {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--tinta-suave);
+}
+
+.respuesta__tallas b {
+    color: var(--tinta);
+    white-space: nowrap;
+}
+
+/* línea de tiempo */
+.respuesta__tiempo {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--esp-2);
+}
+
+.respuesta__hito {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--fondo);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.respuesta__hito:last-child {
+    background: #4CAF7A;
+}
+
+.respuesta__linea {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 28px;
+}
+
+.respuesta__linea i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 2px dashed var(--lila-3);
+}
+
+.respuesta__linea b {
+    position: relative;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--lavanda) 30%, #fff);
+    font-size: 12px;
+    color: var(--tinta);
+    white-space: nowrap;
+}
+
+/* --- Filtros por tema --- */
+
+.preguntas-columna {
+    display: grid;
+    gap: var(--esp-4);
+    min-width: 0;
+}
+
+.preguntas-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+}
+
+.preguntas-filtros[hidden] {
+    display: none;
+}
+
+.preguntas-filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tinta) 12%, transparent);
+    color: var(--tinta);
+    font: 600 14px/1 var(--letra-texto);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, transform 150ms ease;
+}
+
+.preguntas-filtro span {
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--lavanda) 35%, #fff);
+    font-size: 12px;
+}
+
+.preguntas-filtro:active {
+    transform: scale(.96);
+}
+
+.preguntas-filtro[aria-pressed="true"] {
+    background: var(--tinta);
+    color: var(--fondo);
+}
+
+.preguntas-filtro[aria-pressed="true"] span {
+    background: rgba(255, 242, 224, .2);
+}
+
+.preguntas-filtro:focus-visible {
+    outline: 3px solid var(--lila-3);
+    outline-offset: 2px;
+}
+
+.pregunta[hidden] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pregunta[open] .respuesta {
+        animation: pregunta-abrir 300ms ease both;
+    }
+}
+
+@keyframes pregunta-abrir {
+    from { opacity: 0; transform: translateY(-6px); }
+}
+
+/* --- Tableta y celular --- */
+@media (max-width: 899px) {
+    .preguntas-zona {
+        grid-template-columns: 1fr;
+        gap: var(--esp-6);
+    }
+
+    .preguntas-zona__signo {
+        font-size: 200px;
+        right: 0;
+    }
+}
+
+@media (max-width: 639px) {
+    .pregunta summary {
+        grid-template-columns: 38px 1fr 26px;
+        padding: var(--esp-3) var(--esp-4) var(--esp-3) var(--esp-3);
+    }
+
+    .pregunta__icono {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        font-size: 18px;
+    }
+
+    .respuesta {
+        padding: 0 var(--esp-4) var(--esp-4) var(--esp-4);
+    }
+
+    .respuesta__tallas {
+        grid-template-columns: 1fr;
+    }
+
+    .respuesta__tallas span {
+        font-size: 13.5px;
+    }
+
+    .pregunta__texto {
+        font-size: 16.5px;
+    }
+
+    /* en celular los filtros se deslizan de lado en una sola fila */
+    .preguntas-filtros {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-inline: calc(-1 * var(--margen));
+        padding: 2px var(--margen) 4px;
+        scroll-padding-inline: var(--margen);
+    }
+
+    .preguntas-filtros::-webkit-scrollbar {
+        display: none;
+    }
+}

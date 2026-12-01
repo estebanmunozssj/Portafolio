@@ -33,6 +33,20 @@
 
 
   /* ---------- 2. Días que faltan para Navidad ---------- */
+  /* ---------- 3. Calendario de diciembre ----------
+     Los días que ya pasaron quedan tachados, el de hoy brilla y el 24 es la estrella. */
+  const adviento = document.querySelector('[data-adviento]');
+  if (adviento) {
+    const esDiciembre = hoy.getMonth() === 11;
+    const diaHoy = hoy.getDate();
+    adviento.querySelectorAll('li').forEach((li) => {
+      const dia = Number(li.dataset.dia);
+      if (!esDiciembre) return; // en noviembre todos los días están por venir
+      li.classList.toggle('ya-paso', dia < diaHoy);
+      li.classList.toggle('es-hoy', dia === diaHoy);
+    });
+  }
+
   const cuenta = document.querySelector('[data-cuenta-navidad]');
   if (!cuenta) return;
 

@@ -1,0 +1,43 @@
+/* ===== TOQUES DORADOS ===== */
+/* Como en la sección de Navidad: los botones principales y la palabra
+   resaltada de cada título van en dorado. El lila del logo se queda en los
+   detalles pequeños (etiquetas, cintas, bordes).
+   - Sobre fondo azul el dorado es claro (#F6E3A8).
+   - Sobre fondo crema es un dorado más oscuro (#A07A2C) para que se lea. */
+
+:root {
+    --oro-claro: #F6E3A8;
+    --oro-medio: #D2AE5E;
+    --oro-oscuro: #A07A2C;
+}
+
+/* --- Botones principales --- */
+.boton--principal,
+html[data-botones] .boton--principal {
+    background: linear-gradient(180deg, var(--oro-claro), var(--oro-medio));
+    color: #2B2C4F;
+    border-color: transparent;
+    box-shadow: 0 10px 24px -12px rgba(160, 122, 44, .7), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+.boton--principal:hover,
+html[data-botones] .boton--principal:hover {
+    background: linear-gradient(180deg, #FBEDC2, #DDBB6C);
+}
+
+/* --- Palabra resaltada de los títulos --- */
+#inicio h2 em,
+#contacto h2 em,
+.pasillo .titulo h1 em {
+    color: var(--oro-oscuro);
+}
+
+#inicio .fondo-oscuro h2 em,
+#inicio #fotos h2 em {
+    color: #EFCB6E;
+}
+
+/* Navidad tiene su propio dorado con brillo (css/navidad-extra.css) */
+#inicio #navidad h2 em {
+    color: transparent;
+}

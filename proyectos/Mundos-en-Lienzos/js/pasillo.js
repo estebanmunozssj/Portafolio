@@ -14,6 +14,11 @@ const T = {
   redondo: { tamaño: "Retablo redondo", medida: "19 × 19 cm", cm: [19, 19], precio: "$55.000" },
 };
 const OBRAS = [
+  // la primera obra siempre: el retrato del abrazo (muy especial para Dahiana; el señor ya falleció,
+  // por eso el nombre no dice "papá"). El tamaño no se sabe: se cotiza.
+  { id: "papa-hijo", titulo: "Un abrazo para siempre", img: "img/pasillo/papa-hijo.avif", w: 710, h: 938, tecnica: "Pintura a mano sobre madera",
+    tamaño: "Retrato familiar", medida: "El tamaño lo eliges", precio: "Se cotiza", etiquetaPrecio: "Precio",
+    alt: "Retrato pintado a mano de un hombre con gorra negra y amarilla abrazando a un niño pequeño, los dos sonriendo, sobre fondo verde", como: "el del abrazo", tipo: "un retrato familiar" },
   { id: "linda", titulo: "Linda", img: "img/pasillo/linda.avif", w: 826, h: 1100, tecnica: "Pintura a mano sobre lienzo", ...T.mediano,
     alt: "Retrato de Linda, una gata carey de ojos verdes sobre fondo verde oliva", como: "el de Linda", tipo: "un lienzo" },
   { id: "loro", titulo: "El loro", img: "img/pasillo/loro-retablo.avif", w: 1100, h: 1100, redonda: true, tecnica: "Madera con terminado en resina", ...T.redondo,
@@ -27,6 +32,12 @@ const OBRAS = [
   { id: "gato-negro", titulo: "Gato negro", img: "img/pasillo/gato-negro.avif", w: 782, h: 1100, tecnica: "Pintura a mano sobre lienzo", ...T.pequeño,
     alt: "Retrato de un gato negro de ojo verde asomado al borde del lienzo", como: "el del gato negro", tipo: "un lienzo" },
 ];
+
+// La primera obra se queda fija; las demás cambian de orden cada vez que se entra a la página.
+for (let i = OBRAS.length - 1; i > 1; i--) {
+  const j = 1 + Math.floor(Math.random() * i); // entre 1 e i (nunca la 0)
+  [OBRAS[i], OBRAS[j]] = [OBRAS[j], OBRAS[i]];
+}
 
 const htmlObra = (o, extra = "") =>
   `<figure class="obra${o.redonda ? " obra--redonda" : ""} ${extra}" data-id="${o.id}">
@@ -49,7 +60,7 @@ const htmlCartela = (o, i, total, opciones = {}) => {
    <p class="cartela__autora">${opciones.autora ?? "Dahiana Ortega · Yotoco"}</p>
    <div class="cartela__medida">${escala(o)}<p><span>${o.tecnica}</span><strong>${o.medida}</strong></p></div>
    <div class="cartela__pie">
-     <p class="cartela__valor"><span>${opciones.etiquetaPrecio ?? "Precio base"}</span><strong>${o.precio}</strong></p>
+     <p class="cartela__valor"><span>${opciones.etiquetaPrecio ?? o.etiquetaPrecio ?? "Precio base"}</span><strong>${o.precio}</strong></p>
      <a class="cartela__boton" href="${WA}${encodeURIComponent(msj)}">
        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 0 0-5.6 9.8L1.5 14.5l3.3-.9A6.5 6.5 0 1 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
        ${opciones.boton ?? "Quiero uno así"}</a>

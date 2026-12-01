@@ -1,0 +1,76 @@
+/* ===== SECCIONES EN AZUL ===== */
+/* Para que el azul tinta del pie y de "La foto que hace que se parezca" no
+   quede suelto, la página alterna crema y azul:
+   Productos (crema) → Tamaños y precios (azul) → Macetas y fundas (crema) →
+   Trabajos (azul) → Dahiana (crema) → Reseñas (azul) → Proceso (crema) →
+   La foto (azul) → Preguntas (crema) → Pie (azul).
+   Las secciones azules llevan la clase .fondo-oscuro (estilos.css cambia los
+   colores de los textos). Aquí van los fondos con sus manchas de color y las
+   tarjetas claras que hay dentro, que deben seguir con letra oscura. */
+
+main > section.fondo-oscuro#precios,
+main > section.fondo-oscuro#trabajos,
+main > section.fondo-oscuro#resenas {
+    background:
+        radial-gradient(40% 35% at 95% 5%, rgba(162, 170, 219, 0.2), transparent 70%),
+        radial-gradient(35% 30% at 3% 95%, rgba(242, 184, 160, 0.12), transparent 70%),
+        var(--osc-fondo);
+}
+
+/* tarjetas claras dentro de una sección azul: vuelven los colores oscuros */
+.fondo-oscuro :is(.medidor__controles, .medidor__escena, .extra, .ig, .opinion__frase, .opiniones__etiqueta) {
+    --fondo-local: var(--fondo);
+    --superficie-local: var(--superficie);
+    --tinta-local: var(--tinta);
+    --suave-local: var(--tinta-suave);
+    --acento-local: var(--acento);
+    --accion-local: var(--accion);
+    --accion-tinta-local: var(--accion-tinta);
+    --linea: color-mix(in oklab, var(--tinta) 11%, transparent);
+    --linea-fuerte: color-mix(in oklab, var(--tinta) 20%, transparent);
+    color: var(--tinta);
+}
+
+/* títulos en lila claro sobre el azul */
+.fondo-oscuro :is(h2, .seccion-titulo h2) em {
+    color: var(--osc-acento);
+}
+
+/* reseñas: el borde de los celulares se aclara para que no se pierda en el azul */
+.fondo-oscuro .opinion__celular {
+    background: #15162E;
+    box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.18),
+        0 0 0 1px rgba(192, 201, 238, 0.25),
+        0 30px 50px -28px rgba(0, 0, 0, 0.8);
+}
+
+#resenas.fondo-oscuro .seccion-titulo::before {
+    color: rgba(162, 170, 219, 0.22);
+}
+
+#resenas.fondo-oscuro .medida {
+    color: var(--osc-tinta-suave);
+}
+
+/* trabajos: la tarjeta de Instagram queda como un papel claro sobre el azul */
+#trabajos.fondo-oscuro .ig {
+    box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.7);
+}
+
+/* el filtro activo de la galería: lila con letra oscura, para que resalte en el azul */
+.fondo-oscuro .galeria__filtro[aria-pressed="true"] {
+    background: var(--osc-acento);
+    border-color: var(--osc-acento);
+    color: var(--tinta);
+}
+
+.fondo-oscuro .galeria__filtro[aria-pressed="true"] .galeria__cuenta {
+    background: var(--tinta);
+    color: var(--fondo);
+}
+
+/* la tarjeta azul de la resina: un borde lila para que no se funda con el fondo */
+.fondo-oscuro .extra:not(.extra--foto) {
+    box-shadow: inset 0 0 0 1px rgba(192, 201, 238, 0.3), 0 24px 40px -28px rgba(0, 0, 0, 0.7);
+}

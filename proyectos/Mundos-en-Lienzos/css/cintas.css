@@ -1,0 +1,208 @@
+/* ===== CINTAS Y TIRAS ENTRE SECCIONES ===== */
+/* Llenan el espacio vacío entre una sección y otra con algo que habla de la
+   página: cintas pintadas con palabras que corren y tiras de polaroids con
+   trabajos reales. Son decoración (aria-hidden) y se montan sobre el relleno
+   de las secciones con márgenes negativos, así que casi no alargan la página. */
+
+/* las cintas son más anchas que la pantalla: que no se pueda mover de lado */
+main#inicio {
+    overflow-x: clip;
+}
+
+.cinta,
+.tira {
+    position: relative;
+    z-index: 2;
+    margin-block: calc(-0.4 * var(--relleno-abajo)) calc(-0.5 * var(--relleno-arriba));
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* --- Cinta pintada con palabras --- */
+
+.cinta {
+    width: 110%;
+    margin-inline: -5%;
+    padding: 14px 0;
+    transform: rotate(-2deg);
+    background:
+        radial-gradient(60% 120% at 20% 50%, rgba(255, 255, 255, 0.25), transparent 70%),
+        linear-gradient(90deg, #B7BEEA, var(--lavanda) 30%, #969FD6 70%, #B7BEEA);
+    box-shadow: 0 10px 24px -14px rgba(43, 44, 79, 0.5);
+    --cinta-tinta: var(--tinta);
+    --cinta-flor: var(--fondo);
+}
+
+/* bordes irregulares, como pintados con brocha */
+.cinta::before,
+.cinta::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: radial-gradient(circle at 6px 0, var(--cinta-borde, var(--fondo)) 0 4px, transparent 4.5px) 0 0 / 23px 6px repeat-x;
+}
+
+.cinta::before {
+    top: 0;
+}
+
+.cinta::after {
+    bottom: 0;
+    transform: scaleY(-1);
+}
+
+.cinta--tinta {
+    transform: rotate(1.5deg);
+    background:
+        radial-gradient(60% 120% at 70% 50%, rgba(255, 255, 255, 0.12), transparent 70%),
+        linear-gradient(90deg, #3A3B63, var(--tinta) 40%, #24254A);
+    --cinta-tinta: var(--fondo);
+    --cinta-flor: var(--lavanda);
+}
+
+.cinta--durazno {
+    transform: rotate(-1.2deg);
+    background:
+        radial-gradient(60% 120% at 30% 50%, rgba(255, 255, 255, 0.3), transparent 70%),
+        linear-gradient(90deg, #F6CDB9, #F2B8A0 40%, #EBA88E 75%, #F6CDB9);
+    --cinta-flor: #fff;
+}
+
+.cinta__recorrido {
+    display: flex;
+    width: max-content;
+    animation: correr-cinta 120s linear infinite;
+}
+
+.cinta--tinta .cinta__recorrido {
+    animation-direction: reverse;
+    animation-duration: 140s;
+}
+
+.cinta__recorrido span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-6);
+    padding-right: var(--esp-6);
+    color: var(--cinta-tinta);
+    font: 600 clamp(24px, 2.6vw, 36px)/1.1 var(--letra-titulo);
+    white-space: nowrap;
+}
+
+/* una florecita pintada entre palabra y palabra */
+.cinta__recorrido span::after {
+    content: "✿";
+    color: var(--cinta-flor);
+    font-size: 0.7em;
+}
+
+/* --- Tira de polaroids con trabajos --- */
+
+.tira {
+    padding-block: var(--esp-5);
+}
+
+.tira__recorrido {
+    display: flex;
+    gap: var(--esp-5);
+    width: max-content;
+    padding-inline: var(--esp-3);
+    animation: correr-cinta 60s linear infinite;
+}
+
+.tira--al-reves .tira__recorrido {
+    animation-direction: reverse;
+}
+
+.tira figure {
+    position: relative;
+    flex: none;
+    margin: 0;
+    width: clamp(108px, 12vw, 150px);
+    padding: 7px 7px 24px;
+    background: #fff;
+    border-radius: 3px;
+    box-shadow: 0 14px 28px -16px rgba(43, 44, 79, 0.55);
+    transform: rotate(-4deg);
+}
+
+.tira figure:nth-child(3n + 2) {
+    transform: rotate(3deg) translateY(10px);
+}
+
+.tira figure:nth-child(3n) {
+    transform: rotate(-1deg) translateY(-6px);
+}
+
+/* cinta de papel pegando la foto */
+.tira figure::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 46px;
+    height: 16px;
+    translate: -50% 0;
+    rotate: -4deg;
+    background: color-mix(in oklab, var(--lavanda) 70%, transparent);
+    opacity: 0.85;
+}
+
+.tira figure:nth-child(even)::before {
+    background: color-mix(in oklab, #F2B8A0 75%, transparent);
+    rotate: 5deg;
+}
+
+.tira img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.tira figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3px;
+    text-align: center;
+    color: var(--tinta);
+    font: 600 15px/1 var(--letra-titulo);
+}
+
+@keyframes correr-cinta {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cinta__recorrido,
+    .tira__recorrido {
+        animation: none;
+    }
+}
+
+html[data-movimiento="off"] :is(.cinta__recorrido, .tira__recorrido) {
+    animation: none;
+}
+
+/* cinta dentro de una sección, arriba del título (la pared de productos) */
+.cinta--dentro {
+    margin-block: calc(-1 * var(--relleno-arriba) + var(--esp-6)) var(--esp-7);
+    transform: rotate(2deg);
+}
+
+/* cinta de borde a borde dentro del pie (entre "Arma tu pedido" y el pie azul) */
+.cinta--ancha {
+    width: calc(100vw + 60px);
+    margin-inline: calc(50% - 50vw - 30px);
+    margin-block: 0;
+    transform: rotate(1.5deg);
+}
+
+.cinta--ancha + .pie2 {
+    margin-top: 0;
+}

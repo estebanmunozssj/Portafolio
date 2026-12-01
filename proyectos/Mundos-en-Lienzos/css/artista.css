@@ -1,0 +1,364 @@
+/* ===== LA ARTISTA ===== */
+/* A un lado, un collage de cuatro polaroids pegadas con cinta de papel sobre
+   manchas de acuarela; al otro, el texto con tres datos, la firma de Dahiana
+   y el botón para pedir. En celular el collage va arriba y el texto abajo. */
+
+main > #artista {
+    height: auto;
+    overflow: hidden;
+}
+
+.artista {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--esp-8);
+}
+
+/* --- Collage --- */
+
+.artista__collage {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1 / 1.08;
+    width: 100%;
+}
+
+.artista__foto {
+    position: absolute;
+    margin: 0;
+    padding: 10px 10px 26px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 24px 48px -24px rgba(43, 44, 79, 0.55);
+    transition: transform 500ms cubic-bezier(.2, .8, .2, 1), z-index 0s 250ms;
+}
+
+.artista__foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* cinta de papel arriba de cada foto */
+.artista__foto::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -11px;
+    left: 50%;
+    width: 72px;
+    height: 22px;
+    translate: -50% 0;
+    rotate: -4deg;
+    background: color-mix(in oklab, var(--lavanda) 72%, transparent);
+}
+
+.artista__foto:nth-of-type(even)::before {
+    background: color-mix(in oklab, #F2B8A0 80%, transparent);
+    rotate: 5deg;
+}
+
+/* la protagonista: Dahiana sonriendo, grande y al frente */
+.artista__foto--1 {
+    z-index: 4;
+    left: 3%;
+    top: 3%;
+    width: 64%;
+    aspect-ratio: 3 / 4.1;
+    transform: rotate(-3deg);
+}
+
+/* las otras tres, más pequeñas, asomando alrededor */
+.artista__foto--2 {
+    z-index: 2;
+    right: 0;
+    top: 2%;
+    width: 36%;
+    aspect-ratio: 3 / 4;
+    transform: rotate(6deg);
+}
+
+.artista__foto--3 {
+    z-index: 5;
+    right: 1%;
+    bottom: 3%;
+    width: 40%;
+    aspect-ratio: 4 / 3.3;
+    transform: rotate(-4deg);
+}
+
+.artista__foto--4 {
+    z-index: 3;
+    right: 6%;
+    top: 37%;
+    width: 27%;
+    aspect-ratio: 3 / 4;
+    transform: rotate(8deg);
+}
+
+@media (hover: hover) {
+    .artista__foto:hover {
+        z-index: 6;
+        transform: rotate(0deg) scale(1.05);
+        transition: transform 500ms cubic-bezier(.2, .8, .2, 1), z-index 0s;
+    }
+}
+
+.artista__mancha {
+    position: absolute;
+    z-index: -1;
+    border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+    opacity: .75;
+}
+
+.artista__mancha--1 {
+    width: 60%;
+    height: 55%;
+    top: 10%;
+    left: 0;
+    background: radial-gradient(circle at 45% 45%, color-mix(in oklab, var(--lavanda) 80%, #fff), transparent 70%);
+}
+
+.artista__mancha--2 {
+    width: 60%;
+    height: 55%;
+    right: -4%;
+    bottom: 0;
+    background: radial-gradient(circle at 55% 55%, color-mix(in oklab, #F2B8A0 85%, #fff), transparent 70%);
+}
+
+.artista__garabato {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.artista__garabato--brillo {
+    width: 38px;
+    top: 1%;
+    left: 60%;
+    color: var(--lila-3);
+    animation: artista-titilar 3s ease-in-out infinite;
+}
+
+.artista__garabato--trazo {
+    width: 150px;
+    top: auto;
+    bottom: 0;
+    left: 6%;
+    color: color-mix(in oklab, #E59A7D 80%, transparent);
+    rotate: -6deg;
+}
+
+.artista__sello {
+    position: absolute;
+    z-index: 5;
+    left: 58%;
+    bottom: 34%;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 12px 24px -12px rgba(43, 44, 79, 0.6);
+    font-size: 26px;
+    animation: artista-flotar 4.5s ease-in-out infinite;
+}
+
+@keyframes artista-titilar {
+    0%, 100% { transform: scale(.7) rotate(0deg); opacity: .5; }
+    50% { transform: scale(1.1) rotate(20deg); opacity: 1; }
+}
+
+@keyframes artista-flotar {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* --- Texto --- */
+
+.artista__texto {
+    display: grid;
+    gap: var(--esp-5);
+    justify-items: start;
+}
+
+.artista__texto h2 {
+    margin: 0;
+}
+
+.artista__texto h2 em {
+    font-style: normal;
+    color: var(--lila-3);
+}
+
+.artista__etiqueta {
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: color-mix(in oklab, #F2B8A0 45%, var(--fondo));
+    color: var(--tinta);
+    font-size: var(--txt-pequeno);
+    font-weight: 600;
+}
+
+.artista__intro {
+    margin: 0;
+    max-width: 46ch;
+}
+
+.artista__datos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--esp-3);
+    width: 100%;
+}
+
+.artista__datos li {
+    display: grid;
+    gap: 2px;
+    padding: var(--esp-4);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 28px -20px rgba(43, 44, 79, 0.5);
+    rotate: -1deg;
+}
+
+.artista__datos li:nth-child(2) {
+    rotate: 1.2deg;
+    background: color-mix(in oklab, var(--lavanda) 25%, #fff);
+}
+
+.artista__datos strong {
+    font-family: var(--letra-serif);
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1;
+    color: var(--tinta);
+}
+
+.artista__datos span {
+    font-size: var(--txt-pequeno);
+    color: var(--tinta-suave);
+    line-height: 1.3;
+}
+
+.artista__firma {
+    display: grid;
+    justify-items: start;
+    color: var(--lila-3);
+}
+
+.artista__nombre {
+    font: 600 clamp(44px, 5vw, 64px)/1 var(--letra-titulo);
+    color: var(--tinta);
+    rotate: -4deg;
+}
+
+.artista__firma svg {
+    width: 180px;
+    margin-top: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .artista__garabato,
+    .artista__sello {
+        animation: none;
+    }
+
+    .artista__foto {
+        transition: none;
+    }
+}
+
+html[data-movimiento="off"] :is(.artista__garabato, .artista__sello) {
+    animation: none;
+}
+
+/* --- Tableta y celular: collage arriba, texto abajo --- */
+@media (max-width: 899px) {
+    .artista {
+        grid-template-columns: 1fr;
+        gap: var(--esp-7);
+    }
+
+    .artista__collage {
+        max-width: 560px;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 639px) {
+    .artista__collage {
+        aspect-ratio: 1 / 1.15;
+    }
+
+    .artista__foto {
+        padding: 6px 6px 18px;
+    }
+
+    .artista__foto--1 {
+        width: 68%;
+        left: 0;
+    }
+
+    .artista__foto::before {
+        width: 52px;
+        height: 16px;
+        top: -8px;
+    }
+
+
+    /* en celular los tres datos van en una sola tarjeta, separados por
+       líneas, para que los números no se partan */
+    .artista__datos {
+        gap: 0;
+        padding: var(--esp-4) var(--esp-2);
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 14px 30px -22px rgba(43, 44, 79, 0.55);
+    }
+
+    .artista__datos li,
+    .artista__datos li:nth-child(2) {
+        padding: 0 var(--esp-2);
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        rotate: 0deg;
+        text-align: center;
+        justify-items: center;
+    }
+
+    .artista__datos li + li {
+        border-left: 1px dashed color-mix(in oklab, var(--tinta) 20%, transparent);
+    }
+
+    .artista__datos strong {
+        font-size: 24px;
+        white-space: nowrap;
+    }
+
+    .artista__datos span {
+        font-size: 12.5px;
+    }
+
+    .artista__sello {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .artista__garabato--trazo {
+        width: 110px;
+    }
+
+    .artista .boton {
+        justify-self: stretch;
+    }
+}

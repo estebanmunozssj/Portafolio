@@ -1,0 +1,193 @@
+/* ===== NAVIDAD MÁS ESPECIAL ===== */
+/* Encima de la noche con nieve y adornos (css/temporada.css):
+   - luces doradas desenfocadas (bokeh) que respiran detrás de los adornos;
+   - nieve acumulada abajo, de borde a borde;
+   - el título "árbol" con un brillo dorado que lo recorre;
+   - la etiqueta "Ideal para regalar" junto al precio;
+   - un calendario de diciembre: los días que pasaron se tachan, el de hoy
+     brilla y el 24 es una estrella (js/temporada.js). */
+
+#navidad {
+    padding-bottom: calc(var(--relleno-abajo) + 70px);
+}
+
+/* --- Luces doradas desenfocadas --- */
+.temporada__bokeh {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.temporada__bokeh i {
+    position: absolute;
+    width: var(--t, 120px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 227, 168, .35), rgba(246, 227, 168, 0) 70%);
+    filter: blur(6px);
+    animation: bokeh-respirar 6s ease-in-out infinite;
+}
+
+.temporada__bokeh i:nth-child(1) { --t: 180px; left: 52%; top: 18%; }
+.temporada__bokeh i:nth-child(2) { --t: 120px; left: 72%; top: 48%; animation-delay: -1.5s; }
+.temporada__bokeh i:nth-child(3) { --t: 220px; left: 84%; top: 8%; animation-delay: -3s; }
+.temporada__bokeh i:nth-child(4) { --t: 90px;  left: 62%; top: 66%; animation-delay: -4.5s; }
+.temporada__bokeh i:nth-child(5) { --t: 140px; left: 6%;  top: 70%; animation-delay: -2s; background: radial-gradient(circle, rgba(201, 56, 74, .28), transparent 70%); }
+.temporada__bokeh i:nth-child(6) { --t: 110px; left: 40%; top: 80%; animation-delay: -5s; background: radial-gradient(circle, rgba(92, 154, 107, .3), transparent 70%); }
+.temporada__bokeh i:nth-child(7) { --t: 160px; left: 92%; top: 60%; animation-delay: -.8s; }
+
+@keyframes bokeh-respirar {
+    0%, 100% { opacity: .55; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* --- Nieve acumulada abajo --- */
+.temporada__suelo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 0;
+    width: 100%;
+    height: 90px;
+    pointer-events: none;
+}
+
+/* --- Brillo dorado que recorre la palabra resaltada del título --- */
+#navidad h2 em {
+    background: linear-gradient(100deg, #D2AE5E 20%, #FFF6D6 40%, #F6E3A8 50%, #D2AE5E 70%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: titulo-brillo 4.5s linear infinite;
+}
+
+@keyframes titulo-brillo {
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
+}
+
+/* --- Etiqueta junto al precio --- */
+.temporada__precio {
+    flex-wrap: wrap;
+}
+
+.temporada__regalo {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--rojo);
+    color: #fff !important;
+    font: 600 13px/1.2 var(--letra-texto);
+    rotate: -3deg;
+    box-shadow: 0 8px 16px -8px rgba(201, 56, 74, .8);
+}
+
+/* --- Calendario de diciembre --- */
+.adviento {
+    display: grid;
+    gap: var(--esp-2);
+    max-width: 44ch;
+}
+
+.adviento__titulo {
+    margin: 0;
+    font: 600 26px/1 var(--letra-titulo);
+    color: var(--oro-1);
+}
+
+.adviento__titulo span {
+    font: 500 13px/1 var(--letra-texto);
+    color: rgba(255, 242, 224, .65);
+    margin-left: 6px;
+}
+
+.adviento__dias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.adviento__dias li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .07);
+    box-shadow: inset 0 0 0 1px rgba(246, 227, 168, .2);
+    color: rgba(255, 242, 224, .85);
+    font: 600 13px/1 var(--letra-serif);
+}
+
+/* cada tercera casilla con un toque rojo o verde, como papel de regalo */
+.adviento__dias li:nth-child(3n + 1) { box-shadow: inset 0 0 0 1px rgba(201, 56, 74, .45); }
+.adviento__dias li:nth-child(3n + 2) { box-shadow: inset 0 0 0 1px rgba(92, 154, 107, .5); }
+
+.adviento__dias li.ya-paso {
+    color: rgba(255, 242, 224, .3);
+    background: rgba(255, 255, 255, .03);
+}
+
+.adviento__dias li.ya-paso::after {
+    content: "";
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    top: 50%;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(246, 227, 168, .45);
+    rotate: -35deg;
+}
+
+.adviento__dias li.es-hoy {
+    background: linear-gradient(180deg, var(--oro-1), var(--oro-2));
+    color: var(--noche);
+    box-shadow: 0 0 0 3px rgba(246, 227, 168, .25), 0 0 18px rgba(246, 227, 168, .55);
+    animation: hoy-latir 2s ease-in-out infinite;
+}
+
+.adviento__dias li[data-dia="24"] {
+    background: rgba(201, 56, 74, .35);
+    font-size: 15px;
+}
+
+@keyframes hoy-latir {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .temporada__bokeh i,
+    #navidad h2 em,
+    .adviento__dias li.es-hoy {
+        animation: none;
+    }
+}
+
+html[data-movimiento="off"] :is(.temporada__bokeh i, #navidad h2 em, .adviento__dias li.es-hoy) {
+    animation: none;
+}
+
+@media (max-width: 639px) {
+    #navidad {
+        padding-bottom: calc(var(--relleno-abajo) + 50px);
+    }
+
+    .temporada__suelo {
+        height: 60px;
+    }
+
+    .adviento__dias {
+        gap: 4px;
+    }
+
+    .adviento__dias li {
+        border-radius: 7px;
+        font-size: 12px;
+    }
+}

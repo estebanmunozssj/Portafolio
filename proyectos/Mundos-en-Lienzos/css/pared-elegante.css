@@ -1,0 +1,161 @@
+/* ===== LA PARED, MÁS ELEGANTE ===== */
+/* Encima de css/pared.css: papel de colgadura con rayas finas, una moldura
+   dorada arriba, boiserie (paneles de madera pintada) abajo, ganchos de latón
+   con roseta y argolla, cordón dorado trenzado, lámparas de galería y placas
+   con filo dorado, como en un museo. */
+
+/* --- Papel de colgadura con rayas finas --- */
+.pared {
+    background:
+        radial-gradient(70% 45% at 50% 0%, rgba(255, 250, 238, .9), transparent 70%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .22) 0 1px, transparent 1px 22px, rgba(160, 122, 44, .07) 22px 23px, transparent 23px 44px),
+        linear-gradient(180deg, #F4E6CF, #EAD6B6);
+    padding-top: calc(var(--esp-7) + 26px);
+    padding-bottom: calc(var(--esp-7) + 120px);
+}
+
+/* --- Moldura dorada arriba (de ahí "cuelgan" los cuadros) --- */
+.pared__moldura {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 18px;
+    height: 14px;
+    z-index: 0;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .55) 0 2px, transparent 2px 5px, rgba(0, 0, 0, .12) 5px 6px, transparent 6px),
+        linear-gradient(180deg, #F3DFA2, #C9A55C 55%, #9C7A36);
+    box-shadow: 0 4px 8px -3px rgba(90, 60, 20, .35);
+}
+
+.pared__moldura::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -18px;
+    height: 18px;
+    background: linear-gradient(180deg, #FFF6E2, #F4E6CF);
+    box-shadow: inset 0 -1px 0 rgba(160, 122, 44, .35);
+}
+
+/* --- Boiserie abajo: paneles con molduras y un pasamanos dorado --- */
+.pared__zocalo {
+    height: 110px;
+    background:
+        linear-gradient(180deg, #F3DFA2, #B98E45) top / 100% 6px no-repeat,
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='110'><rect x='14' y='20' width='172' height='72' rx='3' fill='none' stroke='%23FFFFFF' stroke-opacity='.55' stroke-width='2'/><rect x='16' y='22' width='172' height='72' rx='3' fill='none' stroke='%238A5F35' stroke-opacity='.22' stroke-width='2'/><rect x='24' y='30' width='152' height='52' rx='2' fill='%23FFFFFF' fill-opacity='.06'/></svg>") 0 0 / 200px 110px repeat-x,
+        linear-gradient(180deg, #E6CFAB, #D9BE93);
+    box-shadow: 0 -1px 0 rgba(90, 60, 30, .25), inset 0 8px 10px -6px rgba(90, 60, 30, .25);
+}
+
+/* --- Gancho de latón: roseta con argolla --- */
+.colgado__colgante {
+    padding-top: 56px;
+    transform-origin: 50% 9px;
+}
+
+.colgado__clavo {
+    top: -2px;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    background:
+        radial-gradient(circle at 50% 50%, #6E5222 0 2px, transparent 2.5px),
+        radial-gradient(circle at 50% 50%, transparent 0 4px, #8E6A2C 4.5px 5.5px, transparent 6px),
+        radial-gradient(circle at 35% 30%, #FFF4D6, #E2C27A 40%, #9C7A36 80%);
+    box-shadow: 0 3px 5px rgba(60, 40, 20, .4), inset 0 0 0 1px rgba(110, 82, 34, .5);
+}
+
+/* la argolla que cuelga de la roseta */
+.colgado__clavo::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 15px;
+    width: 10px;
+    height: 12px;
+    translate: -50% 0;
+    border: 2px solid #B48C3E;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255, 244, 214, .5);
+}
+
+/* --- Cordón dorado trenzado (dos tramos en V desde la argolla) --- */
+.colgado__cuerda {
+    top: 22px;
+    height: 36px;
+    background:
+        linear-gradient(to top right, transparent calc(50% - 1.3px), #E9CF8A calc(50% - 1px), #A27E35 50%, #E9CF8A calc(50% + 1px), transparent calc(50% + 1.3px)) left / 50% 100% no-repeat,
+        linear-gradient(to top left, transparent calc(50% - 1.3px), #E9CF8A calc(50% - 1px), #A27E35 50%, #E9CF8A calc(50% + 1px), transparent calc(50% + 1.3px)) right / 50% 100% no-repeat;
+}
+
+/* --- Lámpara de galería: brazo y pantalla de latón sobre el cuadro --- */
+.colgado__lampara::after {
+    top: 40px;
+    width: 46%;
+    height: 10px;
+    border-radius: 3px 3px 10px 10px;
+    background: linear-gradient(180deg, #FFF1C8, #D9B86A 45%, #8E6A2C);
+    box-shadow: 0 4px 8px rgba(60, 40, 20, .35), inset 0 -2px 0 rgba(255, 244, 214, .5);
+    z-index: 4;
+}
+
+.colgado__lampara::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 4px;
+    height: 12px;
+    translate: -50% 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #8E6A2C, #E2C27A, #8E6A2C);
+    z-index: 4;
+}
+
+.colgado--redondo .colgado__lampara::before {
+    display: none;
+}
+
+/* --- Placa con filo dorado, como en un museo --- */
+.placa {
+    border-radius: 4px;
+    background: linear-gradient(180deg, #FFFDF8, #FAF1E1);
+    box-shadow:
+        0 0 0 1px rgba(201, 165, 92, .55),
+        0 0 0 4px #FFFDF8,
+        0 0 0 5px rgba(201, 165, 92, .35),
+        0 14px 26px -12px rgba(43, 30, 20, .4);
+}
+
+.placa::before {
+    left: 50%;
+    right: auto;
+    width: 46px;
+    translate: -50% 0;
+    background: linear-gradient(90deg, #C9A55C, #F3DFA2, #C9A55C);
+}
+
+.placa__nombre {
+    font-weight: 600;
+}
+
+/* el botón de la placa, en dorado como los demás botones */
+.placa__pedir {
+    background: linear-gradient(180deg, #F6E3A8, #D2AE5E);
+    color: #2B2C4F;
+    box-shadow: 0 8px 16px -10px rgba(160, 122, 44, .8);
+}
+
+@media (max-width: 639px) {
+    .pared {
+        padding-top: calc(var(--esp-6) + 26px);
+        padding-bottom: calc(var(--esp-7) + 90px);
+    }
+
+    .pared__zocalo {
+        height: 84px;
+        background-size: 100% 5px, 150px 84px, auto;
+    }
+}
