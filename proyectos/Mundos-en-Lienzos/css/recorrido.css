@@ -1,0 +1,49 @@
+/* ===== RECORRIDO AL BAJAR ===== */
+/* El scroll de la página se siente como caminar por una exposición: los títulos
+   y las tarjetas aparecen al llegar, las fotos de la artista se "pegan" como
+   polaroids, algunas piezas flotan a otra velocidad (profundidad) y las cintas
+   corren más rápido cuando uno baja rápido. js/recorrido.js mueve estas
+   variables; aquí solo se dice a qué propiedad va cada una.
+   Se usan translate, scale y rotate sueltos para no pisar los transform que
+   ya tienen las piezas (giros de las polaroids, hover, etc.). */
+
+/* --- Lo que aparece al llegar ---
+   --r-y: cuánto sube al entrar. --r-sube: profundidad mientras se baja. */
+
+.r-aparece,
+.r-flota {
+    translate: 0 calc(var(--r-y, 0px) + var(--r-sube, 0px));
+}
+
+/* --- Polaroids de la artista: llegan grandes y se asientan --- */
+
+.r-pega {
+    scale: var(--r-escala, 1);
+    rotate: var(--r-giro, 0deg);
+}
+
+/* --- Fotos que se "destapan" de abajo hacia arriba, como quitar la tela --- */
+
+.r-destapa {
+    clip-path: inset(var(--r-tapa, 0%) 0 0 0 round var(--r-radio, 0px));
+}
+
+/* --- Tiras de polaroids: se ladean un poco con la velocidad del scroll --- */
+
+.tira {
+    rotate: var(--r-ladeo, 0deg);
+}
+
+/* Si la persona pidió menos movimiento: todo quieto en su lugar */
+@media (prefers-reduced-motion: reduce) {
+    .r-aparece,
+    .r-flota,
+    .r-pega,
+    .r-destapa,
+    .tira {
+        translate: none;
+        scale: none;
+        rotate: none;
+        clip-path: none;
+    }
+}

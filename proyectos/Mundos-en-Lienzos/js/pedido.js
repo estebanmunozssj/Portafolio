@@ -1,7 +1,13 @@
-// "Arma tu pedido" (cierre de la página): con lo que escoge la persona se
-// cambia el cuadro del caballete (forma, foto, nombre, precio) y se escribe
-// el mensaje de WhatsApp listo para enviar. Precios y medidas: los mismos de
-// la sección de tamaños. Sin JS el formulario no aparece y queda el botón.
+'use strict';
+
+/* =========================================================
+   MUNDOS EN LIENZOS - Arma tu pedido
+   "Arma tu pedido" (cierre de la página): con lo que escoge la persona se
+   cambia el cuadro del caballete (forma, foto, nombre, precio) y se escribe
+   el mensaje de WhatsApp listo para enviar. Precios y medidas: los mismos de
+   la sección de tamaños. Sin JS el formulario no aparece y queda el botón.
+   ========================================================= */
+
 (function () {
     const zona = document.querySelector("[data-pedido]");
     if (!zona) return;
@@ -60,10 +66,11 @@
         lugar: "de una casa o lugar especial"
     };
     const CUANDO = {
-        navidad: ["Es para Navidad 🎄", "🎄 Para Navidad"],
-        cumple: ["Es para un cumpleaños 🎂", "🎂 Para un cumpleaños"],
-        regalo: ["Es para un regalo 🎁", "🎁 Para regalar"],
-        sinafan: ["", ""]
+        // [lo que dice el mensaje, la etiqueta del caballete, su icono de img/iconos.svg]
+        navidad: ["Es para Navidad 🎄", "Para Navidad", "arbol"],
+        cumple: ["Es para un cumpleaños 🎂", "Para un cumpleaños", "pastel"],
+        regalo: ["Es para un regalo 🎁", "Para regalar", "regalo"],
+        sinafan: ["", "", ""]
     };
     const FOTOS = {
         lienzo: { mascota: "lienzo-ares", persona: "persona-por-siempre", familia: "persona-familia", lugar: "lugar-paisaje-cafetero" },
@@ -119,7 +126,8 @@
         nombre.hidden = !texto;
         nombre.textContent = texto;
         precio.textContent = pesos(total);
-        fecha.textContent = CUANDO[cuando][1];
+        fecha.querySelector("[data-fecha-texto]").textContent = CUANDO[cuando][1];
+        if (CUANDO[cuando][2]) fecha.querySelector("[data-fecha-icono]").setAttribute("href", "img/iconos.svg#i-" + CUANDO[cuando][2]);
         fecha.hidden = !CUANDO[cuando][1];
 
         // el mensaje

@@ -185,7 +185,7 @@ main#inicio {
     }
 }
 
-html[data-movimiento="off"] :is(.cinta__recorrido, .tira__recorrido) {
+html[data-movimiento="apagado"] :is(.cinta__recorrido, .tira__recorrido) {
     animation: none;
 }
 

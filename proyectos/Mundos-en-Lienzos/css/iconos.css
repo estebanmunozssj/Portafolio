@@ -1,0 +1,101 @@
+/* ===== ICONOS ===== */
+/* Dibujos de línea de img/iconos.svg. Toman el tamaño de la letra donde
+   están y el color de --color-icono: dorado oscuro sobre crema y dorado
+   claro sobre las secciones azules. */
+
+:root {
+    --color-icono: #A07A2C;
+}
+
+.icono {
+    display: inline-block;
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    fill: none;
+    stroke: var(--color-icono);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-inline-end: .35em;
+}
+
+/* los que van solos, sin texto al lado, no llevan espacio */
+:is(.pregunta__icono, .consejos__icono, .probar__celular, .artista__sello, .ig__burbuja, .ig__icono, .adviento__dias, .pie2__columnas h3) .icono {
+    margin-inline-end: 0;
+}
+
+/* sobre azul, dorado claro */
+.fondo-oscuro,
+footer.pie .pie2,
+.temporada {
+    --color-icono: #EFCB6E;
+}
+
+/* las tarjetas y círculos claros dentro de las secciones azules vuelven al dorado oscuro */
+.fondo-oscuro :is(.medidor__controles, .extra:not(.extra--resina), .consejos__icono) {
+    --color-icono: #A07A2C;
+}
+
+/* en las opciones escogidas (fondo azul) el icono va del color del texto */
+.pedido__opcion input:checked + span,
+.preguntas-filtro[aria-pressed="true"] {
+    --color-icono: currentColor;
+}
+
+
+/* ===== DONDE ANTES HABÍA UN EMOJI ===== */
+/* Cada lugar tenía un tamaño pensado para el emoji: aquí se ajusta el icono. */
+
+.pregunta__icono .icono,
+.consejos__icono .icono {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+}
+
+.probar__celular .icono {
+    width: 20px;
+    height: 20px;
+    --color-icono: #2B2C4F;
+}
+
+.artista__sello .icono,
+.ig__burbuja .icono {
+    width: 60%;
+    height: 60%;
+    vertical-align: middle;
+}
+
+.ig__icono .icono {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    --color-icono: currentColor;
+}
+
+/* la estrella del 24 en el calendario de diciembre */
+.adviento__dias li[data-dia="24"] .icono {
+    width: 16px;
+    height: 16px;
+    fill: #EFCB6E;
+    --color-icono: #A07A2C;
+    stroke-width: 1.4;
+    vertical-align: middle;
+}
+
+/* los papelitos del proceso y la etiqueta del caballete */
+.escena__sticker .icono,
+.caballete__fecha .icono,
+.caballete__simulacion .icono,
+.temporada__regalo .icono {
+    width: 1.05em;
+    height: 1.05em;
+    margin-right: 2px;
+}
+
+footer.pie .pie2__columnas h3 .icono {
+    width: 20px;
+    height: 20px;
+}

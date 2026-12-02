@@ -5,7 +5,6 @@
    a escala real sobre una cómoda, junto a una taza de 9 cm (js/medidor.js).
    ========================================= */
 
-
 /* ===== LA CINTA PINTADA ===== */
 /* Una franja lila inclinada, como una pincelada, con palabras que corren despacio. */
 
@@ -79,7 +78,6 @@ main > #precios {
     }
 }
 
-
 /* ===== EL MEDIDOR ===== */
 
 .medidor {
@@ -88,7 +86,6 @@ main > #precios {
     gap: var(--esp-6);
     align-items: stretch;
 }
-
 
 /* ===== LA ESCENA A ESCALA ===== */
 /* --cm es cuánto mide un centímetro en pantalla; --ancho y --alto los pone js/medidor.js. */
@@ -360,7 +357,6 @@ main > #precios {
     opacity: 0;
 }
 
-
 /* ===== LOS CONTROLES ===== */
 
 .medidor__controles {
@@ -411,7 +407,7 @@ main > #precios {
     background: var(--fondo);
     font: 600 17px/1.2 var(--letra-serif);
     cursor: pointer;
-    transition: border-color 200ms ease, background 200ms ease;
+    transition: border-color 200ms ease, background 200ms ease, transform 120ms ease-out;
 }
 
 .material small {
@@ -577,29 +573,6 @@ main > #precios {
     border-radius: 50%;
 }
 
-.extra__lista {
-    display: grid;
-    gap: 6px;
-    margin: 4px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.extra__lista li {
-    display: grid;
-    gap: 2px;
-    padding-bottom: 6px;
-    border-bottom: 1px dashed var(--linea-fuerte);
-    color: var(--tinta-suave);
-    font-size: var(--txt-pequeno);
-}
-
-.extra__lista b {
-    color: var(--tinta);
-    font: 600 17px/1 var(--letra-serif);
-    white-space: nowrap;
-}
-
 .extra__pedir {
     justify-self: start;
     display: inline-flex;
@@ -757,7 +730,6 @@ main > #precios {
         transition: none;
     }
 }
-
 
 /* ===== CUÁNTO SE PAGA PARA EMPEZAR ===== */
 /* Debajo del total: la mitad del precio, que cambia con el tamaño (js/medidor.js). */

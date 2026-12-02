@@ -115,13 +115,14 @@ footer.despedida {
     color: var(--osc-tinta-suave);
 }
 
-.pie2__contacto {
+.pie2__contacto,
+footer.pie .pie2__contacto {
     list-style: none;
-    margin: var(--esp-3) 0 0;
+    margin: var(--esp-4) 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--esp-2);
+    gap: 14px 12px;
 }
 
 .pie2__contacto :is(a, li > span) {
@@ -144,9 +145,11 @@ footer.despedida {
     transition: background-color 200ms ease, transform 150ms ease;
 }
 
-.pie2__contacto a:hover {
-    background: rgba(255, 242, 224, .16);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .pie2__contacto a:hover {
+        background: rgba(255, 242, 224, .16);
+        transform: translateY(-2px);
+    }
 }
 
 /* --- Enlaces: cada grupo es una tarjetica con título en letra de pincel --- */
@@ -221,16 +224,28 @@ footer.pie .pie2__columnas a::after {
     transition: transform 250ms cubic-bezier(.2, .8, .2, 1), opacity 200ms ease;
 }
 
-footer.pie .pie2__columnas a:hover,
 footer.pie .pie2__columnas a:focus-visible {
     color: var(--fondo);
     padding-left: 6px;
 }
 
-footer.pie .pie2__columnas a:hover::after,
+@media (hover: hover) and (pointer: fine) {
+    footer.pie .pie2__columnas a:hover {
+        color: var(--fondo);
+        padding-left: 6px;
+    }
+}
+
 footer.pie .pie2__columnas a:focus-visible::after {
     opacity: 1;
     transform: translateX(3px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    footer.pie .pie2__columnas a:hover::after {
+        opacity: 1;
+        transform: translateX(3px);
+    }
 }
 
 /* --- Mini galería: se desliza de lado (con el dedo, arrastrando o con las flechas) --- */
@@ -281,8 +296,10 @@ footer.pie .pie2__columnas a:focus-visible::after {
     transition: background-color 200ms ease, opacity 200ms ease;
 }
 
-.pie2__flecha:hover {
-    background: rgba(255, 242, 224, .2);
+@media (hover: hover) and (pointer: fine) {
+    .pie2__flecha:hover {
+        background: rgba(255, 242, 224, .2);
+    }
 }
 
 .pie2__flecha:disabled {
@@ -333,9 +350,11 @@ footer.pie .pie2__columnas a:focus-visible::after {
     transform: translateY(4px);
 }
 
-.pie2__miniaturas a:hover {
-    transform: translateY(-4px) rotate(-4deg);
-    box-shadow: 0 0 0 3px var(--osc-fondo), 0 0 0 5px #F2B8A0;
+@media (hover: hover) and (pointer: fine) {
+    .pie2__miniaturas a:hover {
+        transform: translateY(-4px) rotate(-4deg);
+        box-shadow: 0 0 0 3px var(--osc-fondo), 0 0 0 5px #F2B8A0;
+    }
 }
 
 .pie2__miniaturas img {
@@ -455,8 +474,10 @@ footer.pie .pie2__columnas a:focus-visible::after {
     transition: transform 150ms ease;
 }
 
-.pie2__arriba:hover {
-    transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+    .pie2__arriba:hover {
+        transform: translateY(-3px);
+    }
 }
 
 .pie2 :is(a):focus-visible {
@@ -543,4 +564,28 @@ footer.pie .pie2__miniaturas {
     gap: var(--esp-3);
     margin: 0;
     padding: 6px 2px 10px;
+}
+
+
+/* ===== ENLACES LEGALES ===== */
+/* Privacidad y términos, al lado del copyright. */
+
+footer.pie .pie2__legales {
+    display: flex;
+    gap: 16px;
+}
+
+footer.pie .pie2__legales a {
+    color: var(--osc-tinta-suave);
+    font-size: 14px;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 242, 224, .3);
+    text-underline-offset: 3px;
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    footer.pie .pie2__legales a:hover {
+        color: var(--fondo);
+    }
 }

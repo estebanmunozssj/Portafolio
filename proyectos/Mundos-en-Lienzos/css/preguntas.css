@@ -128,6 +128,7 @@ main > #preguntas {
     padding: var(--esp-4) var(--esp-5) var(--esp-4) var(--esp-4);
     cursor: pointer;
     list-style: none;
+    transition: transform 120ms ease-out;
 }
 
 .pregunta summary::-webkit-details-marker {

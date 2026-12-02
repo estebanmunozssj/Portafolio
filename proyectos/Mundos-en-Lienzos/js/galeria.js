@@ -43,7 +43,7 @@
     const grupo = grupos.find((g) => '#' + g.id === direccion);
     if (!grupo) return false;
     mostrarGrupo(grupo.dataset.grupo);
-    filtros.scrollIntoView({ block: 'start' });
+    filtros.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return true;
   }
 

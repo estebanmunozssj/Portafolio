@@ -43,7 +43,7 @@
 .cartela__boton { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; background: var(--lila-2); color: var(--tinta);
   font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .16s ease, transform .16s ease; }
 .cartela__boton svg { width: 15px; height: 15px; }
-.cartela__boton:hover { background: var(--lila-1); }
+@media (hover: hover) and (pointer: fine) { .cartela__boton:hover { background: var(--lila-1); } }
 .cartela__boton:active { transform: scale(.97); }
 
 /* obra: lienzo con marco flotante de madera, o retablo redondo sin marco */
@@ -142,7 +142,7 @@ html:not(.pasillo-activo) .aviso { display: none; }
 main > section.pasillo:not(.portada) { height: 100vh; height: 100svh; min-height: 0; padding: 0; display: block; }
 /* los enlaces del portafolio quitan el fondo: el botón de la ficha lo recupera */
 .pasillo a.cartela__boton { background: var(--lila-2); color: var(--tinta); }
-.pasillo a.cartela__boton:hover { background: var(--lila-1); }
+@media (hover: hover) and (pointer: fine) { .pasillo a.cartela__boton:hover { background: var(--lila-1); } }
 
 
 /* sin JavaScript: una obra enmarcada sobre la pared beige, en vez del pasillo vacío */

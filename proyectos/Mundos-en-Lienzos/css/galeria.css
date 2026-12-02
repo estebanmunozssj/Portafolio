@@ -320,12 +320,45 @@ a.muro__item::after {
     box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
     touch-action: pan-y;
     user-select: none;
-    transition: opacity 180ms ease, transform 180ms ease;
+    transition: opacity 180ms ease, transform 200ms var(--curva-salida), filter 200ms ease;
 }
 
+/* al cambiar de foto se desliza hacia el lado al que se va (--lado: 1 siguiente, -1 anterior)
+   y la nueva entra desde el otro lado (js/visor.js) */
 .visor__foto.esta-cambiando {
     opacity: 0;
-    transform: scale(0.97);
+    transform: translateX(calc(var(--lado, 1) * -14px));
+    filter: blur(2px);
+}
+
+.visor__foto.esta-entrando {
+    opacity: 0;
+    transform: translateX(calc(var(--lado, 1) * 14px));
+    filter: blur(2px);
+    transition: none;
+}
+
+/* la primera foto llega desde un poco más pequeña */
+.visor[open] .visor__foto {
+    animation: llegar-foto 260ms var(--curva-salida);
+}
+
+@keyframes llegar-foto {
+    from {
+        opacity: 0;
+        transform: scale(.96);
+    }
+}
+
+/* al cerrar, se desvanece rápido (js/visor.js pone .esta-cerrando) */
+.visor.esta-cerrando {
+    animation: cerrar-visor 180ms ease forwards;
+}
+
+@keyframes cerrar-visor {
+    to {
+        opacity: 0;
+    }
 }
 
 .visor__texto {

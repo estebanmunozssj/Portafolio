@@ -8,6 +8,10 @@
 /* Cambia aquí un color o una letra y cambia en toda la página. */
 
 :root {
+    /* Curvas de movimiento: salida para lo que entra o responde, suave para lo que se mueve en pantalla */
+    --curva-salida: cubic-bezier(.23, 1, .32, 1);
+    --curva-suave: cubic-bezier(.77, 0, .175, 1);
+
     /* Colores */
     --fondo: #ffffff;
     --superficie: #f4f4f4;
@@ -99,21 +103,7 @@
     --duracion: 180ms;
 }
 
-html[data-radio="sharp"] {
-    --radio-sm: 4px;
-    --radio-md: 6px;
-    --radio-lg: 8px;
-    --radio-boton: 4px;
-}
-
-html[data-radio="soft"] {
-    --radio-sm: 8px;
-    --radio-md: 12px;
-    --radio-lg: 20px;
-    --radio-boton: 8px;
-}
-
-html[data-radio="round"] {
+html[data-radio="redondo"] {
     --radio-sm: 10px;
     --radio-md: 16px;
     --radio-lg: 24px;
@@ -166,35 +156,9 @@ html[data-radio] .panel {
         --txt-tarjeta: 20px;
         --txt-h3: 28px;
     }
-
-    html[data-tipo="place"] {
-        --margen: 120px;
-        --ancho-max: 1200px;
-    }
-}
-
-:root[data-tipo="place"] {
-    /* Otros */
-    --espacio-h: 40px;
-
-    /* Tamaños de letra */
-    --txt-h1: clamp(32px, 1.524vw + 26.06px, 48px);
-    --txt-h2: clamp(24px, .762vw + 21px, 32px);
-    --txt-h3: clamp(20px, .381vw + 18.51px, 24px);
-
-    /* Esquinas redondeadas */
-    --radio-sm: 2px;
-    --radio-md: 0px;
-    --radio-lg: 0px;
-    --radio-boton: 2px;
 }
 
 /* Celular */
-@media (max-width: 639px) {
-    :root[data-tipo="place"] {
-        --espacio-h: 24px;
-    }
-}
 
 :root {
     /* Colores */
@@ -217,21 +181,12 @@ html[data-radio] .panel {
     --linea-fuerte: color-mix(in oklab, var(--tinta-local) 20%, transparent);
 }
 
-html[data-botones="pill"] {
+html[data-botones="pildora"] {
     --radio-boton: 999px;
 }
 
-html[data-botones="block"] {
-    --radio-boton: 2px;
-    --boton-alto: 48px;
-}
-
-html[data-botones="pill"] {
+html[data-botones="pildora"] {
     --boton-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-html[data-botones="arrow"] {
-    --boton-icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* Celular */
@@ -268,7 +223,7 @@ html[data-botones="arrow"] {
     --mov-curva-entrada: cubic-bezier(.22, 1, .36, 1);
 }
 
-html:not([data-movimiento="off"]) p a:not([class]) {
+html:not([data-movimiento="apagado"]) p a:not([class]) {
     --mov-reposo: color-mix(in oklab, currentColor 45%, transparent);
 }
 
@@ -455,10 +410,56 @@ ol {
     outline-color: var(--lila-texto) !important;
 }
 
-a,
-button {
+/* sin el recuadro gris que pinta el celular al tocar: cada control tiene su propia respuesta */
+html {
     -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+label,
+summary {
     touch-action: manipulation;
+}
+
+/* Los controles no seleccionan su texto al dejar el dedo encima (los párrafos sí se pueden copiar) */
+.boton,
+.pedido__opcion,
+.pedido__subir-boton,
+.talla,
+.opcion,
+.material,
+.pregunta summary,
+.preguntas-filtro,
+.galeria__filtro {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Respuesta al tocar: la opción se encoge un poquito mientras el dedo está encima
+   (la transición de cada una está en su propio archivo) */
+.talla:active,
+.opcion:active,
+.material:active span {
+    transform: scale(.97);
+}
+
+.pregunta summary:active {
+    transform: scale(.985);
+}
+
+/* los demás botones propios de cada sección también responden al dedo */
+.placa__pedir:active,
+.extra__pedir:active,
+.galeria__filtro:active,
+.visor__boton:active,
+.pie2__flecha:active,
+.navegacion__boton:active,
+.mini-resena:active,
+.titulo__precios:active {
+    transform: scale(.97);
+    transition: transform 120ms var(--curva-salida);
 }
 
 html {
@@ -468,20 +469,7 @@ html {
 /* ===== TEXTOS ===== */
 /* Títulos, párrafos y los tamaños de letra que se repiten. */
 
-:root[data-tipo="place"] h1 {
-    line-height: 1.104;
-}
-
-:root[data-tipo="place"] h2 {
-    line-height: 1.25;
-}
-
 /* Celular */
-@media (max-width: 639px) {
-    :root[data-tipo="place"] h1 {
-        line-height: 1.156;
-    }
-}
 
 h1,
 h2,
@@ -531,11 +519,6 @@ h4,
 
 p {
     text-wrap: pretty;
-}
-
-.t-resumen {
-    font-size: var(--txt-resumen);
-    line-height: 1.5;
 }
 
 .t-pequeno {
@@ -695,25 +678,6 @@ main > :is(section, .seccion) > .envoltura.rejilla {
     align-content: start;
 }
 
-main > :is(section, .seccion).g2 {
-    --h: 2;
-}
-
-main > :is(section, .seccion).g2 > .envoltura {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-    row-gap: calc(var(--relleno-arriba) + var(--relleno-abajo) + var(--bar));
-}
-
-main > :is(section, .seccion).g2 > .envoltura > * {
-    min-height: 0;
-    align-self: start;
-}
-
-main > :is(section, .seccion).g2 > .envoltura > .grupo {
-    align-self: stretch;
-}
-
 .grupo {
     display: flex;
     flex-direction: column;
@@ -721,59 +685,18 @@ main > :is(section, .seccion).g2 > .envoltura > .grupo {
 }
 
 /* Computador */
-@media (min-width: 1024px) {
-    main > :is(section, .seccion).g2 > .envoltura > .rejilla:last-child,
-    main > :is(section, .seccion).g2 > .envoltura > .grupo > .rejilla:last-child {
-        align-self: stretch;
-        flex: 1 1 auto;
-        min-height: 0;
-    }
-}
 
 /* Celular */
-@media (max-width: 639px) {
-    main > :is(section, .seccion).g2:not(.g2m) > .envoltura {
-        display: flex;
-        row-gap: var(--esp-6);
-    }
-
-    main > :is(section, .seccion).g2:not(.g2m) > .envoltura > :last-child {
-        margin-block: auto;
-    }
-
-    main > :is(section, .seccion).g2:not(.g2m) > .envoltura > * {
-        align-self: stretch;
-    }
-}
 
 /* Computador */
 @media (min-width: 1024px) {
-    .ocupa-2 {
-        grid-column: auto / span 2;
-    }
 
     .ocupa-3 {
         grid-column: auto / span 3;
     }
 
-    .ocupa-4 {
-        grid-column: auto / span 4;
-    }
-
-    .ocupa-6 {
-        grid-column: auto / span 6;
-    }
-
-    .inicia-7 {
-        grid-column-start: 7;
-    }
-
     .inicia-10 {
         grid-column-start: 10;
-    }
-
-    .rejilla--arriba {
-        align-items: start;
     }
 }
 
@@ -782,21 +705,6 @@ main > :is(section, .seccion).g2 > .envoltura > .grupo {
     margin-bottom: var(--titulo-espacio);
     display: grid;
     gap: var(--esp-4);
-}
-
-.seccion-titulo--dividida {
-    max-width: none;
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--esp-5);
-    flex-wrap: wrap;
-}
-
-.seccion-titulo--dividida > div {
-    display: grid;
-    gap: var(--esp-4);
-    max-width: 760px;
 }
 
 .seccion-titulo p {
@@ -860,33 +768,13 @@ main > .seccion .seccion-titulo {
     color: var(--accion-tinta-local);
 }
 
-.boton--principal:hover {
-    background: color-mix(in oklab, var(--accion-local) 86%, var(--tinta-local));
+@media (hover: hover) and (pointer: fine) {
+    .boton--principal:hover {
+        background: color-mix(in oklab, var(--accion-local) 86%, var(--tinta-local));
+    }
 }
 
-.boton--secundario {
-    background: var(--fondo-local);
-    color: var(--tinta-local);
-    border-color: var(--linea-fuerte);
-}
-
-.boton--secundario:hover {
-    background: color-mix(in oklab, var(--fondo-local) 94%, var(--tinta-local));
-    border-color: color-mix(in oklab, var(--tinta-local) 35%, transparent);
-}
-
-html[data-botones="pill"] .boton--secundario {
-    background: color-mix(in oklab, var(--tinta-local) 8%, var(--fondo-local));
-    border-color: transparent;
-}
-
-html[data-botones="pill"] .boton--secundario:hover {
-    background: color-mix(in oklab, var(--tinta-local) 14%, var(--fondo-local));
-    border-color: transparent;
-}
-
-html[data-botones="pill"] .boton--principal::after,
-html[data-botones="arrow"] :is(.boton--principal, .boton--secundario)::after {
+html[data-botones="pildora"] .boton--principal::after{
     content: "";
     flex: none;
     width: 12px;
@@ -900,7 +788,7 @@ html[data-botones="arrow"] :is(.boton--principal, .boton--secundario)::after {
 
 /* Solo con mouse (en el celular no hay "pasar por encima") */
 @media (hover: hover) and (pointer: fine) {
-    html[data-botones="pill"] .boton:hover::after {
+    html[data-botones="pildora"] .boton:hover::after {
         transform: translateX(3px);
     }
 }
@@ -909,34 +797,7 @@ html[data-botones="arrow"] :is(.boton--principal, .boton--secundario)::after {
     transform: translateY(1px) scale(.985);
 }
 
-.boton-fila {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--esp-3);
-    align-items: center;
-}
-
 /* Celular */
-@media (max-width: 639px) {
-    .boton-fila {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        justify-self: stretch;
-    }
-
-    .boton-fila > .boton--secundario {
-        background: none;
-        border-color: transparent;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        text-decoration-color: var(--linea-fuerte);
-    }
-
-    .seccion-titulo--dividida > .boton {
-        width: 100%;
-    }
-}
 
 .enlace {
     display: inline-flex;
@@ -950,8 +811,10 @@ html[data-botones="arrow"] :is(.boton--principal, .boton--secundario)::after {
     transition: text-decoration-color var(--duracion) var(--curva);
 }
 
-.enlace:hover {
-    text-decoration-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+    .enlace:hover {
+        text-decoration-color: currentColor;
+    }
 }
 
 .enlace::after {
@@ -975,7 +838,7 @@ html[data-botones="arrow"] :is(.boton--principal, .boton--secundario)::after {
     }
 }
 
-html:not([data-movimiento="off"]) .boton {
+html:not([data-movimiento="apagado"]) .boton {
     position: relative;
     transition:
         background-color var(--mov-sale) var(--mov-curva),
@@ -985,89 +848,106 @@ html:not([data-movimiento="off"]) .boton {
         transform var(--mov-presion) var(--mov-curva);
 }
 
-html:not([data-movimiento="off"]) .boton--principal:hover {
-    background: color-mix(in oklab, var(--accion-local) 84%, var(--fondo-local));
+@media (hover: hover) and (pointer: fine) {
+    html:not([data-movimiento="apagado"]) .boton--principal:hover {
+        background: color-mix(in oklab, var(--accion-local) 84%, var(--fondo-local));
+    }
 }
 
-html:not([data-movimiento="off"]) .boton--secundario:hover {
-    background: color-mix(in oklab, var(--fondo-local) 92%, var(--tinta-local));
-    border-color: color-mix(in oklab, var(--tinta-local) 32%, transparent);
+@media (hover: hover) and (pointer: fine) {
+    html:not([data-movimiento="apagado"]) .boton:hover {
+        transition-duration:
+            var(--mov-entra),
+            var(--mov-entra),
+            var(--mov-entra),
+            var(--mov-entra),
+            var(--mov-presion);
+    }
 }
 
-html:not([data-movimiento="off"]) .boton:hover {
-    transition-duration:
-        var(--mov-entra),
-        var(--mov-entra),
-        var(--mov-entra),
-        var(--mov-entra),
-        var(--mov-presion);
-}
-
-html:not([data-movimiento="off"]) .boton:active {
+html:not([data-movimiento="apagado"]) .boton:active {
     transform: translateY(1px) scale(.985);
 }
 
 /* Solo con mouse (en el celular no hay "pasar por encima") */
 @media (hover: hover) and (pointer: fine) {
-    html:not([data-movimiento="off"]) .boton:hover {
+    html:not([data-movimiento="apagado"]) .boton:hover {
         transform: translateY(-1px);
     }
 
-    html:not([data-movimiento="off"]) .boton:active {
+    html:not([data-movimiento="apagado"]) .boton:active {
         transform: translateY(1px) scale(.985);
     }
 }
 
-html:not([data-movimiento="off"]) .enlace::after {
+html:not([data-movimiento="apagado"]) .enlace::after {
     transition: transform var(--mov-sale) var(--mov-curva);
 }
 
-html:not([data-movimiento="off"]) .enlace:focus-visible::after {
+html:not([data-movimiento="apagado"]) .enlace:focus-visible::after {
     transform: translateX(3px);
     transition-duration: var(--mov-entra);
 }
 
 /* Solo con mouse (en el celular no hay "pasar por encima") */
 @media (hover: hover) and (pointer: fine) {
-    html:not([data-movimiento="off"]) .enlace:hover::after {
+    html:not([data-movimiento="apagado"]) .enlace:hover::after {
         transform: translateX(3px);
         transition-duration: var(--mov-entra);
     }
 }
 
-html:not([data-movimiento="off"]) .enlace {
+html:not([data-movimiento="apagado"]) .enlace {
     background-size: 0% 1px, calc(100% - 1em - var(--esp-2)) 1px;
 }
 
-html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
+html:not([data-movimiento="apagado"]) .enlace:focus-visible {
     background-size:
         calc(100% - 1em - var(--esp-2)) 1px,
         calc(100% - 1em - var(--esp-2)) 1px;
 }
 
-html:not([data-movimiento="off"]) .enlace,
-html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
+@media (hover: hover) and (pointer: fine) {
+    html:not([data-movimiento="apagado"]) .enlace:hover {
+        background-size:
+            calc(100% - 1em - var(--esp-2)) 1px,
+            calc(100% - 1em - var(--esp-2)) 1px;
+    }
+}
+
+html:not([data-movimiento="apagado"]) .enlace,
+html:not([data-movimiento="apagado"]) .enlace:focus-visible {
     background-position: 0 100%, 0 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html:not([data-movimiento="apagado"]) .enlace:hover {
+        background-position: 0 100%, 0 100%;
+    }
 }
 
 /* Si la persona pidió menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-    html:not([data-movimiento="off"]) .boton:is(:hover, :active),
-    html:not([data-movimiento="off"]) .enlace:hover::after {
+    html:not([data-movimiento="apagado"]) .boton:active {
         transform: none !important;
     }
 
-    html:not([data-movimiento="off"]) .boton--principal:active {
-        background: color-mix(in oklab, var(--accion-local) 74%, var(--fondo-local));
+    @media (hover: hover) and (pointer: fine) {
+        html:not([data-movimiento="apagado"]) .boton:hover,
+        html:not([data-movimiento="apagado"]) .enlace:hover::after {
+            transform: none !important;
+        }
     }
 
-    html:not([data-movimiento="off"]) .boton--secundario:active {
-        background: color-mix(in oklab, var(--fondo-local) 86%, var(--tinta-local));
+    html:not([data-movimiento="apagado"]) .boton--principal:active {
+        background: color-mix(in oklab, var(--accion-local) 74%, var(--fondo-local));
     }
 }
 
-.boton--principal:hover {
-    background: var(--lila-1);
+@media (hover: hover) and (pointer: fine) {
+    .boton--principal:hover {
+        background: var(--lila-1);
+    }
 }
 
 /* ===== LISTAS DE DOS COLUMNAS ===== */
@@ -1090,26 +970,7 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
     padding-top: 0;
 }
 
-.filas__nombre {
-    font-weight: 500;
-}
-
-.filas__valor {
-    grid-column: 2;
-    grid-row: 1;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
 /* Celular pequeño */
-@media (max-width: 479px) {
-    .filas__valor {
-        white-space: normal;
-        max-width: 11ch;
-        text-wrap: balance;
-    }
-}
 
 .filas > li > p {
     grid-column: 1;
@@ -1231,12 +1092,18 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
     pointer-events: none;
 }
 
-.navegacion__enlace:hover::before,
 .navegacion__enlace:focus-visible::before,
-.navegacion__item:hover > .navegacion__enlace::before,
 .navegacion__item:focus-within > .navegacion__enlace::before {
     transform: scaleX(1);
     transform-origin: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .navegacion__enlace:hover::before,
+    .navegacion__item:hover > .navegacion__enlace::before {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
 }
 
 .navegacion__acciones > .navegacion__enlace::before {
@@ -1308,7 +1175,6 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
 
 /* Computador */
 @media (min-width: 1024px) {
-    .navegacion__item:hover > .navegacion__menu,
     .navegacion__item:focus-within > .navegacion__menu {
         opacity: 1;
         visibility: visible;
@@ -1317,9 +1183,24 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
         transition-delay: 150ms, 150ms, 150ms;
     }
 
-    .navegacion__item:hover > .navegacion__enlace .flechita,
+    @media (hover: hover) and (pointer: fine) {
+        .navegacion__item:hover > .navegacion__menu {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition-duration: 200ms, 200ms, 0s;
+            transition-delay: 150ms, 150ms, 150ms;
+        }
+    }
+
     .navegacion__item:focus-within > .navegacion__enlace .flechita {
         transform: rotate(180deg);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .navegacion__item:hover > .navegacion__enlace .flechita {
+            transform: rotate(180deg);
+        }
     }
 }
 
@@ -1347,8 +1228,10 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
     font-size: var(--txt-pequeno);
 }
 
-.menu-columna a:hover {
-    color: var(--accion-local);
+@media (hover: hover) and (pointer: fine) {
+    .menu-columna a:hover {
+        color: var(--accion-local);
+    }
 }
 
 .menu-tarjeta {
@@ -1593,7 +1476,7 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
 
 /* Computador */
 @media (min-width: 1024px) {
-    html:not([data-movimiento="off"]) .navegacion__menu {
+    html:not([data-movimiento="apagado"]) .navegacion__menu {
         transform: translateY(-6px);
         transition:
             opacity var(--mov-cierre) var(--mov-curva),
@@ -1601,8 +1484,8 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
             visibility 0s linear var(--mov-cierre);
     }
 
-    html:not([data-movimiento="off"])
-        .navegacion__item:is(:hover, :focus-within)
+    html:not([data-movimiento="apagado"])
+        .navegacion__item:focus-within
         > .navegacion__menu {
         transition:
             opacity var(--mov-panel) var(--mov-curva) 150ms,
@@ -1610,33 +1493,56 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
             visibility 0s linear 150ms;
     }
 
-    html:not([data-movimiento="off"])
+    @media (hover: hover) and (pointer: fine) {
+        html:not([data-movimiento="apagado"])
+        .navegacion__item:hover
+        > .navegacion__menu {
+            transition:
+                opacity var(--mov-panel) var(--mov-curva) 150ms,
+                transform var(--mov-panel) var(--mov-curva) 150ms,
+                visibility 0s linear 150ms;
+        }
+    }
+
+    html:not([data-movimiento="apagado"])
         .navegacion.mov-menu-abierto
         .navegacion__menu,
-    html:not([data-movimiento="off"])
+    html:not([data-movimiento="apagado"])
         .navegacion.mov-menu-abierto
-        .navegacion__item:is(:hover, :focus-within)
+        .navegacion__item:focus-within
         > .navegacion__menu {
         transition-duration: 0s;
         transition-delay: 0s;
     }
 
-    html:not([data-movimiento="off"]) .menu-columna a {
+    @media (hover: hover) and (pointer: fine) {
+        html:not([data-movimiento="apagado"])
+        .navegacion.mov-menu-abierto
+        .navegacion__item:hover
+        > .navegacion__menu {
+            transition-duration: 0s;
+            transition-delay: 0s;
+        }
+    }
+
+    html:not([data-movimiento="apagado"]) .menu-columna a {
         transition: color var(--mov-sale) var(--mov-curva);
     }
 
-    html:not([data-movimiento="off"]) .menu-columna a:hover {
-        transition-duration: var(--mov-entra);
+    @media (hover: hover) and (pointer: fine) {
+        html:not([data-movimiento="apagado"]) .menu-columna a:hover {
+            transition-duration: var(--mov-entra);
+        }
     }
 
-    html:not([data-movimiento="off"]) .menu-tarjeta .panel {
+    html:not([data-movimiento="apagado"]) .menu-tarjeta .panel {
         transition: border-color var(--mov-sale) var(--mov-curva);
     }
 }
 
 /* Celular y tablet */
 @media (max-width: 1023px) {
-    html:not([data-movimiento="off"])
+    html:not([data-movimiento="apagado"])
         .navegacion.esta-abierto
         .navegacion__enlaces {
         transition:
@@ -1648,7 +1554,7 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
 /* Celular y tablet */
 @media (max-width: 1023px) {
     @starting-style  {
-        html:not([data-movimiento="off"])
+        html:not([data-movimiento="apagado"])
             .navegacion.esta-abierto
             .navegacion__enlaces {
             opacity: 0;
@@ -1659,7 +1565,7 @@ html:not([data-movimiento="off"]) .enlace:is(:hover, :focus-visible) {
 
 /* Si la persona pidió menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-    html:not([data-movimiento="off"]) .navegacion__menu {
+    html:not([data-movimiento="apagado"]) .navegacion__menu {
         transform: none !important;
     }
 }
@@ -1755,10 +1661,6 @@ main > .portada {
     row-gap: var(--esp-7);
 }
 
-.portada > .envoltura > .portada-texto {
-    min-height: 0;
-}
-
 /* Celular */
 @media (max-width: 639px) {
     main > .portada {
@@ -1787,28 +1689,18 @@ main > .portada {
         opacity: 0;
     }
 
-    html.mov-entrada.mov-entrada-lista:not([data-movimiento="off"])
+    html.mov-entrada.mov-entrada-lista:not([data-movimiento="apagado"])
         .portada[data-entrada]:not( .esta-entrando, .ya-entro)
         :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)) {
         transition: opacity 400ms var(--mov-curva);
     }
 
-    html.mov-entrada:not([data-movimiento="off"])
+    html.mov-entrada:not([data-movimiento="apagado"])
         .portada[data-entrada]:not( .esta-quieto)
         :is( .portada__imagen:is(img, picture, video), .portada__imagen > :is(img, picture, video, .marco__img)) {
         transition:
             scale 1100ms var(--mov-curva-entrada),
             clip-path 1100ms var(--mov-curva-entrada);
-    }
-
-    .portada[data-entrada] .portada__imagen:is(img, picture, video) {
-        clip-path: inset(0);
-    }
-
-    html.mov-entrada:not([data-movimiento="off"])
-        .portada[data-entrada]:not( .esta-quieto)
-        .portada__imagen:not(img, picture, video, :has(> :is(img, picture, video, .marco__img))) {
-        transition: scale 900ms var(--mov-curva-entrada);
     }
 
     html.mov-entrada:not(.mov-entrada-lista)
@@ -1817,19 +1709,7 @@ main > .portada {
         scale: 1.05;
     }
 
-    html.mov-entrada:not(.mov-entrada-lista)
-        .portada[data-entrada]:not( .esta-entrando, .ya-entro)
-        .portada__imagen:is(img, picture, video) {
-        clip-path: inset(2.381%);
-    }
-
-    html.mov-entrada:not(.mov-entrada-lista)
-        .portada[data-entrada]:not( .esta-entrando, .ya-entro)
-        .portada__imagen:not(img, picture, video, :has(> :is(img, picture, video, .marco__img))) {
-        scale: .98;
-    }
-
-    html.mov-entrada:not([data-movimiento="off"])
+    html.mov-entrada:not([data-movimiento="apagado"])
         .portada[data-entrada]:not( .ya-entro) {
         overflow: clip;
     }
@@ -1840,15 +1720,6 @@ main > .portada {
     isolation: isolate;
 }
 
-.portada > .envoltura > .portada-texto {
-    height: 100%;
-}
-
-.portada__dentro {
-    display: flex;
-    flex-direction: column;
-}
-
 .portada h1 {
     font-size: var(--dis-h1);
     line-height: 1.02;
@@ -1856,271 +1727,22 @@ main > .portada {
     text-wrap: balance;
 }
 
-.portada .portada__resumen {
-    font-size: var(--dis-resumen);
-    line-height: 1.5;
-    max-width: 42ch;
-    text-wrap: pretty;
-    color: var(--tinta-local);
-}
-
-.portada .portada__resumen .suave,
-.portada__resumen.suave {
-    color: var(--suave-local);
-}
-
-.portada__relleno {
-    flex: 1 1 auto;
-    position: relative;
-    min-height: 0;
-}
-
-.portada__imagen {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--radio-lg);
-    background: var(--superficie-local);
-}
-
-.portada__imagen > img,
-.portada__imagen > video,
-.portada__imagen > picture > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: var(--dis-posicion, 50% 50%);
-}
+/* Celular y tablet */
 
 /* Celular y tablet */
-@media (max-width: 1023px) {
-    .portada__imagen > img {
-        object-position: var(--dis-posicion-cel, var(--dis-posicion, 50% 50%));
-    }
-}
-
-.portada--video {
-    padding-block: var(--esp-4);
-}
-
-.portada--video .portada__imagen {
-    flex: 1 1 auto;
-    min-height: 520px;
-    background: #000;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-}
-
-.portada__encima {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: var(--esp-6);
-    padding: var(--esp-6);
-}
-
-.portada__encima > :first-child {
-    justify-self: start;
-    max-width: 600px;
-    padding: var(--esp-7);
-    border-radius: var(--radio-md);
-    background: var(--osc-fondo);
-    color: var(--osc-tinta);
-    --fondo-local: var(--osc-fondo);
-    --tinta-local: var(--osc-tinta);
-    --suave-local: var(--osc-tinta-suave);
-    --accion-local: var(--osc-accion);
-    --accion-tinta-local: var(--osc-accion-tinta);
-    --linea: color-mix(in oklab, var(--osc-tinta) 14%, transparent);
-    --linea-fuerte: color-mix(in oklab, var(--osc-tinta) 30%, transparent);
-}
-
-.portada__encima h1 {
-    max-width: 15ch;
-}
-
-.portada__encima .portada__resumen {
-    color: var(--osc-tinta);
-    margin-top: var(--esp-4);
-}
-
-.portada__encima .boton-fila {
-    margin-top: var(--esp-6);
-}
-
-/* Celular y tablet */
-@media (max-width: 1023px) {
-    .portada__encima {
-        grid-template-columns: 1fr;
-        gap: var(--esp-4);
-        padding: var(--esp-5);
-    }
-
-    .portada__encima > :first-child {
-        max-width: none;
-        justify-self: stretch;
-        padding: var(--esp-6);
-    }
-}
 
 /* Celular */
-@media (max-width: 639px) {
-    .portada__encima {
-        padding: var(--esp-3);
-    }
-
-    .portada__encima > :first-child {
-        padding: var(--esp-5);
-    }
-
-    .portada--video .portada__imagen {
-        min-height: 0;
-    }
-
-    .portada--video .portada__imagen {
-        --foto-alto: 27svh;
-        background: transparent;
-        border-radius: 0;
-        overflow: visible;
-        justify-content: flex-start;
-    }
-
-    .portada--video .portada__encima {
-        margin-top: calc(var(--foto-alto) + var(--esp-3));
-        padding: 0;
-    }
-
-    .portada--video .portada__encima > :first-child {
-        border-radius: var(--radio-lg);
-        padding: var(--esp-5);
-    }
-}
 
 /* Tablet y computador */
-@media (min-width: 640px) {
-    .portada--video .portada__imagen {
-        background-color: #E3E6F7;
-        background-image:
-            radial-gradient(60% 70% at 15% 20%, #C0C9EE 0%, transparent 70%),
-            radial-gradient(55% 60% at 40% 90%, #A2AADB 0%, transparent 70%),
-            radial-gradient(50% 50% at 8% 85%, #FFF2E0 0%, transparent 70%);
-    }
-}
-
-.portada--video .portada__encima h1 em {
-    color: var(--rosa);
-}
 
 /* ===== CARRUSEL DE FOTOS ===== */
 /* Las fotos de la portada se cruzan; los puntos y la pausa van encima. */
 
-.carrusel__img {
-    opacity: 0;
-    transition: opacity 900ms ease;
-}
-
-.carrusel__img.esta-encendido {
-    opacity: 1;
-}
-
-.carrusel__control {
-    position: absolute;
-    z-index: 3;
-    top: var(--esp-5);
-    right: var(--esp-5);
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 0 var(--esp-2);
-    border-radius: 999px;
-    background: var(--osc-fondo);
-    color: var(--osc-tinta);
-}
-
-.carrusel__control button {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-}
-
-.carrusel__pausa svg {
-    width: 14px;
-    height: 14px;
-}
-
-.carrusel__pausa .i-reproducir,
-.carrusel__pausa[aria-pressed="true"] .i-pausa {
-    display: none;
-}
-
-.carrusel__pausa[aria-pressed="true"] .i-reproducir {
-    display: block;
-}
-
-.carrusel__punto span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: .4;
-    transition: opacity 200ms, transform 200ms;
-}
-
-.carrusel__punto:hover span {
-    opacity: .75;
-}
-
-.carrusel__punto[aria-current="true"] span {
-    opacity: 1;
-    transform: scale(1.25);
-}
-
 /* Si la persona pidió menos movimiento */
-@media (prefers-reduced-motion: reduce) {
-    .carrusel__img {
-        transition: none;
-    }
-}
 
 /* Celular */
-@media (max-width: 639px) {
-    .portada--video .portada__imagen > .carrusel__img {
-        height: var(--foto-alto);
-        border-radius: var(--radio-lg);
-    }
-
-    .carrusel__control {
-        top: auto;
-        bottom: calc(100% - var(--foto-alto) + var(--esp-3));
-        right: var(--esp-3);
-    }
-}
 
 /* Tablet y computador */
-@media (min-width: 640px) {
-    .portada--video .portada__imagen > .carrusel__img {
-        left: auto;
-        right: 0;
-        width: 52%;
-        object-position: 50% 42%;
-    }
-}
-
-.carrusel__control {
-    background: var(--tinta);
-}
 
 /* ===== PRODUCTOS ===== */
 /* Los cuadros con foto: lienzos, macetas, fundas y adornos. */
@@ -2134,11 +1756,6 @@ main > .portada {
     .rejilla
         > .cuadro:is(.ocupa-3, .ocupa-4):nth-child(odd of .cuadro):nth-last-child(1 of .cuadro) {
         grid-column: 1 / -1;
-    }
-
-    .rejilla > .cuadro:is(.ocupa-3, .ocupa-4) .cuadro__titulo {
-        flex-wrap: wrap;
-        gap: 0 var(--esp-2);
     }
 }
 
@@ -2183,30 +1800,18 @@ main > .portada {
     }
 }
 
-.cuadro__titulo {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--esp-4);
-}
-
-.cuadro__titulo > :is(h3, h4) {
-    font: 500 var(--txt-tarjeta)/1.3 var(--letra-texto);
-    letter-spacing: -0.01em;
-}
-
 .cuadro > p {
     color: var(--tinta-local);
     max-width: 52ch;
 }
 
-html:not([data-movimiento="off"]) :is(.marco__img, .cuadro__imagen > img) {
+html:not([data-movimiento="apagado"]) :is(.marco__img, .cuadro__imagen > img) {
     transition: transform var(--mov-imagen-sale) var(--mov-curva);
 }
 
 /* Solo con mouse (en el celular no hay "pasar por encima") */
 @media (hover: hover) and (pointer: fine) {
-    html:not([data-movimiento="off"])
+    html:not([data-movimiento="apagado"])
         a:hover
         :is(.marco__img, .cuadro__imagen > img) {
         transform: scale(1.03);
@@ -2216,29 +1821,18 @@ html:not([data-movimiento="off"]) :is(.marco__img, .cuadro__imagen > img) {
 
 /* Si la persona pidió menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-    html:not([data-movimiento="off"])
+    @media (hover: hover) and (pointer: fine) {
+        html:not([data-movimiento="apagado"])
         a:hover
         :is(.marco__img, .cuadro__imagen > img, img, video) {
-        transform: none !important;
+            transform: none !important;
+        }
     }
 }
 
 .cuadro h3 {
     font-stretch: 100%;
     font-variation-settings: normal;
-}
-
-.cuadro__titulo h3 {
-    font-family: var(--letra-texto);
-}
-
-.cuadro__llamado {
-    justify-self: start;
-    margin-top: calc(-1 * var(--esp-2));
-}
-
-.cuadro--cuadrado {
-    --cuadro-proporcion: 1 / 1;
 }
 
 /* ===== TRABAJOS ENTREGADOS ===== */
@@ -2279,15 +1873,6 @@ html:not([data-movimiento="off"]) :is(.marco__img, .cuadro__imagen > img) {
     position: relative;
     max-width: 100%;
     min-width: 0;
-}
-
-.marco--foto {
-    padding: 0;
-    border: 0;
-}
-
-.marco--relleno {
-    height: 100%;
 }
 
 :is(.marco, .panel) > .marco__img {
@@ -2343,17 +1928,6 @@ html:not([data-movimiento="off"]) :is(.marco__img, .cuadro__imagen > img) {
 
 /* Los chats de los clientes: cinco en fila en el computador
    y una fila que se corre de lado en el celular y la tablet. */
-.marco--4x3 {
-    aspect-ratio: 4 / 3;
-}
-
-.marco--4x5 {
-    aspect-ratio: 4 / 5;
-}
-
-.foto--arriba {
-    object-position: 50% 35%;
-}
 
 /* ===== CÓMO SE PIDE UN RETRATO ===== */
 /* En el computador los pasos se quedan fijos y se encienden al bajar
@@ -2668,11 +2242,6 @@ main [data-momento="capitulos"][data-momento].esta-activo > .cap__rejilla {
     }
 }
 
-.preguntas__item h3 {
-    font-family: var(--letra-serif);
-    font-weight: 500;
-}
-
 /* ===== LOGO Y LETRA DE PINCEL ===== */
 
 .logo-icono {
@@ -2686,11 +2255,6 @@ main [data-momento="capitulos"][data-momento].esta-activo > .cap__rejilla {
 
 .logo-icono {
     mix-blend-mode: multiply;
-}
-
-.frase-pincel--pie {
-    font-size: 30px;
-    margin: 0;
 }
 
 .logo-nombre {
@@ -2742,21 +2306,6 @@ footer.despedida > .envoltura {
     height: 100%;
 }
 
-footer.despedida.g2 {
-    --h: 2;
-}
-
-footer.despedida.g2 > .envoltura {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-    row-gap: calc(var(--relleno-arriba) + var(--relleno-abajo) + var(--bar));
-}
-
-footer.despedida.g2 > .envoltura > * {
-    min-height: 0;
-    align-self: start;
-}
-
 @media (min-width: 640px) and (max-width: 1279px) {
     footer.despedida {
         height: auto;
@@ -2806,75 +2355,15 @@ footer.despedida.g2 > .envoltura > * {
     font-size: var(--txt-pequeno);
 }
 
-.pie ul a:hover {
-    color: var(--accion-local);
-}
-
-.pie__legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--esp-4) var(--esp-6);
-    justify-content: space-between;
-    margin-top: var(--esp-8);
-    padding-top: var(--esp-5);
-    border-top: 1px solid var(--linea);
-    font-size: var(--txt-etiqueta);
-    color: var(--suave-local);
-}
-
-.redes {
-    display: flex;
-    gap: var(--esp-2);
-}
-
-.redes a {
-    display: inline-grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    border: 1px solid var(--linea);
-    color: var(--tinta-local);
-}
-
-.redes a:hover {
-    border-color: var(--linea-fuerte);
-}
-
-.redes svg,
-.redes img {
-    width: var(--icono);
-    height: var(--icono);
+@media (hover: hover) and (pointer: fine) {
+    .pie ul a:hover {
+        color: var(--accion-local);
+    }
 }
 
 /* Celular y tablet */
-@media (max-width: 1023px) {
-    .pie .pie__columna {
-        grid-column: auto / span 6;
-    }
-
-    .pie .rejilla > .ocupa-4 {
-        grid-column: 1 / -1;
-    }
-}
 
 /* Tablet */
-@media (min-width: 640px) and (max-width: 1023px) {
-    .pie .pie__columna {
-        grid-column: auto / span 3;
-    }
-}
-
-.pie__intro {
-    font: var(--titulo-peso) var(--txt-h3)/1.25 var(--letra-titulo);
-    letter-spacing: var(--titulo-espaciado);
-    max-width: 22ch;
-}
-
-.pie__legal .redes a {
-    width: 32px;
-    height: 32px;
-}
 
 footer.despedida {
     border-top: 0;
@@ -2886,10 +2375,6 @@ footer.despedida > .envoltura {
     row-gap: var(--esp-8);
 }
 
-footer.despedida.g2 > .envoltura {
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-}
-
 .despedida__llamado {
     min-height: 0;
     display: flex;
@@ -2897,7 +2382,6 @@ footer.despedida.g2 > .envoltura {
     gap: var(--esp-6);
 }
 
-.despedida__llamado > .seccion-titulo--dividida,
 .despedida__llamado > .seccion-titulo {
     margin-bottom: 0;
 }
@@ -2906,37 +2390,9 @@ footer.despedida.g2 > .envoltura {
     max-width: 20ch;
 }
 
-.despedida__llamado > .cierre__imagen {
-    flex: 1 1 0;
-    min-height: clamp(120px, 18svh, 160px);
-    position: relative;
-    overflow: clip;
-    border-radius: var(--radio-lg);
-    background: var(--superficie-local);
-}
-
-.cierre__imagen > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: var(--posicion, 50% 50%);
-}
-
 .despedida__enlaces {
     display: grid;
     gap: var(--esp-7);
-}
-
-.despedida__enlaces > .pie__legal {
-    margin-top: 0;
-}
-
-.despedida__enlaces .pie__intro {
-    font-size: var(--txt-resumen);
-    max-width: 30ch;
 }
 
 /* Celular */
@@ -2968,14 +2424,6 @@ footer.despedida.g2 > .envoltura {
         row-gap: var(--esp-5);
     }
 
-    .despedida__enlaces .pie__columna {
-        grid-column: auto / span 6;
-    }
-
-    .despedida__llamado > .cierre__imagen {
-        min-height: 140px;
-    }
-
     .pie ul:has(> li > a) {
         gap: 0;
     }
@@ -2992,15 +2440,9 @@ footer.despedida.g2 > .envoltura {
         min-height: 44px;
         min-width: 44px;
     }
-
-    .redes a,
-    .pie__legal .redes a {
-        width: 44px;
-        height: 44px;
-    }
 }
 
-html:not([data-movimiento="off"])
+html:not([data-movimiento="apagado"])
     :is(.enlace, p a:not([class]), .pie ul a, .pie .enlace) {
     text-decoration: none;
     background-image:
@@ -3015,37 +2457,38 @@ html:not([data-movimiento="off"])
     padding-bottom: 2px;
 }
 
-html:not([data-movimiento="off"]) :is(.pie ul a):not(:hover, :focus-visible) {
+html:not([data-movimiento="apagado"]) :is(.pie ul a):not(:hover, :focus-visible) {
     background-size: 0% 1px, 0% 1px;
 }
 
-html:not([data-movimiento="off"])
-    :is(.enlace, p a:not([class]), .pie ul a, .pie .enlace):is(:hover, :focus-visible) {
+html:not([data-movimiento="apagado"])
+    :is(.enlace, p a:not([class]), .pie ul a, .pie .enlace):focus-visible {
     background-size: 100% 1px, 100% 1px;
     background-position: left 0 bottom 0, 0 100%;
     transition-duration: var(--mov-entra);
 }
 
-html:not([data-movimiento="off"]) .pie ul a:hover {
-    color: var(--tinta-local);
+@media (hover: hover) and (pointer: fine) {
+    html:not([data-movimiento="apagado"])
+    :is(.enlace, p a:not([class]), .pie ul a, .pie .enlace):hover {
+        background-size: 100% 1px, 100% 1px;
+        background-position: left 0 bottom 0, 0 100%;
+        transition-duration: var(--mov-entra);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html:not([data-movimiento="apagado"]) .pie ul a:hover {
+        color: var(--tinta-local);
+    }
 }
 
 /* Si la persona pidió menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-    html:not([data-movimiento="off"])
+    html:not([data-movimiento="apagado"])
         :is(.enlace, p a:not([class]), .pie ul a, .pie .enlace) {
         transition-property: color, opacity, background-color, border-color;
     }
-}
-
-.pie__intro {
-    font-variation-settings: "SOFT" 100, "WONK" 1;
-}
-
-.pie__intro,
-.pie__columna h3 {
-    font-family: var(--letra-serif);
-    font-weight: 500;
 }
 
 /* ===== BARRA DE WHATSAPP EN EL CELULAR ===== */

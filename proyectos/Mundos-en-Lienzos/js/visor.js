@@ -24,6 +24,8 @@
 
   /* ---------- Mostrar una foto ---------- */
   function mostrar(n, conFundido) {
+    // hacia qué lado se va: la foto sale por un lado y la nueva entra por el otro
+    foto.style.setProperty('--lado', n > actual ? 1 : -1);
     actual = (n + fotos.length) % fotos.length;
     const enlace = fotos[actual];
     const img = enlace.querySelector('img');
@@ -34,7 +36,12 @@
       texto.textContent = img.alt;
       cuenta.textContent = (actual + 1) + ' de ' + fotos.length;
       pedir.href = enlace.href;
-      foto.classList.remove('esta-cambiando');
+      if (foto.classList.contains('esta-cambiando')) {
+        foto.classList.remove('esta-cambiando');
+        foto.classList.add('esta-entrando');
+        void foto.offsetWidth;
+        foto.classList.remove('esta-entrando');
+      }
     };
 
     clearTimeout(espera);
@@ -61,13 +68,22 @@
 
 
   /* ---------- Cerrar, anterior y siguiente ---------- */
-  visor.querySelector('.visor__boton--cerrar').addEventListener('click', () => visor.close());
+  // cerrar con un desvanecido corto
+  function cerrar() {
+    if (visor.classList.contains('esta-cerrando')) return;
+    visor.classList.add('esta-cerrando');
+    setTimeout(() => {
+      visor.classList.remove('esta-cerrando');
+      visor.close();
+    }, 170);
+  }
+  visor.querySelector('.visor__boton--cerrar').addEventListener('click', cerrar);
   visor.querySelector('.visor__boton--antes').addEventListener('click', () => mostrar(actual - 1, true));
   visor.querySelector('.visor__boton--despues').addEventListener('click', () => mostrar(actual + 1, true));
 
   // Tocar el fondo oscuro también cierra
   visor.addEventListener('click', (evento) => {
-    if (evento.target === visor) visor.close();
+    if (evento.target === visor) cerrar();
   });
 
   // Flechas del teclado (Esc ya lo cierra el navegador)

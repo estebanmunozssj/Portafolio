@@ -169,7 +169,7 @@
     }
 }
 
-html[data-movimiento="off"] :is(.temporada__bokeh i, #navidad h2 em, .adviento__dias li.es-hoy) {
+html[data-movimiento="apagado"] :is(.temporada__bokeh i, #navidad h2 em, .adviento__dias li.es-hoy) {
     animation: none;
 }
 

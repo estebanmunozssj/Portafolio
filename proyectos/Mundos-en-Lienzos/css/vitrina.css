@@ -80,7 +80,7 @@ main > #macetas-fundas {
     transform: scale(var(--escala, 0.82));
     transform-box: view-box;
     transform-origin: 50% 97%;
-    transition: transform 700ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    transition: transform 420ms cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
 /* la mata se mece apenas */
@@ -280,7 +280,7 @@ main > #macetas-fundas {
     background: var(--fondo);
     text-align: center;
     cursor: pointer;
-    transition: border-color 200ms ease, background 200ms ease;
+    transition: border-color 200ms ease, background 200ms ease, transform 120ms ease-out;
 }
 
 .opcion input {

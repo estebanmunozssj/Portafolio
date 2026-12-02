@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Iconos de Mundos en Lienzos: línea redondeada, mismo grosor, color del texto (css/iconos.css).
+       Se usan con <svg class="icono"><use href="img/iconos.svg#i-nombre"/></svg> -->
+
+  <symbol id="i-paleta" viewBox="0 0 24 24">
+    <path d="M12 3.5c-4.9 0-8.5 3.6-8.5 8 0 4.1 3.2 7.5 7.4 7.5 1.4 0 1.9-.9 1.6-1.9-.3-1.1.2-2 1.4-2h2.2c2.6 0 4.4-1.8 4.4-4.3 0-4-3.8-7.3-8.5-7.3z"/>
+    <circle cx="7.8" cy="11" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="10" cy="7.6" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="14.2" cy="7.4" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="16.9" cy="10.4" r="1.2" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <symbol id="i-pincel" viewBox="0 0 24 24">
+    <path d="M19.6 4.4c-2 1.2-6.3 5.3-8.2 7.6l1.9 1.9c2.3-1.9 6.4-6.2 7.6-8.2.3-.5-.8-1.6-1.3-1.3z"/>
+    <path d="M11 12.8c-1.9-.4-3.6.6-4 2.6-.3 1.6-1.1 2.8-2.5 3.3 2.6 1.3 6.7 1 7.9-1.9.5-1.2.3-2.6-.6-3.4"/>
+  </symbol>
+
+  <symbol id="i-camara" viewBox="0 0 24 24">
+    <path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/>
+    <circle cx="12" cy="13.5" r="3.4"/>
+  </symbol>
+
+  <symbol id="i-celular" viewBox="0 0 24 24">
+    <rect x="7" y="3" width="10" height="18" rx="2.2"/>
+    <path d="M11 17.6h2"/>
+  </symbol>
+
+  <symbol id="i-ojo" viewBox="0 0 24 24">
+    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/>
+    <circle cx="12" cy="12" r="2.8"/>
+  </symbol>
+
+  <symbol id="i-sol" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/>
+  </symbol>
+
+  <symbol id="i-marco" viewBox="0 0 24 24">
+    <rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/>
+    <path d="M6.5 16.5l4-4.5 3 3 2-2 2.5 3.5"/>
+    <circle cx="15.5" cy="9" r="1.3"/>
+  </symbol>
+
+  <symbol id="i-regla" viewBox="0 0 24 24">
+    <path d="M3 15.5 15.5 3l5.5 5.5L8.5 21z"/>
+    <path d="M7 11.5l1.8 1.8M10 8.5l1.8 1.8M13 5.5l1.8 1.8"/>
+  </symbol>
+
+  <symbol id="i-brillo" viewBox="0 0 24 24">
+    <path d="M11 3.5c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/>
+    <path d="M18.5 15c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3z"/>
+  </symbol>
+
+  <symbol id="i-huella" viewBox="0 0 24 24">
+    <path d="M8.3 16.7c0-2.4 1.7-4.3 3.7-4.3s3.7 1.9 3.7 4.3c0 1.5-1.1 2.3-2.2 2-.6-.2-1-.4-1.5-.4s-.9.2-1.5.4c-1.1.3-2.2-.5-2.2-2z"/>
+    <ellipse cx="5.9" cy="11.2" rx="1.4" ry="1.8"/>
+    <ellipse cx="9.3" cy="7.3" rx="1.4" ry="1.9"/>
+    <ellipse cx="14.7" cy="7.3" rx="1.4" ry="1.9"/>
+    <ellipse cx="18.1" cy="11.2" rx="1.4" ry="1.8"/>
+  </symbol>
+
+  <symbol id="i-etiqueta" viewBox="0 0 24 24">
+    <path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6l8 8a1.5 1.5 0 0 1 0 2.1l-7 7a1.5 1.5 0 0 1-2.1 0z"/>
+    <circle cx="8" cy="8" r="1.5"/>
+  </symbol>
+
+  <symbol id="i-reloj" viewBox="0 0 24 24">
+    <path d="M6.5 3.5h11M6.5 20.5h11"/>
+    <path d="M8 3.5v2.3c0 2 4 4.2 4 6.2s-4 4.2-4 6.2v2.3M16 3.5v2.3c0 2-4 4.2-4 6.2s4 4.2 4 6.2v2.3"/>
+    <path d="M9.5 18.4c.8-1 1.7-1.6 2.5-1.6s1.7.6 2.5 1.6"/>
+  </symbol>
+
+  <symbol id="i-billete" viewBox="0 0 24 24">
+    <rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/>
+    <circle cx="12" cy="12" r="2.6"/>
+    <path d="M6 9.5v5M18 9.5v5"/>
+  </symbol>
+
+  <symbol id="i-caja" viewBox="0 0 24 24">
+    <path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/>
+    <path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9M7.8 5.5l8.5 4"/>
+  </symbol>
+
+  <symbol id="i-nota" viewBox="0 0 24 24">
+    <path d="M6 3.5h8.5L19 8v12.5H6z"/>
+    <path d="M14.5 3.5V8H19M9 12.5h6M9 16h4"/>
+  </symbol>
+
+  <symbol id="i-whatsapp" viewBox="0 0 24 24">
+    <path d="M12 3.6a8.4 8.4 0 0 0-7.2 12.7L3.6 20.4l4.2-1.1A8.4 8.4 0 1 0 12 3.6z"/>
+    <path d="M9.2 8.4c-.4 3.4 3 6.8 6.4 6.4l.6-1.5-1.8-.9-.9.8a4.6 4.6 0 0 1-2.4-2.4l.8-.9-.9-1.8z"/>
+  </symbol>
+
+  <symbol id="i-instagram" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+    <circle cx="12" cy="12" r="4"/>
+    <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <symbol id="i-ubicacion" viewBox="0 0 24 24">
+    <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/>
+    <circle cx="12" cy="10" r="2.4"/>
+  </symbol>
+
+  <symbol id="i-corazon" viewBox="0 0 24 24">
+    <path d="M12 19.5s-7.5-4.4-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.6-7.5 10-7.5 10z"/>
+  </symbol>
+
+  <symbol id="i-chat" viewBox="0 0 24 24">
+    <path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 0 1 3 15.5V7a1.5 1.5 0 0 1 1.5-1.5z"/>
+    <path d="M7.5 10h9M7.5 13h6"/>
+  </symbol>
+
+  <symbol id="i-calendario" viewBox="0 0 24 24">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2"/>
+    <path d="M3.5 9.5h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/>
+  </symbol>
+
+  <symbol id="i-regalo" viewBox="0 0 24 24">
+    <rect x="3.5" y="8.5" width="17" height="4" rx="1"/>
+    <path d="M5 12.5v8h14v-8M12 8.5v12"/>
+    <path d="M12 8.5C10.5 5 7.2 4.6 7.2 6.6c0 1.6 2.8 1.9 4.8 1.9zm0 0c1.5-3.5 4.8-3.9 4.8-1.9 0 1.6-2.8 1.9-4.8 1.9z"/>
+  </symbol>
+
+  <symbol id="i-pastel" viewBox="0 0 24 24">
+    <path d="M4 20.5h16M5.5 20.5v-6a1.5 1.5 0 0 1 1.5-1.5h10a1.5 1.5 0 0 1 1.5 1.5v6"/>
+    <path d="M5.5 16.5c1.2 1 2.4 1 3.2 0s2-1 3.3 0 2.1 1 3.3 0 2-1 3.2 0M12 13V9.5"/>
+    <path d="M12 4.5c.9 1.1 1.3 1.8 1.3 2.5a1.3 1.3 0 0 1-2.6 0c0-.7.4-1.4 1.3-2.5z"/>
+  </symbol>
+
+  <symbol id="i-arbol" viewBox="0 0 24 24">
+    <path d="M12 3 6.5 10h3L5.5 15.5h13L14.5 10h3z"/>
+    <path d="M12 15.5v4.5M9.5 20h5"/>
+  </symbol>
+
+  <symbol id="i-taza" viewBox="0 0 24 24">
+    <path d="M5 9.5h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/>
+    <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5c-.8 1 .8 1.8 0 3M12 3.5c-.8 1 .8 1.8 0 3"/>
+  </symbol>
+
+  <symbol id="i-perro" viewBox="0 0 24 24">
+    <path d="M6.5 10.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5v3.2c0 3.2-2.5 5.8-5.5 5.8s-5.5-2.6-5.5-5.8z"/>
+    <path d="M6.8 8.6C5.5 6.2 3.6 6.6 3.3 8.6c-.2 1.6.6 3.6 2.2 4.4M17.2 8.6c1.3-2.4 3.2-2 3.5 0 .2 1.6-.6 3.6-2.2 4.4"/>
+    <circle cx="9.8" cy="11.4" r=".9" fill="currentColor" stroke="none"/>
+    <circle cx="14.2" cy="11.4" r=".9" fill="currentColor" stroke="none"/>
+    <path d="M11 14.6h2l-1 1.1z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="i-persona" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="3.5"/>
+    <path d="M5 20.5c.6-3.8 3.4-6 7-6s6.4 2.2 7 6"/>
+  </symbol>
+
+  <symbol id="i-familia" viewBox="0 0 24 24">
+    <circle cx="8" cy="7.5" r="2.6"/>
+    <circle cx="16" cy="7.5" r="2.6"/>
+    <circle cx="12" cy="13.4" r="2"/>
+    <path d="M3 19c.4-3 2.4-5 5-5 1.3 0 2.4.5 3.2 1.3M21 19c-.4-3-2.4-5-5-5-1.3 0-2.4.5-3.2 1.3M8.8 20.5c.4-1.9 1.6-3 3.2-3s2.8 1.1 3.2 3"/>
+  </symbol>
+
+  <symbol id="i-casa" viewBox="0 0 24 24">
+    <path d="M3.5 11 12 4l8.5 7M5.5 9.5v11h13v-11"/>
+    <path d="M10 20.5v-5h4v5"/>
+  </symbol>
+
+  <symbol id="i-estrella" viewBox="0 0 24 24">
+    <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>
+  </symbol>
+
+  <symbol id="i-copo" viewBox="0 0 24 24">
+    <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>
+    <path d="M9.6 4.6 12 6.6l2.4-2M9.6 19.4l2.4-2 2.4 2M4.6 11l2.9.9-.5 3M19.4 13l-2.9-.9.5-3"/>
+  </symbol>
+
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <path d="M8 5.5v13l10.5-6.5z"/>
+  </symbol>
+
+  <symbol id="i-fiesta" viewBox="0 0 24 24">
+    <path d="M4 20l4.8-12.3 7.5 7.5z"/>
+    <path d="M13 5.5c.4-1 .1-1.9-.8-2.3M17.5 9.5c1-.5 1.9-.3 2.5.6M15.6 4.4l.2 1.4M19.6 13.6l-1.4.3M8.5 13.5l2 2"/>
+  </symbol>
+</svg>

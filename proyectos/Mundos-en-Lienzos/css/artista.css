@@ -276,7 +276,7 @@ main > #artista {
     }
 }
 
-html[data-movimiento="off"] :is(.artista__garabato, .artista__sello) {
+html[data-movimiento="apagado"] :is(.artista__garabato, .artista__sello) {
     animation: none;
 }
 

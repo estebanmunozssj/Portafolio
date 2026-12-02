@@ -1,27 +1,31 @@
 <!doctype html>
-<html lang="es" data-tipo="product" data-radio="round" data-botones="pill" data-movimiento>
+<html lang="es" data-radio="redondo" data-botones="pildora" data-movimiento>
 <head>
 <meta charset="utf-8">
 <link rel="preload" as="image" href="img/pasillo/papa-hijo.avif" type="image/avif" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mundos en Lienzos: retratos pintados a mano por Dahiana Ortega, Yotoco</title>
+<!-- Seguridad (CSP): el navegador solo acepta código de este sitio, letras de Google Fonts e imágenes y videos de aquí.
+     "Prueba con tu foto" usa blob: y data: porque la foto se pinta en el celular. OJO: si se agrega otro servicio, sumarlo aquí -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Retratos de mascotas pintados a mano | Mundos en Lienzos</title>
 <meta name="description" content="Mándame una foto de tu mascota, tu familia o tu casa y la pinto a mano en lienzo, maceta, funda o adorno de Navidad. Envíos desde Yotoco a toda Colombia.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mundos en Lienzos: retratos pintados a mano en Yotoco">
 <meta property="og:description" content="Mascotas, familias, casas y lo que quieras, pintado a mano desde una foto. Envíos a toda Colombia.">
-<meta property="og:image" content="https://estebandev.online/proyectos/Mundos-en-Lienzos/share.jpg">
+<meta property="og:image" content="https://estebandev.online/proyectos/Mundos-en-Lienzos/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mundos en Lienzos: lo que más quieres, pintado a mano. Retratos de Kiara, Rocky y Luna en polaroids">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FFF2E0">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://estebandev.online/proyectos/Mundos-en-Lienzos/">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..700&family=Dancing+Script:wght@500..700&display=swap" as="style">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..700&family=Dancing+Script:wght@500..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..700&family=Dancing+Script:wght@500..700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..700&family=Dancing+Script:wght@500..700&display=swap">
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/pasillo.css">
 <link rel="stylesheet" href="css/pared.css">
@@ -44,30 +48,176 @@
 <link rel="stylesheet" href="css/secciones-azules.css">
 <link rel="stylesheet" href="css/dorado.css">
 <link rel="stylesheet" href="css/confianza.css">
+<link rel="stylesheet" href="css/cuadrito.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/iconos.css">
+<link rel="stylesheet" href="css/recorrido.css">
 <script src="js/entrada.js"></script>
+<script src="js/intro.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Mundos en Lienzos",
+  "url": "https://estebandev.online/proyectos/Mundos-en-Lienzos/",
   "description": "Retratos pintados a mano desde una foto (mascotas, personas, familias, casas y lugares) en lienzos, retablos de madera, macetas, fundas de celular y adornos de Navidad.",
-  "founder": { "@type": "Person", "name": "Dahiana Ortega" },
+  "founder": {
+    "@type": "Person",
+    "name": "Dahiana Ortega"
+  },
   "telephone": "+57 315 734 9489",
-  "priceRange": "$55.000 - $120.000 COP",
-  "image": "https://estebandev.online/proyectos/Mundos-en-Lienzos/share.jpg",
-  "logo": "img/logo-500.png",
-  "address": { "@type": "PostalAddress", "addressLocality": "Yotoco", "addressRegion": "Valle del Cauca", "addressCountry": "CO" },
-  "areaServed": { "@type": "Country", "name": "Colombia" },
-  "sameAs": ["https://www.instagram.com/mundosenlienzos/"]
+  "priceRange": "$25.000 - $120.000 COP",
+  "image": "https://estebandev.online/proyectos/Mundos-en-Lienzos/img/compartir.jpg",
+  "logo": "https://estebandev.online/proyectos/Mundos-en-Lienzos/img/logo-500.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Yotoco",
+    "addressRegion": "Valle del Cauca",
+    "addressCountry": "CO"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Colombia"
+  },
+  "sameAs": [
+    "https://www.instagram.com/mundosenlienzos/"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Retratos pintados a mano",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "Lienzo pequeño 12,7 × 17,8 cm",
+        "price": "55000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Lienzo mediano 23 × 30 cm",
+        "price": "70000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Lienzo grande 30,5 × 30,5 cm",
+        "price": "100000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Retablo redondo 19 × 19 cm",
+        "price": "55000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Retablo mediano 25 × 25 cm",
+        "price": "65000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Retablo grande 35 × 40 cm",
+        "price": "120000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Maceta de barro pequeña",
+        "price": "67000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Maceta de barro mediana",
+        "price": "80000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Maceta de barro grande",
+        "price": "92000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Funda de celular con una mascota",
+        "price": "80000",
+        "priceCurrency": "COP"
+      },
+      {
+        "@type": "Offer",
+        "name": "Adorno de Navidad con una mascota",
+        "price": "25000",
+        "priceCurrency": "COP"
+      }
+    ]
+  }
 }
 </script>
 </head>
 <body>
+<!-- entrada: el logo se pinta con un pincel (css/intro.css + js/intro.js). Solo la primera vez en la visita -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__escena">
+    <div class="intro__cuadro">
+      <span class="intro__mancha intro__mancha--1"></span>
+      <span class="intro__mancha intro__mancha--2"></span>
+      <span class="intro__mancha intro__mancha--3"></span>
+      <svg class="intro__logo" viewBox="0 0 300 300">
+        <defs>
+          <filter id="intro-borde" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/>
+            <feDisplacementMap in="SourceGraphic" scale="22"/>
+          </filter>
+          <mask id="intro-pintado" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300">
+            <path class="intro__trazo" d="M 40 45 C 110 25, 190 65, 262 42 C 290 60, 286 88, 258 98 C 190 118, 110 78, 40 100 C 14 112, 16 140, 44 152 C 112 172, 190 132, 262 154 C 290 166, 288 196, 258 206 C 190 226, 110 186, 40 208 C 14 220, 18 248, 46 258 C 112 276, 190 240, 258 262" pathLength="1" fill="none" stroke="#fff" stroke-width="80" stroke-linecap="round" stroke-linejoin="round" filter="url(#intro-borde)"/>
+          </mask>
+        </defs>
+        <image href="img/logo-pintado.webp" x="0" y="0" width="300" height="300" mask="url(#intro-pintado)"/>
+      </svg>
+      <svg class="intro__brillo" viewBox="0 0 34 34"><path d="M17 1l3.6 12.4L33 17l-12.4 3.6L17 33l-3.6-12.4L1 17l12.4-3.6z" fill="#EFCB6E" stroke="#A07A2C" stroke-width="1"/></svg>
+      <span class="intro__pincel">
+        <svg viewBox="0 0 120 24">
+          <path d="M2 12c6-7 16-9 26-6l6 2v8l-6 2C18 21 8 19 2 12z" fill="#9EA8E0"/>
+          <path d="M10 12c4-3 10-4 16-3" fill="none" stroke="#C0C9EE" stroke-width="2" stroke-linecap="round"/>
+          <rect x="33" y="6" width="16" height="12" rx="2" fill="#C9CCD6"/>
+          <rect x="33" y="8" width="16" height="2" fill="#E8EAF0"/>
+          <path d="M49 7.5h54c9 0 15 2 15 4.5s-6 4.5-15 4.5H49z" fill="#A07A2C"/>
+          <path d="M52 9.5h50" stroke="#D2AE5E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </div>
+    <p class="intro__firma">Pintado a mano en Yotoco</p>
+  </div>
+</div>
 
 <header class="navegacion">
   <div class="envoltura navegacion__barra">
     <a class="saltar-al-contenido" href="#inicio">Ir al contenido</a>
-    <a class="navegacion__logo" href="#inicio"><img class="logo-icono" src="img/logo-96.png" alt="" width="48" height="48"><span class="logo-nombre">Mundos <span class="logo-en">en</span> <em>lienzos</em></span></a>
+    <!-- el caballete del logo se pinta mientras se baja por la página (css/cuadrito.css + js/cuadrito.js) -->
+    <a class="navegacion__logo" href="#inicio">
+      <img class="logo-icono" src="img/logo-96.png" alt="" width="48" height="48">
+      <span class="logo-nombre">Mundos <span class="logo-en">en</span> <em>lienzos</em></span>
+      <span class="cuadrito" aria-hidden="true">
+        <svg viewBox="0 0 40 46" width="30" height="35">
+          <path class="cuadrito__pata" d="M20 30 L12 44 M20 30 L28 44 M20 30 L20 43"/>
+          <rect class="cuadrito__lienzo" x="5" y="3" width="30" height="27" rx="1.5"/>
+          <path class="cuadrito__trazo cuadrito__trazo--1" pathLength="1" d="M9 9.5 C13 7.5 16 11.5 20 9.5 S27 7.5 31 9.5"/>
+          <path class="cuadrito__trazo cuadrito__trazo--2" pathLength="1" d="M31 16 C27 14 24 18 20 16 S13 14 9 16"/>
+          <path class="cuadrito__trazo cuadrito__trazo--3" pathLength="1" d="M9 23 C13 21 16 25 20 23 S27 21 31 23"/>
+          <g class="cuadrito__huella">
+            <path pathLength="1" d="M15.6 23.6c0-2.6 2-4.4 4.4-4.4s4.4 1.8 4.4 4.4c0 1.7-1.4 2.4-2.6 2-.8-.3-1.2-.5-1.8-.5s-1 .2-1.8.5c-1.2.4-2.6-.3-2.6-2z"/>
+            <circle pathLength="1" cx="15.2" cy="16.6" r="1.7"/>
+            <circle pathLength="1" cx="18.2" cy="13.8" r="1.7"/>
+            <circle pathLength="1" cx="21.8" cy="13.8" r="1.7"/>
+            <circle pathLength="1" cx="24.8" cy="16.6" r="1.7"/>
+          </g>
+          <path class="cuadrito__estrella" d="M32 1.5l1.1 2.4 2.4 1.1-2.4 1.1L32 8.5l-1.1-2.4-2.4-1.1 2.4-1.1z"/>
+        </svg>
+      </span>
+    </a>
     <nav class="navegacion__enlaces" aria-label="Principal">
       <div class="navegacion__item">
         <a class="navegacion__enlace" href="#productos">Productos <svg class="flechita" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -87,7 +237,7 @@
               <a href="#preguntas">Preguntas<span>Precio, envíos y encargos</span></a>
             </div>
             <a class="menu-tarjeta ocupa-3 inicia-10" href="#navidad">
-              <div class="panel"><img class="marco__img" src="img/adorno-vino-800.avif" alt="Adorno de Navidad redondo color vino con un perro blanco y negro, copos de nieve y moños"></div>
+              <div class="panel"><img class="marco__img" src="img/adorno-vino-800.avif" alt="Adorno de Navidad redondo color vino con un perro blanco y negro, copos de nieve y moños" width="600" height="800"></div>
               <span class="t-tarjeta">Adornos de Navidad</span>
               <span class="t-pequeno suave">Para colgar en el árbol</span>
             </a>
@@ -119,8 +269,8 @@
     </div>
     <div class="titulo" id="bloque-titulo">
       <p>Exposición · Dahiana Ortega</p>
-      <h1 id="portada-titulo" data-trazo>Lo que más quieres, pintado <em>a mano</em></h1>
-      <p class="titulo__bajada">Mándame una foto y la pinto en lienzo, madera, macetas o adornos. Desde $25.000. <a class="titulo__precios" href="#precios">Ver precios <span aria-hidden="true">↓</span></a></p>
+      <h1 id="portada-titulo">Lo que más quieres, pintado <em>a mano</em></h1>
+      <p class="titulo__bajada">Mándame una foto y pinto el retrato de tu mascota o tu familia en lienzo, madera, macetas o adornos. Desde $25.000. <a class="titulo__precios" href="#precios">Ver precios <span aria-hidden="true">↓</span></a></p>
       <a class="boton boton--principal" href="https://wa.me/573157349489?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20pintado%20a%20mano.%20Te%20mando%20la%20foto%20o%20referencia%20y%20el%20tama%C3%B1o%3A%20">Pedir por WhatsApp</a>
     </div>
     <noscript><figure class="sin-js"><img src="img/pasillo/papa-hijo.avif" alt="Retrato pintado a mano por Dahiana Ortega de un hombre con gorra abrazando a un niño pequeño, los dos sonriendo" width="710" height="938"><figcaption>Un abrazo para siempre · retrato familiar pintado a mano</figcaption></figure></noscript>
@@ -149,7 +299,7 @@
     </div>
     <div class="envoltura">
       <div class="seccion-titulo">
-        <h2 id="productos-titulo" data-trazo>Elige dónde quieres <em>verlo</em></h2>
+        <h2 id="productos-titulo">Elige dónde quieres <em>verlo</em></h2>
         <p class="seccion-titulo__para">Para recordar a quien ya no está, o para regalarle a quien más quieres.</p>
         <p>Toca un cuadro y por detrás verás las medidas y los precios. Si quieres otro diseño, te lo cotizo según tu idea.</p>
         <a class="pruebas" href="#resenas">
@@ -272,7 +422,7 @@
       <a class="probar" href="#contacto" data-probar-foto>
         <span class="probar__fotos" aria-hidden="true">
           <img class="probar__pintura" src="img/lienzo-rocky-800.avif" alt="" width="600" height="800" loading="lazy">
-          <span class="probar__celular">📷</span>
+          <span class="probar__celular"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-camara"/></svg></span>
         </span>
         <span class="probar__texto">
           <strong>¿Cómo se vería tu mascota pintada?</strong>
@@ -295,13 +445,13 @@
     <div class="envoltura temporada__contenido">
       <div class="temporada__texto">
         <p class="temporada__etiqueta">Edición de temporada · Navidad</p>
-        <h2 id="navidad-titulo" data-trazo>Tu mascota, colgada en el <em>árbol</em></h2>
+        <h2 id="navidad-titulo">Tu mascota, colgada en el <em>árbol</em></h2>
         <p>Adornos redondos pintados a mano con tu mascota, su nombre o el diseño que quieras. Lo cuelgas este diciembre y vuelve a salir todos los años.</p>
-        <p class="temporada__precio"><b>$25.000</b><span>cada adorno con una mascota</span><span class="temporada__regalo" aria-hidden="true">🎁 Ideal para regalar</span></p>
+        <p class="temporada__precio"><b>$25.000</b><span>cada adorno con una mascota</span><span class="temporada__regalo" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-regalo"/></svg> Ideal para regalar</span></p>
         <p class="temporada__aviso"><span class="temporada__cuenta" data-cuenta-navidad></span><span>¿Es para regalar? <a class="temporada__alcanzo" href="https://wa.me/573157349489?text=Hola%20Dahiana%2C%20lo%20quiero%20para%20regalar%20en%20estas%20fechas%2C%20%C2%BFalcanzas%20a%20tenerlo%20listo%3F">Escríbeme y te digo si alcanzo a tenerlo listo</a>.</span></p>
         <div class="adviento" aria-hidden="true">
           <p class="adviento__titulo">Diciembre <span>hasta Nochebuena</span></p>
-          <ol class="adviento__dias" data-adviento><li data-dia="1">1</li><li data-dia="2">2</li><li data-dia="3">3</li><li data-dia="4">4</li><li data-dia="5">5</li><li data-dia="6">6</li><li data-dia="7">7</li><li data-dia="8">8</li><li data-dia="9">9</li><li data-dia="10">10</li><li data-dia="11">11</li><li data-dia="12">12</li><li data-dia="13">13</li><li data-dia="14">14</li><li data-dia="15">15</li><li data-dia="16">16</li><li data-dia="17">17</li><li data-dia="18">18</li><li data-dia="19">19</li><li data-dia="20">20</li><li data-dia="21">21</li><li data-dia="22">22</li><li data-dia="23">23</li><li data-dia="24">⭐</li></ol>
+          <ol class="adviento__dias" data-adviento><li data-dia="1">1</li><li data-dia="2">2</li><li data-dia="3">3</li><li data-dia="4">4</li><li data-dia="5">5</li><li data-dia="6">6</li><li data-dia="7">7</li><li data-dia="8">8</li><li data-dia="9">9</li><li data-dia="10">10</li><li data-dia="11">11</li><li data-dia="12">12</li><li data-dia="13">13</li><li data-dia="14">14</li><li data-dia="15">15</li><li data-dia="16">16</li><li data-dia="17">17</li><li data-dia="18">18</li><li data-dia="19">19</li><li data-dia="20">20</li><li data-dia="21">21</li><li data-dia="22">22</li><li data-dia="23">23</li><li data-dia="24"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-estrella"/></svg></li></ol>
         </div>
         <a class="boton temporada__boton" href="https://wa.me/573157349489?text=Hola%20Dahiana%2C%20quiero%20un%20adorno%20de%20Navidad%20pintado%20con%20mi%20mascota">Pedir mi adorno</a>
       </div>
@@ -325,7 +475,7 @@
     </div>
     <div class="envoltura">
       <div class="seccion-titulo">
-        <h2 id="precios-titulo" data-trazo>¿De qué <em>tamaño</em> lo quieres?</h2>
+        <h2 id="precios-titulo">¿De qué <em>tamaño</em> lo quieres?</h2>
         <p>Escoge material y tamaño, y mira cómo se vería en tu casa a escala real. Son precios base. El valor final depende del diseño y de cuántas mascotas o personas lleva; te lo confirmo antes de empezar.</p>
       </div>
       <div class="medidor" data-medidor>
@@ -445,8 +595,8 @@
           <p class="medidor__separas">Separas con <b data-separas>$35.000</b> y el resto cuando esté lista.</p>
           <a class="boton boton--principal medidor__pedir" data-pedir href="https://wa.me/573157349489?text=Hola%20Dahiana%2C%20quiero%20un%20lienzo%20mediano%20de%2023%20%C3%97%2030%20cm%20%28%2470.000%29.%20Te%20mando%20la%20foto%3A%20">Pedir este tamaño</a>
           <ul class="confianza" aria-label="Cómo trabajo">
-            <li><span aria-hidden="true">📸</span> Te mando fotos del avance</li>
-            <li><span aria-hidden="true">📦</span> Envíos a toda Colombia</li>
+            <li><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-camara"/></svg> Te mando fotos del avance</li>
+            <li><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-caja"/></svg> Envíos a toda Colombia</li>
           </ul>
           <a class="mini-resena" href="#resenas">
             <span class="mini-resena__comillas" aria-hidden="true">“</span>
@@ -496,7 +646,7 @@
   <section class="seccion vitrina-seccion" id="macetas-fundas" aria-labelledby="vitrina-titulo">
     <div class="envoltura">
       <div class="seccion-titulo">
-        <h2 id="vitrina-titulo" data-trazo>Para tu mesa y para tu <em>bolsillo</em></h2>
+        <h2 id="vitrina-titulo">Para tu mesa y para tu <em>bolsillo</em></h2>
         <p>Macetas de barro y fundas de celular, pintadas a mano con lo que más quieres. Escoge y mira el precio.</p>
       </div>
       <div class="vitrina">
@@ -634,13 +784,13 @@
   </section>
 
   <div class="tira" aria-hidden="true">
-    <div class="tira__recorrido"><figure><img src="img/lienzo-ares-800.avif" alt="" loading="lazy"><figcaption>Ares</figcaption></figure><figure><img src="img/lienzo-kiara-800.avif" alt="" loading="lazy"><figcaption>Kiara</figcaption></figure><figure><img src="img/lienzo-zeus-800.avif" alt="" loading="lazy"><figcaption>Zeus</figcaption></figure><figure><img src="img/lienzo-luna-800.avif" alt="" loading="lazy"><figcaption>Luna</figcaption></figure><figure><img src="img/lienzo-rocky-800.avif" alt="" loading="lazy"><figcaption>Rocky</figcaption></figure><figure><img src="img/lienzo-coco-800.avif" alt="" loading="lazy"><figcaption>Coco</figcaption></figure><figure><img src="img/lienzo-molly-800.avif" alt="" loading="lazy"><figcaption>Molly</figcaption></figure><figure><img src="img/lienzo-bruno-800.avif" alt="" loading="lazy"><figcaption>Bruno</figcaption></figure><figure><img src="img/lienzo-ares-800.avif" alt="" loading="lazy"><figcaption>Ares</figcaption></figure><figure><img src="img/lienzo-kiara-800.avif" alt="" loading="lazy"><figcaption>Kiara</figcaption></figure><figure><img src="img/lienzo-zeus-800.avif" alt="" loading="lazy"><figcaption>Zeus</figcaption></figure><figure><img src="img/lienzo-luna-800.avif" alt="" loading="lazy"><figcaption>Luna</figcaption></figure><figure><img src="img/lienzo-rocky-800.avif" alt="" loading="lazy"><figcaption>Rocky</figcaption></figure><figure><img src="img/lienzo-coco-800.avif" alt="" loading="lazy"><figcaption>Coco</figcaption></figure><figure><img src="img/lienzo-molly-800.avif" alt="" loading="lazy"><figcaption>Molly</figcaption></figure><figure><img src="img/lienzo-bruno-800.avif" alt="" loading="lazy"><figcaption>Bruno</figcaption></figure></div>
+    <div class="tira__recorrido"><figure><img src="img/lienzo-ares-800.avif" alt="" loading="lazy" width="800" height="885"><figcaption>Ares</figcaption></figure><figure><img src="img/lienzo-kiara-800.avif" alt="" loading="lazy" width="800" height="1072"><figcaption>Kiara</figcaption></figure><figure><img src="img/lienzo-zeus-800.avif" alt="" loading="lazy" width="800" height="978"><figcaption>Zeus</figcaption></figure><figure><img src="img/lienzo-luna-800.avif" alt="" loading="lazy" width="800" height="1070"><figcaption>Luna</figcaption></figure><figure><img src="img/lienzo-rocky-800.avif" alt="" loading="lazy" width="800" height="1033"><figcaption>Rocky</figcaption></figure><figure><img src="img/lienzo-coco-800.avif" alt="" loading="lazy" width="800" height="1072"><figcaption>Coco</figcaption></figure><figure><img src="img/lienzo-molly-800.avif" alt="" loading="lazy" width="800" height="1033"><figcaption>Molly</figcaption></figure><figure><img src="img/lienzo-bruno-800.avif" alt="" loading="lazy" width="1000" height="735"><figcaption>Bruno</figcaption></figure><figure><img src="img/lienzo-ares-800.avif" alt="" loading="lazy" width="800" height="885"><figcaption>Ares</figcaption></figure><figure><img src="img/lienzo-kiara-800.avif" alt="" loading="lazy" width="800" height="1072"><figcaption>Kiara</figcaption></figure><figure><img src="img/lienzo-zeus-800.avif" alt="" loading="lazy" width="800" height="978"><figcaption>Zeus</figcaption></figure><figure><img src="img/lienzo-luna-800.avif" alt="" loading="lazy" width="800" height="1070"><figcaption>Luna</figcaption></figure><figure><img src="img/lienzo-rocky-800.avif" alt="" loading="lazy" width="800" height="1033"><figcaption>Rocky</figcaption></figure><figure><img src="img/lienzo-coco-800.avif" alt="" loading="lazy" width="800" height="1072"><figcaption>Coco</figcaption></figure><figure><img src="img/lienzo-molly-800.avif" alt="" loading="lazy" width="800" height="1033"><figcaption>Molly</figcaption></figure><figure><img src="img/lienzo-bruno-800.avif" alt="" loading="lazy" width="1000" height="735"><figcaption>Bruno</figcaption></figure></div>
   </div>
 
   <section class="seccion seccion--alto-2 fondo-oscuro" id="trabajos" aria-labelledby="trabajos-titulo">
     <div class="envoltura">
       <div class="seccion-titulo">
-        <h2 id="trabajos-titulo" data-trazo>Retratos que ya llegaron <em>a casa</em></h2>
+        <h2 id="trabajos-titulo">Retratos que ya llegaron <em>a casa</em></h2>
         <p>Más de 60 piezas pintadas a mano. Escoge el tipo, desliza para ver más y toca una foto para verla grande.</p>
       </div>
       <div class="galeria__filtros" role="group" aria-label="Ver trabajos por tipo" hidden>
@@ -777,18 +927,18 @@
           <h3 id="instagram-titulo" class="ig__titulo">Sígueme en Instagram</h3>
           <p class="ig__intro">Ahí subo los trabajos nuevos y videos de cómo los pinto.</p>
           <ul class="ig__lista">
-            <li><span class="ig__icono" aria-hidden="true">✦</span><span><strong>Trabajos recién terminados</strong>antes de que se vayan a su casa.</span></li>
-            <li><span class="ig__icono" aria-hidden="true">▶</span><span><strong>El proceso en video</strong>desde el boceto hasta la firma.</span></li>
-            <li><span class="ig__icono" aria-hidden="true">❄</span><span><strong>Fechas y temporadas</strong>para pedir a tiempo los regalos.</span></li>
+            <li><span class="ig__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-brillo"/></svg></span><span><strong>Trabajos recién terminados</strong>antes de que se vayan a su casa.</span></li>
+            <li><span class="ig__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-play"/></svg></span><span><strong>El proceso en video</strong>desde el boceto hasta la firma.</span></li>
+            <li><span class="ig__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-copo"/></svg></span><span><strong>Fechas y temporadas</strong>para pedir a tiempo los regalos.</span></li>
           </ul>
           <a class="boton boton--principal ig__boton" href="https://www.instagram.com/mundosenlienzos/">Seguir a @mundosenlienzos</a>
         </div>
 
         <div class="ig__escena">
-          <figure class="ig__polaroid ig__polaroid--1" aria-hidden="true"><img src="img/lienzo-kiara-800.avif" alt="" loading="lazy"></figure>
-          <figure class="ig__polaroid ig__polaroid--2" aria-hidden="true"><img src="img/adorno-gato-siames-800.avif" alt="" loading="lazy"></figure>
-          <figure class="ig__polaroid ig__polaroid--3" aria-hidden="true"><img src="img/retablo-perrito-flores-800.avif" alt="" loading="lazy"></figure>
-          <figure class="ig__polaroid ig__polaroid--4" aria-hidden="true"><img src="img/persona-playa-800.avif" alt="" loading="lazy"></figure>
+          <figure class="ig__polaroid ig__polaroid--1" aria-hidden="true"><img src="img/lienzo-kiara-800.avif" alt="" loading="lazy" width="800" height="1072"></figure>
+          <figure class="ig__polaroid ig__polaroid--2" aria-hidden="true"><img src="img/adorno-gato-siames-800.avif" alt="" loading="lazy" width="600" height="800"></figure>
+          <figure class="ig__polaroid ig__polaroid--3" aria-hidden="true"><img src="img/retablo-perrito-flores-800.avif" alt="" loading="lazy" width="800" height="1072"></figure>
+          <figure class="ig__polaroid ig__polaroid--4" aria-hidden="true"><img src="img/persona-playa-800.avif" alt="" loading="lazy" width="800" height="856"></figure>
           <span class="ig__mancha ig__mancha--1" aria-hidden="true"></span>
           <span class="ig__mancha ig__mancha--2" aria-hidden="true"></span>
           <svg class="ig__garabato ig__garabato--brillo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c1.5 9 4 11.5 13 13-9 1.5-11.5 4-13 13-1.5-9-4-11.5-13-13 9-1.5 11.5-4 13-13z" fill="currentColor"/></svg>
@@ -796,7 +946,7 @@
           <svg class="ig__garabato ig__garabato--huella" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="32" rx="9" ry="7.5" fill="currentColor"/><ellipse cx="11" cy="20" rx="4" ry="5.2" fill="currentColor" transform="rotate(-18 11 20)"/><ellipse cx="19" cy="12" rx="4" ry="5.4" fill="currentColor"/><ellipse cx="29" cy="12" rx="4" ry="5.4" fill="currentColor"/><ellipse cx="37" cy="20" rx="4" ry="5.2" fill="currentColor" transform="rotate(18 37 20)"/></svg>
           <svg class="ig__garabato ig__garabato--trazo" viewBox="0 0 160 60" aria-hidden="true"><path d="M6 44c18-30 38-34 46-18s-8 26 6 20 30-34 50-30 14 26 30 22 16-14 16-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="ig__burbuja ig__burbuja--corazon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.6 0 5.9 3.5 4.4 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg></span>
-          <span class="ig__burbuja ig__burbuja--pincel" aria-hidden="true">🎨</span>
+          <span class="ig__burbuja ig__burbuja--pincel" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-paleta"/></svg></span>
 
           <a class="ig__telefono" href="https://www.instagram.com/mundosenlienzos/" aria-label="Abrir el perfil @mundosenlienzos en Instagram">
             <span class="ig__pantalla">
@@ -826,11 +976,11 @@
               </span>
 
               <span class="ig__destacadas">
-                <span class="ig__destacada"><span class="ig__circulo"><img src="img/resena-vecina.avif" alt="" loading="lazy"></span>Clientes</span>
-                <span class="ig__destacada"><span class="ig__circulo"><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy"></span>Macetas</span>
-                <span class="ig__destacada"><span class="ig__circulo"><img src="img/adorno-vino-800.avif" alt="" loading="lazy"></span>Navidad</span>
-                <span class="ig__destacada"><span class="ig__circulo"><img src="img/funda-whanda-800.avif" alt="" loading="lazy"></span>Fundas</span>
-                <span class="ig__destacada"><span class="ig__circulo"><img src="img/artista-caballete-800.avif" alt="" loading="lazy"></span>Procesos</span>
+                <span class="ig__destacada"><span class="ig__circulo"><img src="img/resena-vecina.avif" alt="" loading="lazy" width="600" height="1023"></span>Clientes</span>
+                <span class="ig__destacada"><span class="ig__circulo"><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy" width="800" height="1105"></span>Macetas</span>
+                <span class="ig__destacada"><span class="ig__circulo"><img src="img/adorno-vino-800.avif" alt="" loading="lazy" width="600" height="800"></span>Navidad</span>
+                <span class="ig__destacada"><span class="ig__circulo"><img src="img/funda-whanda-800.avif" alt="" loading="lazy" width="600" height="800"></span>Fundas</span>
+                <span class="ig__destacada"><span class="ig__circulo"><img src="img/artista-caballete-800.avif" alt="" loading="lazy" width="800" height="1067"></span>Procesos</span>
               </span>
 
               <span class="ig__pestanas" aria-hidden="true">
@@ -840,15 +990,15 @@
               </span>
 
               <span class="ig__cuadricula">
-                <span class="ig__post"><img src="img/lienzo-ares-800.avif" alt="" loading="lazy"></span>
-                <span class="ig__post ig__post--reel"><img src="img/video-artista-portada.avif" alt="" loading="lazy"></span>
-                <span class="ig__post"><img src="img/persona-familia-800.avif" alt="" loading="lazy"></span>
-                <span class="ig__post ig__post--varias"><img src="img/retablo-loro-azul-800.avif" alt="" loading="lazy"></span>
-                <span class="ig__post"><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy"></span>
-                <span class="ig__post ig__post--reel"><img src="img/video-adorno-portada.avif" alt="" loading="lazy"></span>
-                <span class="ig__post"><img src="img/lugar-paisaje-cafetero-800.avif" alt="" loading="lazy"></span>
-                <span class="ig__post"><img src="img/funda-whanda-800.avif" alt="" loading="lazy"></span>
-                <span class="ig__post ig__post--varias"><img src="img/lienzo-rocky-800.avif" alt="" loading="lazy"></span>
+                <span class="ig__post"><img src="img/lienzo-ares-800.avif" alt="" loading="lazy" width="800" height="885"></span>
+                <span class="ig__post ig__post--reel"><img src="img/video-artista-portada.avif" alt="" loading="lazy" width="576" height="316"></span>
+                <span class="ig__post"><img src="img/persona-familia-800.avif" alt="" loading="lazy" width="800" height="948"></span>
+                <span class="ig__post ig__post--varias"><img src="img/retablo-loro-azul-800.avif" alt="" loading="lazy" width="800" height="1067"></span>
+                <span class="ig__post"><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy" width="800" height="1105"></span>
+                <span class="ig__post ig__post--reel"><img src="img/video-adorno-portada.avif" alt="" loading="lazy" width="540" height="960"></span>
+                <span class="ig__post"><img src="img/lugar-paisaje-cafetero-800.avif" alt="" loading="lazy" width="674" height="1200"></span>
+                <span class="ig__post"><img src="img/funda-whanda-800.avif" alt="" loading="lazy" width="600" height="800"></span>
+                <span class="ig__post ig__post--varias"><img src="img/lienzo-rocky-800.avif" alt="" loading="lazy" width="800" height="1033"></span>
               </span>
             </span>
           </a>
@@ -875,7 +1025,7 @@
         <figure class="artista__foto artista__foto--4"><img src="img/artista-pintando-800.avif" alt="Dahiana mojando el pincel en la paleta mientras pinta" width="800" height="1067" loading="lazy"></figure>
         <svg class="artista__garabato artista__garabato--brillo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c1.5 9 4 11.5 13 13-9 1.5-11.5 4-13 13-1.5-9-4-11.5-13-13 9-1.5 11.5-4 13-13z" fill="currentColor"/></svg>
         <svg class="artista__garabato artista__garabato--trazo" viewBox="0 0 160 60" aria-hidden="true"><path d="M6 44c18-30 38-34 46-18s-8 26 6 20 30-34 50-30 14 26 30 22 16-14 16-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="artista__sello" aria-hidden="true">🎨</span>
+        <span class="artista__sello" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-paleta"/></svg></span>
       </div>
 
       <div class="artista__texto">
@@ -904,7 +1054,7 @@
     <div class="envoltura">
       <div class="seccion-titulo seccion-titulo--fila">
         <div class="pila-4">
-          <p class="opiniones__etiqueta"><span aria-hidden="true">💬</span> Mensajes reales de clientes</p>
+          <p class="opiniones__etiqueta"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-chat"/></svg> Mensajes reales de clientes</p>
           <h2 id="resenas-titulo">Lo que dicen quienes ya tienen <em>el suyo</em></h2>
           <p class="medida">Mensajes y fotos que me mandan los clientes cuando reciben su retrato.</p>
         </div>
@@ -946,7 +1096,7 @@
   </section>
 
   <div class="tira tira--al-reves" aria-hidden="true">
-    <div class="tira__recorrido"><figure><img src="img/retablo-loro-azul-800.avif" alt="" loading="lazy"><figcaption>Retablo</figcaption></figure><figure><img src="img/persona-familia-800.avif" alt="" loading="lazy"><figcaption>Familia</figcaption></figure><figure><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy"><figcaption>Maceta</figcaption></figure><figure><img src="img/funda-whanda-800.avif" alt="" loading="lazy"><figcaption>Funda</figcaption></figure><figure><img src="img/adorno-vino-800.avif" alt="" loading="lazy"><figcaption>Adorno</figcaption></figure><figure><img src="img/lugar-paisaje-cafetero-800.avif" alt="" loading="lazy"><figcaption>Paisaje</figcaption></figure><figure><img src="img/retablo-pandebono-800.avif" alt="" loading="lazy"><figcaption>Retablo</figcaption></figure><figure><img src="img/otro-florero-800.avif" alt="" loading="lazy"><figcaption>Florero</figcaption></figure><figure><img src="img/retablo-loro-azul-800.avif" alt="" loading="lazy"><figcaption>Retablo</figcaption></figure><figure><img src="img/persona-familia-800.avif" alt="" loading="lazy"><figcaption>Familia</figcaption></figure><figure><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy"><figcaption>Maceta</figcaption></figure><figure><img src="img/funda-whanda-800.avif" alt="" loading="lazy"><figcaption>Funda</figcaption></figure><figure><img src="img/adorno-vino-800.avif" alt="" loading="lazy"><figcaption>Adorno</figcaption></figure><figure><img src="img/lugar-paisaje-cafetero-800.avif" alt="" loading="lazy"><figcaption>Paisaje</figcaption></figure><figure><img src="img/retablo-pandebono-800.avif" alt="" loading="lazy"><figcaption>Retablo</figcaption></figure><figure><img src="img/otro-florero-800.avif" alt="" loading="lazy"><figcaption>Florero</figcaption></figure></div>
+    <div class="tira__recorrido"><figure><img src="img/retablo-loro-azul-800.avif" alt="" loading="lazy" width="800" height="1067"><figcaption>Retablo</figcaption></figure><figure><img src="img/persona-familia-800.avif" alt="" loading="lazy" width="800" height="948"><figcaption>Familia</figcaption></figure><figure><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy" width="800" height="1105"><figcaption>Maceta</figcaption></figure><figure><img src="img/funda-whanda-800.avif" alt="" loading="lazy" width="600" height="800"><figcaption>Funda</figcaption></figure><figure><img src="img/adorno-vino-800.avif" alt="" loading="lazy" width="600" height="800"><figcaption>Adorno</figcaption></figure><figure><img src="img/lugar-paisaje-cafetero-800.avif" alt="" loading="lazy" width="674" height="1200"><figcaption>Paisaje</figcaption></figure><figure><img src="img/retablo-pandebono-800.avif" alt="" loading="lazy" width="800" height="1072"><figcaption>Retablo</figcaption></figure><figure><img src="img/otro-florero-800.avif" alt="" loading="lazy" width="800" height="1067"><figcaption>Florero</figcaption></figure><figure><img src="img/retablo-loro-azul-800.avif" alt="" loading="lazy" width="800" height="1067"><figcaption>Retablo</figcaption></figure><figure><img src="img/persona-familia-800.avif" alt="" loading="lazy" width="800" height="948"><figcaption>Familia</figcaption></figure><figure><img src="img/maceta-perro-negro-800.avif" alt="" loading="lazy" width="800" height="1105"><figcaption>Maceta</figcaption></figure><figure><img src="img/funda-whanda-800.avif" alt="" loading="lazy" width="600" height="800"><figcaption>Funda</figcaption></figure><figure><img src="img/adorno-vino-800.avif" alt="" loading="lazy" width="600" height="800"><figcaption>Adorno</figcaption></figure><figure><img src="img/lugar-paisaje-cafetero-800.avif" alt="" loading="lazy" width="674" height="1200"><figcaption>Paisaje</figcaption></figure><figure><img src="img/retablo-pandebono-800.avif" alt="" loading="lazy" width="800" height="1072"><figcaption>Retablo</figcaption></figure><figure><img src="img/otro-florero-800.avif" alt="" loading="lazy" width="800" height="1067"><figcaption>Florero</figcaption></figure></div>
   </div>
 
   <!-- cómo se pide: en computador la sección se queda quieta y los pasos se encienden al bajar
@@ -956,7 +1106,7 @@
     <div class="envoltura cap__rejilla">
       <div class="cap__texto">
         <div class="cap__cabeza">
-          <p class="cap__etiqueta"><span aria-hidden="true">🎨</span> 4 pasos · de 15 a 20 días hábiles</p>
+          <p class="cap__etiqueta"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-paleta"/></svg> 4 pasos · de 15 a 20 días hábiles</p>
           <h2 id="proceso-titulo">Cómo se pide un <em>retrato</em></h2>
         </div>
         <ol class="cap__pasos">
@@ -967,7 +1117,7 @@
               <div class="chat" aria-hidden="true">
                 <div class="chat__barra"><img src="img/logo-96.png" alt="" width="96" height="96"><span><strong>Mundos en Lienzos</strong><small>en línea</small></span></div>
                 <div class="chat__mensajes">
-                  <div class="chat__globo chat__globo--yo chat__globo--foto"><img src="img/bombon.avif" alt="" loading="lazy"><span>¡Hola! Quiero un retrato de ella 🐶</span></div>
+                  <div class="chat__globo chat__globo--yo chat__globo--foto"><img src="img/bombon.avif" alt="" loading="lazy" width="1200" height="1274"><span>¡Hola! Quiero un retrato de ella 🐶</span></div>
                   <div class="chat__globo chat__globo--ella">¡Qué belleza! ¿De qué tamaño lo quieres?</div>
                   <div class="chat__globo chat__globo--yo">Mediano, 23 × 30 💜</div>
                   <div class="chat__globo chat__globo--ella chat__escribiendo"><i></i><i></i><i></i></div>
@@ -991,7 +1141,7 @@
                 </dl>
                 <span class="recibo__sello">Separado</span>
               </div>
-              <span class="escena__sticker escena__sticker--calendario" aria-hidden="true">📅 Empiezo a pintar</span>
+              <span class="escena__sticker escena__sticker--calendario" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-calendario"/></svg> Empiezo a pintar</span>
               <span class="escena__confeti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </figure>
           </li>
@@ -999,14 +1149,14 @@
             <h3><span class="cap__num" aria-hidden="true">3</span>La pinto a mano</h3>
             <p>Toma de 15 a 20 días hábiles, porque cada pieza la pinto detalle por detalle. Así avanza un lienzo, del boceto a la última pincelada.</p>
             <figure class="cap__visual progreso escena escena--caballete" data-progreso>
-              <img class="progreso__foto" src="img/progreso-10.avif" alt="El lienzo del cerdito y el perrito al 10 %: solo el boceto y la primera capa de color" loading="lazy" data-porcentaje="10">
-              <img class="progreso__foto" src="img/progreso-40.avif" alt="El lienzo del cerdito y el perrito al 40 %: el perrito ya tiene su pelaje y el cerdito sigue en boceto" loading="lazy" data-porcentaje="40">
-              <img class="progreso__foto" src="img/progreso-50.avif" alt="El lienzo del cerdito y el perrito al 50 %: el perrito casi terminado" loading="lazy" data-porcentaje="50">
-              <img class="progreso__foto" src="img/progreso-60.avif" alt="El lienzo del cerdito y el perrito al 60 %: el cerdito empieza a tomar color" loading="lazy" data-porcentaje="60">
-              <img class="progreso__foto" src="img/progreso-75.avif" alt="El lienzo del cerdito y el perrito al 75 %: los dos con casi todos los detalles" loading="lazy" data-porcentaje="75">
-              <img class="progreso__foto" src="img/progreso-90.avif" alt="El lienzo del cerdito y el perrito al 90 %: los últimos retoques del cerdito" loading="lazy" data-porcentaje="90">
-              <img class="progreso__foto esta-visible" src="img/progreso-100.avif" alt="El lienzo del cerdito y el perrito al 100 %: el lienzo terminado, el cerdito rosado y el perrito juntos sobre fondo azul" loading="lazy" data-porcentaje="100">
-              <span class="escena__sticker escena__sticker--pincel" aria-hidden="true">🖌️ Pintando…</span>
+              <img class="progreso__foto" src="img/progreso-10.avif" alt="El lienzo del cerdito y el perrito al 10 %: solo el boceto y la primera capa de color" loading="lazy" data-porcentaje="10" width="675" height="1200">
+              <img class="progreso__foto" src="img/progreso-40.avif" alt="El lienzo del cerdito y el perrito al 40 %: el perrito ya tiene su pelaje y el cerdito sigue en boceto" loading="lazy" data-porcentaje="40" width="900" height="1200">
+              <img class="progreso__foto" src="img/progreso-50.avif" alt="El lienzo del cerdito y el perrito al 50 %: el perrito casi terminado" loading="lazy" data-porcentaje="50" width="772" height="1200">
+              <img class="progreso__foto" src="img/progreso-60.avif" alt="El lienzo del cerdito y el perrito al 60 %: el cerdito empieza a tomar color" loading="lazy" data-porcentaje="60" width="900" height="1200">
+              <img class="progreso__foto" src="img/progreso-75.avif" alt="El lienzo del cerdito y el perrito al 75 %: los dos con casi todos los detalles" loading="lazy" data-porcentaje="75" width="900" height="987">
+              <img class="progreso__foto" src="img/progreso-90.avif" alt="El lienzo del cerdito y el perrito al 90 %: los últimos retoques del cerdito" loading="lazy" data-porcentaje="90" width="675" height="1200">
+              <img class="progreso__foto esta-visible" src="img/progreso-100.avif" alt="El lienzo del cerdito y el perrito al 100 %: el lienzo terminado, el cerdito rosado y el perrito juntos sobre fondo azul" loading="lazy" data-porcentaje="100" width="900" height="947">
+              <span class="escena__sticker escena__sticker--pincel" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-pincel"/></svg> Pintando…</span>
               <figcaption class="progreso__barra" aria-hidden="true"><span class="progreso__relleno"></span><span class="progreso__texto">100 %</span></figcaption>
             </figure>
           </li>
@@ -1014,10 +1164,10 @@
             <h3><span class="cap__num" aria-hidden="true">4</span>Pagas el resto y te llega</h3>
             <p>Cuando la pieza está lista me pagas el otro 50 % y coordinamos la entrega o el envío.</p>
             <figure class="cap__visual escena escena--entrega">
-              <img src="img/puky.avif" alt="Retrato terminado de Puky en las manos de su dueño" width="1200" height="1600">
+              <img src="img/puky.avif" alt="Retrato terminado de Puky en las manos de su dueño" width="1200" height="1600" loading="lazy" decoding="async">
               <span class="escena__etiqueta" aria-hidden="true">Hecho a mano<br>por Dahiana ♡</span>
-              <span class="escena__sticker escena__sticker--entrega" aria-hidden="true">📦 Entrega o envío</span>
-              <span class="escena__sticker escena__sticker--listo" aria-hidden="true">🎉 ¡Listo!</span>
+              <span class="escena__sticker escena__sticker--entrega" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-caja"/></svg> Entrega o envío</span>
+              <span class="escena__sticker escena__sticker--listo" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-fiesta"/></svg> ¡Listo!</span>
             </figure>
           </li>
         </ol>
@@ -1035,14 +1185,14 @@
   <section class="seccion fondo-oscuro" id="fotos" aria-labelledby="fotos-titulo" data-fotos>
     <div class="envoltura fotos">
       <div class="fotos__texto">
-        <p class="fotos__etiqueta"><span aria-hidden="true">📸</span> Antes de pedir</p>
+        <p class="fotos__etiqueta"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-camara"/></svg> Antes de pedir</p>
         <h2 id="fotos-titulo">La foto que hace que se <em>parezca</em></h2>
         <p class="medida">Pinto lo que veo en tu foto. Si es clara, el retrato se le parece; si tienes varias, mándalas todas.</p>
         <ol class="consejos">
-          <li><span class="consejos__icono" aria-hidden="true">👀</span><div><h3>A la altura de los ojos</h3><p>De frente, sin tomarla desde arriba. Para una casa, de frente a la fachada.</p></div></li>
-          <li><span class="consejos__icono" aria-hidden="true">☀️</span><div><h3>Con luz de día</h3><p>Cerca de una ventana o a la sombra, sin flash.</p></div></li>
-          <li><span class="consejos__icono" aria-hidden="true">🖼️</span><div><h3>Todo dentro de la foto</h3><p>Que se vean las caras completas, o la casa entera si es un lugar.</p></div></li>
-          <li><span class="consejos__icono" aria-hidden="true">📱</span><div><h3>La foto original</h3><p>La de la galería del celular, no una captura de Instagram.</p></div></li>
+          <li><span class="consejos__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-ojo"/></svg></span><div><h3>A la altura de los ojos</h3><p>De frente, sin tomarla desde arriba. Para una casa, de frente a la fachada.</p></div></li>
+          <li><span class="consejos__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-sol"/></svg></span><div><h3>Con luz de día</h3><p>Cerca de una ventana o a la sombra, sin flash.</p></div></li>
+          <li><span class="consejos__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-marco"/></svg></span><div><h3>Todo dentro de la foto</h3><p>Que se vean las caras completas, o la casa entera si es un lugar.</p></div></li>
+          <li><span class="consejos__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-celular"/></svg></span><div><h3>La foto original</h3><p>La de la galería del celular, no una captura de Instagram.</p></div></li>
         </ol>
       </div>
 
@@ -1088,10 +1238,10 @@
             <span class="camara__flash"></span>
           </div>
         </div>
-        <span class="camara__nota camara__nota--1">☀️ Luz de día <b>✓</b></span>
-        <span class="camara__nota camara__nota--2">👀 A su altura <b>✓</b></span>
-        <span class="camara__nota camara__nota--3">🖼️ Todo dentro <b>✓</b></span>
-        <span class="camara__nota camara__nota--4">📱 Foto original <b>✓</b></span>
+        <span class="camara__nota camara__nota--1"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-sol"/></svg> Luz de día <b>✓</b></span>
+        <span class="camara__nota camara__nota--2"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-ojo"/></svg> A su altura <b>✓</b></span>
+        <span class="camara__nota camara__nota--3"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-marco"/></svg> Todo dentro <b>✓</b></span>
+        <span class="camara__nota camara__nota--4"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-celular"/></svg> Foto original <b>✓</b></span>
         <span class="camara__nota camara__nota--no">Captura de Instagram <b>✗</b></span>
       </div>
     </div>
@@ -1120,13 +1270,13 @@
       <div class="preguntas-columna">
         <div class="preguntas-filtros" role="group" aria-label="Ver preguntas por tema" data-filtros-preguntas hidden>
           <button type="button" class="preguntas-filtro" data-tema="todas" aria-pressed="true">Todas <span>12</span></button>
-          <button type="button" class="preguntas-filtro" data-tema="precio" aria-pressed="false">💰 Precios <span>4</span></button>
-          <button type="button" class="preguntas-filtro" data-tema="diseno" aria-pressed="false">🎨 El diseño <span>4</span></button>
-          <button type="button" class="preguntas-filtro" data-tema="pago" aria-pressed="false">📦 Tiempo, pago y envío <span>4</span></button>
+          <button type="button" class="preguntas-filtro" data-tema="precio" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-etiqueta"/></svg> Precios <span>4</span></button>
+          <button type="button" class="preguntas-filtro" data-tema="diseno" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-paleta"/></svg> El diseño <span>4</span></button>
+          <button type="button" class="preguntas-filtro" data-tema="pago" aria-pressed="false"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-caja"/></svg> Tiempo, pago y envío <span>4</span></button>
         </div>
         <div class="preguntas-lista">
           <details class="pregunta" data-tema="precio" open>
-            <summary><span class="pregunta__icono" aria-hidden="true">💰</span><span class="pregunta__texto">¿Cuánto cuesta un retrato?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-etiqueta"/></svg></span><span class="pregunta__texto">¿Cuánto cuesta un retrato?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <div class="respuesta__precios">
                 <span><small>Lienzo o retablo</small>desde $55.000</span>
@@ -1138,7 +1288,7 @@
             </div>
           </details>
           <details class="pregunta" data-tema="precio">
-            <summary><span class="pregunta__icono" aria-hidden="true">📏</span><span class="pregunta__texto">¿Qué tamaños hay?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-regla"/></svg></span><span class="pregunta__texto">¿Qué tamaños hay?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <div class="respuesta__tallas">
                 <div><strong>Lienzo</strong><span>12,7 × 17,8 cm <b>$55.000</b></span><span>23 × 30 cm <b>$70.000</b></span><span>30,5 × 30,5 cm <b>$100.000</b></span></div>
@@ -1148,43 +1298,43 @@
             </div>
           </details>
           <details class="pregunta" data-tema="precio">
-            <summary><span class="pregunta__icono" aria-hidden="true">✨</span><span class="pregunta__texto">¿Puede llevar resina?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-brillo"/></svg></span><span class="pregunta__texto">¿Puede llevar resina?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <p>Sí, los lienzos y retablos pueden llevar terminado en resina: queda brillante y protegida. El precio cambia según la pieza.</p>
             </div>
           </details>
           <details class="pregunta" data-tema="precio">
-            <summary><span class="pregunta__icono" aria-hidden="true">🐾</span><span class="pregunta__texto">¿Cuesta más si son varias mascotas?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-huella"/></svg></span><span class="pregunta__texto">¿Cuesta más si son varias mascotas?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <p>El precio depende de cuántas mascotas o personas lleva la pieza. Si quieres dos o más en el mismo cuadro, mándame la foto y te cotizo según tu idea.</p>
             </div>
           </details>
           <details class="pregunta" data-tema="diseno">
-            <summary><span class="pregunta__icono" aria-hidden="true">🎨</span><span class="pregunta__texto">¿Qué puedes pintar?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-paleta"/></svg></span><span class="pregunta__texto">¿Qué puedes pintar?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <p>Mascotas, personas, familias, casas o un lugar especial. Si tienes la foto o una referencia, lo pinto.</p>
             </div>
           </details>
           <details class="pregunta" data-tema="diseno">
-            <summary><span class="pregunta__icono" aria-hidden="true">📸</span><span class="pregunta__texto">¿Qué foto te mando?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-camara"/></svg></span><span class="pregunta__texto">¿Qué foto te mando?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <p>Una clara, con luz de día, a la altura de los ojos y la original de la galería del celular. Si tienes varias, mándalas todas.</p><p><a class="enlace" href="#fotos">Ver los consejos para la foto</a></p>
             </div>
           </details>
           <details class="pregunta" data-tema="diseno">
-            <summary><span class="pregunta__icono" aria-hidden="true">✍️</span><span class="pregunta__texto">¿Le puedes poner el nombre?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-pincel"/></svg></span><span class="pregunta__texto">¿Le puedes poner el nombre?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <p>Sí, le pinto el nombre de tu mascota o de la persona en el retrato. Me lo dices cuando definimos el diseño.</p>
             </div>
           </details>
           <details class="pregunta" data-tema="diseno">
-            <summary><span class="pregunta__icono" aria-hidden="true">👀</span><span class="pregunta__texto">¿Puedo ver cómo va quedando?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-ojo"/></svg></span><span class="pregunta__texto">¿Puedo ver cómo va quedando?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <p>Sí, te mando fotos por WhatsApp mientras la pinto, para que veas cómo avanza.</p>
             </div>
           </details>
           <details class="pregunta" data-tema="pago">
-            <summary><span class="pregunta__icono" aria-hidden="true">⏳</span><span class="pregunta__texto">¿Cuánto se demora?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-reloj"/></svg></span><span class="pregunta__texto">¿Cuánto se demora?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <div class="respuesta__tiempo" aria-hidden="true">
                 <span class="respuesta__hito">Anticipo</span>
@@ -1195,19 +1345,19 @@
             </div>
           </details>
           <details class="pregunta" data-tema="pago">
-            <summary><span class="pregunta__icono" aria-hidden="true">🤝</span><span class="pregunta__texto">¿Cómo se paga?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-billete"/></svg></span><span class="pregunta__texto">¿Cómo se paga?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <p>El 50 % para empezar y el otro 50 % cuando la pieza está lista, antes de la entrega o el envío.</p>
             </div>
           </details>
           <details class="pregunta" data-tema="pago">
-            <summary><span class="pregunta__icono" aria-hidden="true">📦</span><span class="pregunta__texto">¿Haces envíos?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-caja"/></svg></span><span class="pregunta__texto">¿Haces envíos?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
-              <p>Sí, envío desde Yotoco a toda Colombia. Cuando la pieza está lista coordinamos por WhatsApp la entrega o el envío.</p>
+              <p>Sí, envío desde Yotoco a Buga, Cali, Tuluá, Bogotá y toda Colombia. Cuando la pieza está lista coordinamos por WhatsApp la entrega o el envío.</p>
             </div>
           </details>
           <details class="pregunta" data-tema="pago">
-            <summary><span class="pregunta__icono" aria-hidden="true">📝</span><span class="pregunta__texto">¿Hay devolución del dinero?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+            <summary><span class="pregunta__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-nota"/></svg></span><span class="pregunta__texto">¿Hay devolución del dinero?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
             <div class="respuesta">
               <p>No. Cada pieza se hace solo para ti, así que cuando empiezo a pintarla ya no se devuelve el dinero. Por eso antes definimos juntos cada detalle, y mientras pinto te mando fotos del avance.</p>
             </div>
@@ -1229,7 +1379,7 @@
          (css/pedido.css + js/pedido.js). Sin JS queda el botón normal de WhatsApp. -->
     <div class="despedida__llamado pedido-zona">
       <div class="pedido-zona__cabeza">
-        <p class="pedido-zona__etiqueta"><span aria-hidden="true">✍️</span> Arma tu pedido en 30 segundos</p>
+        <p class="pedido-zona__etiqueta"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-pincel"/></svg> Arma tu pedido en 30 segundos</p>
         <h2 id="cierre-titulo">Pide tu retrato pintado <em>a mano</em></h2>
         <p class="frase-pincel">Mándame la foto, yo le pongo el corazón.</p>
       </div>
@@ -1238,7 +1388,7 @@
         <form class="pedido__formulario" action="#" aria-label="Arma tu pedido" hidden>
           <fieldset class="pedido__grupo">
             <legend><span>1</span>¿Qué quieres que pinte?</legend>
-            <div class="pedido__opciones"><label class="pedido__opcion"><input type="radio" name="que" value="mascota" checked><span>🐶 Mi mascota</span></label><label class="pedido__opcion"><input type="radio" name="que" value="persona"><span>🧑 Una persona</span></label><label class="pedido__opcion"><input type="radio" name="que" value="familia"><span>👨‍👩‍👧 Mi familia</span></label><label class="pedido__opcion"><input type="radio" name="que" value="lugar"><span>🏡 Una casa o lugar</span></label></div>
+            <div class="pedido__opciones"><label class="pedido__opcion"><input type="radio" name="que" value="mascota" checked><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-perro"/></svg> Mi mascota</span></label><label class="pedido__opcion"><input type="radio" name="que" value="persona"><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-persona"/></svg> Una persona</span></label><label class="pedido__opcion"><input type="radio" name="que" value="familia"><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-familia"/></svg> Mi familia</span></label><label class="pedido__opcion"><input type="radio" name="que" value="lugar"><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-casa"/></svg> Una casa o lugar</span></label></div>
           </fieldset>
           <fieldset class="pedido__grupo">
             <legend><span>2</span>¿En qué lo pinto?</legend>
@@ -1254,7 +1404,7 @@
           </div>
           <fieldset class="pedido__grupo">
             <legend><span>5</span>¿Para cuándo?</legend>
-            <div class="pedido__opciones"><label class="pedido__opcion"><input type="radio" name="cuando" value="navidad" checked><span>🎄 Navidad</span></label><label class="pedido__opcion"><input type="radio" name="cuando" value="cumple"><span>🎂 Un cumpleaños</span></label><label class="pedido__opcion"><input type="radio" name="cuando" value="regalo"><span>🎁 Otro regalo</span></label><label class="pedido__opcion"><input type="radio" name="cuando" value="sinafan"><span>🙂 Sin afán</span></label></div>
+            <div class="pedido__opciones"><label class="pedido__opcion"><input type="radio" name="cuando" value="navidad" checked><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-arbol"/></svg> Navidad</span></label><label class="pedido__opcion"><input type="radio" name="cuando" value="cumple"><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-pastel"/></svg> Un cumpleaños</span></label><label class="pedido__opcion"><input type="radio" name="cuando" value="regalo"><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-regalo"/></svg> Otro regalo</span></label><label class="pedido__opcion"><input type="radio" name="cuando" value="sinafan"><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-taza"/></svg> Sin afán</span></label></div>
           </fieldset>
         </form>
 
@@ -1265,17 +1415,17 @@
             <span class="caballete__pata caballete__pata--3"></span>
             <span class="caballete__repisa"></span>
             <div class="caballete__pieza" data-forma="lienzo">
-              <img class="caballete__foto" src="img/lienzo-ares-800.avif" alt="" loading="lazy">
+              <img class="caballete__foto" src="img/lienzo-ares-800.avif" alt="" loading="lazy" width="800" height="885">
               <span class="caballete__nombre" hidden></span>
             </div>
             <span class="caballete__precio"><small>desde</small> <b>$70.000</b></span>
-            <span class="caballete__fecha">🎄 Para Navidad</span>
-            <span class="caballete__simulacion" hidden>✨ Así se vería tu foto pintada</span>
+            <span class="caballete__fecha"><svg class="icono" aria-hidden="true"><use data-fecha-icono href="img/iconos.svg#i-arbol"/></svg><span data-fecha-texto>Para Navidad</span></span>
+            <span class="caballete__simulacion" hidden><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-brillo"/></svg> Así se vería tu foto pintada</span>
           </div>
           <div class="pedido__subir" hidden>
             <label class="pedido__subir-boton">
               <input class="pedido__archivo" type="file" accept="image/*">
-              <span aria-hidden="true">📷</span> <span class="pedido__subir-texto">Prueba con tu foto</span>
+              <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-camara"/></svg> <span class="pedido__subir-texto">Prueba con tu foto</span>
             </label>
             <button class="pedido__quitar" type="button" hidden>Quitar mi foto</button>
             <p class="pedido__subir-nota">Así se vería pintada. Tu foto no sale de tu celular. Es solo una idea: el retrato de verdad lo pinto a mano.</p>
@@ -1286,9 +1436,9 @@
           </div>
           <a class="boton boton--principal pedido__boton" href="https://wa.me/573157349489?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20pintado%20a%20mano.%20Te%20mando%20la%20foto%20o%20referencia%20y%20el%20tama%C3%B1o%3A%20">Enviar por WhatsApp</a>
           <ul class="confianza" aria-label="Cómo trabajo">
-            <li><span aria-hidden="true">📸</span> Te mando fotos del avance</li>
-            <li><span aria-hidden="true">🤝</span> 50 % para empezar</li>
-            <li><span aria-hidden="true">📦</span> Envíos a toda Colombia</li>
+            <li><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-camara"/></svg> Te mando fotos del avance</li>
+            <li><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-billete"/></svg> 50 % para empezar</li>
+            <li><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-caja"/></svg> Envíos a toda Colombia</li>
           </ul>
           <p class="pedido__nota">Precio base: te confirmo el valor final antes de empezar. Cada pieza toma de 15 a 20 días hábiles.</p>
         </div>
@@ -1306,17 +1456,17 @@
         <svg class="pie2__trazo" viewBox="0 0 220 24" aria-hidden="true"><path d="M4 16c40-10 90-14 140-8s60 4 72-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
         <p class="pie2__intro">Retratos pintados a mano por Dahiana Ortega en Yotoco, Valle del Cauca.</p>
         <ul class="pie2__contacto">
-          <li><a href="https://wa.me/573157349489?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20pintado%20a%20mano.%20Te%20mando%20la%20foto%20o%20referencia%20y%20el%20tama%C3%B1o%3A%20"><span aria-hidden="true">💬</span> WhatsApp</a></li>
-          <li><a href="https://www.instagram.com/mundosenlienzos/"><span aria-hidden="true">📷</span> @mundosenlienzos</a></li>
-          <li><span><span aria-hidden="true">📍</span> Yotoco, Valle</span></li>
-          <li><span><span aria-hidden="true">📦</span> Envíos a toda Colombia</span></li>
+          <li><a href="https://wa.me/573157349489?text=Hola%20Dahiana%2C%20quiero%20un%20retrato%20pintado%20a%20mano.%20Te%20mando%20la%20foto%20o%20referencia%20y%20el%20tama%C3%B1o%3A%20"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-whatsapp"/></svg> WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/mundosenlienzos/"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-instagram"/></svg> @mundosenlienzos</a></li>
+          <li><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-ubicacion"/></svg> Yotoco, Valle</span></li>
+          <li><span><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-caja"/></svg> Envíos a toda Colombia</span></li>
         </ul>
       </div>
 
       <nav class="pie2__columnas" aria-label="Enlaces del pie">
-        <div class="pie2__columna"><h3><span aria-hidden="true">🎨</span>Lo que pinto</h3><ul><li><a href="#productos">Lienzos y retablos</a></li><li><a href="#macetas-fundas">Macetas y fundas</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#precios">Tamaños y precios</a></li></ul></div>
-        <div class="pie2__columna"><h3><span aria-hidden="true">✍️</span>Cómo pedir</h3><ul><li><a href="#proceso">Paso a paso</a></li><li><a href="#fotos">Qué foto mandar</a></li><li><a href="#contacto">Arma tu pedido</a></li></ul></div>
-        <div class="pie2__columna"><h3><span aria-hidden="true">💜</span>Conóceme</h3><ul><li><a href="#artista">Dahiana</a></li><li><a href="#resenas">Reseñas</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
+        <div class="pie2__columna"><h3><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-paleta"/></svg>Lo que pinto</h3><ul><li><a href="#productos">Lienzos y retablos</a></li><li><a href="#macetas-fundas">Macetas y fundas</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#precios">Tamaños y precios</a></li></ul></div>
+        <div class="pie2__columna"><h3><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-pincel"/></svg>Cómo pedir</h3><ul><li><a href="#proceso">Paso a paso</a></li><li><a href="#fotos">Qué foto mandar</a></li><li><a href="#contacto">Arma tu pedido</a></li></ul></div>
+        <div class="pie2__columna"><h3><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#i-corazon"/></svg>Conóceme</h3><ul><li><a href="#artista">Dahiana</a></li><li><a href="#resenas">Reseñas</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
       </nav>
 
       <div class="pie2__galeria" data-pie-galeria>
@@ -1327,11 +1477,12 @@
             <button type="button" class="pie2__flecha" data-dir="1" aria-label="Ver más trabajos">→</button>
           </div>
         </div>
-        <ul class="pie2__miniaturas"><li><a href="#trabajos" title="Ares"><img src="img/lienzo-ares-800.avif" alt="Ares" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Retablo del loro"><img src="img/retablo-loro-azul-800.avif" alt="Retablo del loro" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Maceta"><img src="img/maceta-perro-negro-800.avif" alt="Maceta" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Familia"><img src="img/persona-familia-800.avif" alt="Familia" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Funda de Whanda"><img src="img/funda-whanda-800.avif" alt="Funda de Whanda" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Adorno de Navidad"><img src="img/adorno-vino-800.avif" alt="Adorno de Navidad" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Kiara"><img src="img/lienzo-kiara-800.avif" alt="Kiara" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Zeus"><img src="img/lienzo-zeus-800.avif" alt="Zeus" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Paisaje cafetero"><img src="img/lugar-paisaje-cafetero-800.avif" alt="Paisaje cafetero" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Luna"><img src="img/lienzo-luna-800.avif" alt="Luna" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Retablo"><img src="img/retablo-pandebono-800.avif" alt="Retablo" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Rocky"><img src="img/lienzo-rocky-800.avif" alt="Rocky" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Adorno del gato"><img src="img/adorno-gato-siames-800.avif" alt="Adorno del gato" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Coco"><img src="img/lienzo-coco-800.avif" alt="Coco" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="En la playa"><img src="img/persona-playa-800.avif" alt="En la playa" loading="lazy" draggable="false"></a></li><li><a href="#trabajos" title="Molly"><img src="img/lienzo-molly-800.avif" alt="Molly" loading="lazy" draggable="false"></a></li></ul>
+        <ul class="pie2__miniaturas"><li><a href="#trabajos" title="Ares"><img src="img/lienzo-ares-800.avif" alt="Ares" loading="lazy" draggable="false" width="800" height="885"></a></li><li><a href="#trabajos" title="Retablo del loro"><img src="img/retablo-loro-azul-800.avif" alt="Retablo del loro" loading="lazy" draggable="false" width="800" height="1067"></a></li><li><a href="#trabajos" title="Maceta"><img src="img/maceta-perro-negro-800.avif" alt="Maceta" loading="lazy" draggable="false" width="800" height="1105"></a></li><li><a href="#trabajos" title="Familia"><img src="img/persona-familia-800.avif" alt="Familia" loading="lazy" draggable="false" width="800" height="948"></a></li><li><a href="#trabajos" title="Funda de Whanda"><img src="img/funda-whanda-800.avif" alt="Funda de Whanda" loading="lazy" draggable="false" width="600" height="800"></a></li><li><a href="#trabajos" title="Adorno de Navidad"><img src="img/adorno-vino-800.avif" alt="Adorno de Navidad" loading="lazy" draggable="false" width="600" height="800"></a></li><li><a href="#trabajos" title="Kiara"><img src="img/lienzo-kiara-800.avif" alt="Kiara" loading="lazy" draggable="false" width="800" height="1072"></a></li><li><a href="#trabajos" title="Zeus"><img src="img/lienzo-zeus-800.avif" alt="Zeus" loading="lazy" draggable="false" width="800" height="978"></a></li><li><a href="#trabajos" title="Paisaje cafetero"><img src="img/lugar-paisaje-cafetero-800.avif" alt="Paisaje cafetero" loading="lazy" draggable="false" width="674" height="1200"></a></li><li><a href="#trabajos" title="Luna"><img src="img/lienzo-luna-800.avif" alt="Luna" loading="lazy" draggable="false" width="800" height="1070"></a></li><li><a href="#trabajos" title="Retablo"><img src="img/retablo-pandebono-800.avif" alt="Retablo" loading="lazy" draggable="false" width="800" height="1072"></a></li><li><a href="#trabajos" title="Rocky"><img src="img/lienzo-rocky-800.avif" alt="Rocky" loading="lazy" draggable="false" width="800" height="1033"></a></li><li><a href="#trabajos" title="Adorno del gato"><img src="img/adorno-gato-siames-800.avif" alt="Adorno del gato" loading="lazy" draggable="false" width="600" height="800"></a></li><li><a href="#trabajos" title="Coco"><img src="img/lienzo-coco-800.avif" alt="Coco" loading="lazy" draggable="false" width="800" height="1072"></a></li><li><a href="#trabajos" title="En la playa"><img src="img/persona-playa-800.avif" alt="En la playa" loading="lazy" draggable="false" width="800" height="856"></a></li><li><a href="#trabajos" title="Molly"><img src="img/lienzo-molly-800.avif" alt="Molly" loading="lazy" draggable="false" width="800" height="1033"></a></li></ul>
       </div>
 
       <div class="pie2__legal">
         <span>&copy; 2026 Mundos en Lienzos · Hecho a mano en Yotoco <span aria-hidden="true">♡</span></span>
+        <nav class="pie2__legales" aria-label="Información legal"><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></nav>
 
         <a class="pie2__arriba" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
       </div>
@@ -1368,7 +1519,6 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/pasillo.js" defer></script>
-<script src="js/trazo-pincel.js" defer></script>
 <script src="js/capitulos.js" defer></script>
 <script src="js/progreso.js" defer></script>
 <script src="js/pared.js" defer></script>
@@ -1385,6 +1535,8 @@
 <script src="js/preguntas.js" defer></script>
 <script src="js/pedido.js" defer></script>
 <script src="js/probar-foto.js" defer></script>
+<script src="js/cuadrito.js" defer></script>
 <script src="js/pie.js" defer></script>
+<script src="js/recorrido.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,12 @@
-// Pie de página: la fila de "Algunos trabajos" se desliza de lado.
-// Con el dedo ya funciona sola; aquí se agregan las flechas (en pantallas
-// con mouse) y el arrastre con el mouse.
+'use strict';
+
+/* =========================================================
+   MUNDOS EN LIENZOS - Pie de página
+   Pie de página: la fila de "Algunos trabajos" se desliza de lado.
+   Con el dedo ya funciona sola; aquí se agregan las flechas (en pantallas
+   con mouse) y el arrastre con el mouse.
+   ========================================================= */
+
 (function () {
     const caja = document.querySelector("[data-pie-galeria]");
     if (!caja) return;

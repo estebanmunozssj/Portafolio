@@ -1,5 +1,11 @@
-// Sección de Instagram: cuando el celular entra en pantalla, las fotos de la
-// cuadrícula aparecen una a una (el estilo está en css/instagram.css).
+'use strict';
+
+/* =========================================================
+   MUNDOS EN LIENZOS - Sección de Instagram
+   Sección de Instagram: cuando el celular entra en pantalla, las fotos de la
+   cuadrícula aparecen una a una (el estilo está en css/instagram.css).
+   ========================================================= */
+
 (function () {
     const ig = document.querySelector("[data-ig]");
     if (!ig || !("IntersectionObserver" in window)) return;

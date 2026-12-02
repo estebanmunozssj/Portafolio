@@ -1,3 +1,5 @@
+'use strict';
+
 /* =========================================================
    MUNDOS EN LIENZOS - Entrada
    Se carga antes de pintar la página: avisa al CSS que hay JavaScript

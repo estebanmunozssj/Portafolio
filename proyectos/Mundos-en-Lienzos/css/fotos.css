@@ -77,9 +77,11 @@ main > #fotos {
     transition: background-color 250ms ease, transform 250ms ease;
 }
 
-.consejos li:hover {
-    background: rgba(255, 242, 224, 0.1);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .consejos li:hover {
+        background: rgba(255, 242, 224, 0.1);
+        transform: translateY(-2px);
+    }
 }
 
 .consejos__icono {
@@ -285,13 +287,13 @@ main > #fotos {
 }
 
 /* aparecen una a una (solo si hay JS y movimiento) */
-html:not([data-movimiento="off"]) [data-fotos-listo] .camara__nota {
+html:not([data-movimiento="apagado"]) [data-fotos-listo] .camara__nota {
     opacity: 0;
     transform: translateY(12px) scale(.9);
     transition: opacity 450ms ease, transform 450ms cubic-bezier(.2, .9, .3, 1.3);
 }
 
-html:not([data-movimiento="off"]) .fotos--visible .camara__nota {
+html:not([data-movimiento="apagado"]) .fotos--visible .camara__nota {
     opacity: 1;
     transform: none;
 }
@@ -327,7 +329,7 @@ html:not([data-movimiento="off"]) .fotos--visible .camara__nota {
     }
 }
 
-html[data-movimiento="off"] :is(.camara__enfoque, .camara__flash) {
+html[data-movimiento="apagado"] :is(.camara__enfoque, .camara__flash) {
     animation: none !important;
 }
 

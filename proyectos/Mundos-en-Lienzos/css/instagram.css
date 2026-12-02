@@ -284,8 +284,10 @@
     transition: background-color 200ms ease;
 }
 
-.ig__telefono:hover .ig__accion--seguir {
-    background: var(--lila-3);
+@media (hover: hover) and (pointer: fine) {
+    .ig__telefono:hover .ig__accion--seguir {
+        background: var(--lila-3);
+    }
 }
 
 .ig__destacadas {
@@ -402,14 +404,14 @@
 
 /* Al entrar en pantalla las fotos de la cuadrícula aparecen una a una
    (js/instagram.js pone .ig--visible). Sin JS se ven desde el principio. */
-html:not([data-movimiento="off"]) .ig[data-ig-listo] .ig__post {
+html:not([data-movimiento="apagado"]) .ig[data-ig-listo] .ig__post {
     opacity: 0;
     transform: scale(.92);
     transition: opacity 500ms ease, transform 500ms cubic-bezier(.2, .8, .2, 1);
     transition-delay: calc(var(--i, 0) * 70ms + 200ms);
 }
 
-html:not([data-movimiento="off"]) .ig.ig--visible .ig__post {
+html:not([data-movimiento="apagado"]) .ig.ig--visible .ig__post {
     opacity: 1;
     transform: none;
 }
@@ -657,7 +659,7 @@ html:not([data-movimiento="off"]) .ig.ig--visible .ig__post {
     }
 }
 
-html[data-movimiento="off"] :is(.ig__garabato, .ig__burbuja) {
+html[data-movimiento="apagado"] :is(.ig__garabato, .ig__burbuja) {
     animation: none;
 }
 

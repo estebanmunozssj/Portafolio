@@ -1,6 +1,12 @@
-// "Cómo se pide un retrato": en celular y tableta (donde los pasos van uno
-// debajo del otro) cada escena se anima cuando entra en pantalla.
-// En computador la enciende js/capitulos.js con .esta-encendido.
+'use strict';
+
+/* =========================================================
+   MUNDOS EN LIENZOS - Cómo se pide un retrato
+   "Cómo se pide un retrato": en celular y tableta (donde los pasos van uno
+   debajo del otro) cada escena se anima cuando entra en pantalla.
+   En computador la enciende js/capitulos.js con .esta-encendido.
+   ========================================================= */
+
 (function () {
     const escenas = document.querySelectorAll("#proceso .escena");
     if (!escenas.length || !("IntersectionObserver" in window)) {

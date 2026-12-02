@@ -6,7 +6,6 @@
    Sigue la idea del pasillo de la portada: es la misma exposición.
    ========================================= */
 
-
 /* ===== LA PARED ===== */
 /* Pared de pañete crema con textura, luz cálida arriba y un zócalo de madera abajo. */
 
@@ -82,7 +81,6 @@ main > .pared-seccion {
     gap: var(--esp-7);
     align-items: start;
 }
-
 
 /* ===== CADA CUADRO COLGADO ===== */
 /* El clavo, la cuerda, la luz y el cuadro van dentro de "colgante",
@@ -186,7 +184,6 @@ main > .pared-seccion {
     display: none;
 }
 
-
 /* ===== EL CUADRO: FRENTE Y ATRÁS ===== */
 /* El botón voltea el cuadro. --rx y --ry los pone js/pared.js al mover el mouse. */
 
@@ -215,7 +212,7 @@ main > .pared-seccion {
     aspect-ratio: 3 / 4;
     transform-style: preserve-3d;
     transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--giro, 0deg)));
-    transition: transform 800ms cubic-bezier(0.34, 1.35, 0.64, 1);
+    transition: transform 550ms cubic-bezier(0.34, 1.15, 0.64, 1);
 }
 
 .colgado--redondo .colgado__cuerpo {
@@ -408,12 +405,6 @@ main > .pared-seccion {
     text-align: center;
 }
 
-.nota__texto {
-    font: 500 15px/1.25 var(--letra-titulo);
-    color: var(--tinta-suave);
-    text-align: center;
-}
-
 .nota__fila {
     display: flex;
     justify-content: space-between;
@@ -457,7 +448,6 @@ main > .pared-seccion {
 .colgado--redondo .colgado__cara .colgado__sello {
     display: none;
 }
-
 
 /* ===== EL NICHO DE LA MACETA ===== */
 /* La maceta no va enmarcada: va en un nicho de la pared, con su repisa de madera
@@ -551,7 +541,6 @@ main > .pared-seccion {
     transform: scaleX(-1);
 }
 
-
 /* ===== LA PLACA DE CADA CUADRO ===== */
 /* Como las fichas del pasillo: nombre, precio y el botón para pedir. Siempre a la vista. */
 
@@ -614,7 +603,6 @@ main > .pared-seccion {
     content: "→";
     transition: transform 200ms ease;
 }
-
 
 /* ===== MOVIMIENTO ===== */
 /* Solo cuando js/pared.js está listo ("esta-lista"): sin JavaScript todo se ve quieto. */
@@ -793,8 +781,7 @@ main > .pared-seccion {
         font-size: 17px;
     }
 
-    .nota__firma,
-    .nota__texto {
+    .nota__firma{
         font-size: 17px;
     }
 
@@ -839,4 +826,15 @@ main > .pared-seccion {
         transition: none;
         animation: none;
     }
+}
+
+/* ===== AL TOCAR EL CUADRO ===== */
+/* Se hunde un poco mientras el dedo está encima, antes de voltearse. */
+
+.colgado__voltear {
+    transition: scale 160ms var(--curva-salida);
+}
+
+.colgado__voltear:active {
+    scale: .98;
 }

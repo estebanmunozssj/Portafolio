@@ -1,0 +1,278 @@
+/* ===== ENTRADA: EL LOGO SE PINTA ===== */
+/* Solo se ve con html.con-intro (js/intro.js). Orden:
+   0,0 s  manchas de acuarela que se abren detrás
+   0,35 s un pincel recorre el lienzo y por donde pasa queda el logo
+   1,8 s  el pincel se va, sale un brillo y "Pintado a mano en Yotoco"
+   2,6 s  el logo vuela al logo del menú y el crema se desvanece */
+
+.intro {
+    display: none;
+}
+
+html.con-intro .intro {
+    --dx: 0px;
+    --dy: -40vh;
+    --s: .2;
+    --curva: cubic-bezier(.45, .05, .4, 1);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(60% 50% at 50% 45%, #FFF8EE, rgba(255, 248, 238, 0) 70%),
+        #FFF2E0;
+    /* si algo falla, la entrada se quita sola a los 6 s */
+    animation: intro-seguro 0s linear 6s forwards;
+}
+
+/* textura de lienzo muy suave */
+.intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .5;
+    background:
+        repeating-linear-gradient(0deg, rgba(160, 122, 44, .035) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(160, 122, 44, .03) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+}
+
+html.con-intro body {
+    overflow: hidden;
+}
+
+.intro__escena {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+}
+
+/* el cuadro mide 300 px y se escala: así el pincel y el trazo usan las mismas medidas */
+.intro__cuadro {
+    --escala: 1;
+    position: relative;
+    width: 300px;
+    height: 300px;
+    transform: scale(var(--escala));
+}
+
+.intro__logo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+
+/* ===== MANCHAS DE ACUARELA ===== */
+
+.intro__mancha {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(14px);
+    opacity: 0;
+    transform: scale(.3);
+    animation: intro-mancha 900ms cubic-bezier(.2, .8, .2, 1) forwards;
+}
+
+.intro__mancha--1 {
+    left: 20px;
+    top: 30px;
+    width: 190px;
+    height: 190px;
+    background: #C0C9EE;
+}
+
+.intro__mancha--2 {
+    right: 10px;
+    top: 60px;
+    width: 170px;
+    height: 170px;
+    background: #F2B8A0;
+    animation-delay: 120ms;
+}
+
+.intro__mancha--3 {
+    left: 80px;
+    bottom: 10px;
+    width: 180px;
+    height: 160px;
+    background: #F6E3A8;
+    animation-delay: 240ms;
+}
+
+
+/* ===== EL TRAZO QUE DESCUBRE EL LOGO ===== */
+/* El mismo camino lo recorren la máscara (stroke-dashoffset) y el pincel
+   (offset-path), con la misma duración y curva: van juntos. */
+
+.intro__trazo {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: intro-trazo 1450ms var(--curva) 350ms forwards;
+}
+
+.intro__pincel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 150px;
+    offset-path: path("M 40 45 C 110 25, 190 65, 262 42 C 290 60, 286 88, 258 98 C 190 118, 110 78, 40 100 C 14 112, 16 140, 44 152 C 112 172, 190 132, 262 154 C 290 166, 288 196, 258 206 C 190 226, 110 186, 40 208 C 14 220, 18 248, 46 258 C 112 276, 190 240, 258 262");
+    offset-rotate: 0deg;
+    offset-anchor: 4px 50%;
+    offset-distance: 0%;
+    opacity: 0;
+    transform: rotate(-38deg);
+    transform-origin: 4px 50%;
+    filter: drop-shadow(0 8px 8px rgba(43, 30, 20, .3));
+    animation:
+        intro-pincel-entra 250ms ease-out 250ms forwards,
+        intro-pincel 1450ms var(--curva) 350ms forwards,
+        intro-pincel-sale 450ms cubic-bezier(.5, 0, .75, 0) 1800ms forwards;
+}
+
+.intro__pincel svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* ===== BRILLO Y FIRMA ===== */
+
+.intro__brillo {
+    position: absolute;
+    right: 26px;
+    top: 34px;
+    width: 34px;
+    height: 34px;
+    opacity: 0;
+    transform: scale(.4) rotate(-30deg);
+    animation: intro-brillo 700ms cubic-bezier(.34, 1.56, .64, 1) 1850ms forwards;
+}
+
+.intro__firma {
+    margin: 0;
+    font: 600 30px/1 "Dancing Script", cursive;
+    color: #A07A2C;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: intro-firma 600ms ease-out 1900ms forwards;
+}
+
+
+/* ===== SALIDA ===== */
+/* El logo vuela al logo del menú; js/intro.js calcula --dx, --dy y --s. */
+
+.intro--sale {
+    animation: intro-fondo 650ms ease-in-out 120ms forwards;
+}
+
+.intro--sale .intro__cuadro {
+    transition: transform 700ms cubic-bezier(.65, 0, .35, 1);
+    transform: translate(var(--dx), var(--dy)) scale(calc(var(--escala) * var(--s)));
+}
+
+.intro--sale .intro__firma,
+.intro--sale .intro__brillo {
+    transition: opacity 200ms ease;
+    opacity: 0 !important;
+    animation: none;
+}
+
+/* saltarla: se desvanece rápido */
+.intro--saltar {
+    animation: intro-fondo 350ms ease forwards;
+}
+
+
+/* ===== MOVIMIENTOS ===== */
+
+@keyframes intro-mancha {
+    to {
+        opacity: .72;
+        transform: scale(1);
+    }
+}
+
+@keyframes intro-trazo {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes intro-pincel-entra {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes intro-pincel {
+    to {
+        offset-distance: 100%;
+    }
+}
+
+@keyframes intro-pincel-sale {
+    to {
+        opacity: 0;
+        translate: 140px -120px;
+    }
+}
+
+@keyframes intro-brillo {
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes intro-firma {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes intro-fondo {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes intro-seguro {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* Celular */
+@media (max-width: 639px) {
+    .intro__cuadro {
+        --escala: .82;
+        margin: -27px 0;
+    }
+
+    .intro__firma {
+        font-size: 26px;
+    }
+}
+
+/* Computador: el logo más grande, que llene la pantalla */
+@media (min-width: 1024px) {
+    .intro__cuadro {
+        --escala: 1.35;
+        margin: 52px 0;
+    }
+
+    .intro__firma {
+        font-size: 36px;
+    }
+}

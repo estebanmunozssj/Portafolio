@@ -1,9 +1,13 @@
-/*
- * Hero "El pasillo" de Mundos en Lienzos (ver pasillo.css).
- * Necesita GSAP y ScrollTrigger cargados antes (js/vendor/). Los números del ritmo están en RITMO, más abajo.
- */
+'use strict';
+
+/* =========================================================
+   MUNDOS EN LIENZOS - El pasillo de la portada
+   Un pasillo de museo con las obras de Dahiana (ver css/pasillo.css).
+   Necesita GSAP y ScrollTrigger cargados antes (js/vendor/). Los números del ritmo están en RITMO, más abajo.
+   ========================================================= */
+
 (() => {
-// Las obras que se exhiben en las pruebas del hero.
+// Las obras que se exhiben en el pasillo.
 // Precio según el tamaño de la lista de Dahiana. El tamaño de cada lienzo se dedujo por la forma de la foto
 // (el único lienzo cuadrado es el grande): confirmarlo con ella. El retablo redondo de 19 × 19 sí está confirmado.
 const WA = "https://wa.me/573157349489?text=";
@@ -78,6 +82,7 @@ const htmlCartela = (o, i, total, opciones = {}) => {
   const fichas = document.getElementById("fichas");
   const pasos = document.getElementById("pasos");
   const titulo = document.getElementById("bloque-titulo");
+  const seccion = document.querySelector(".pasillo");
 
   // obras en 3D
   const els = ITEMS.map((o) => {
@@ -104,7 +109,9 @@ const htmlCartela = (o, i, total, opciones = {}) => {
   const capa = escena;
   let medidas;
   const medir = () => {
-    const w = innerWidth, h = innerHeight, movil = w < 1024, dpr = Math.min(2, devicePixelRatio || 1);
+    // el alto es el de la sección (100svh), no el de la ventana: en el celular la ventana crece
+    // cuando se esconde la barra del navegador y el pasillo se veía aplastado
+    const w = innerWidth, h = seccion.clientHeight || innerHeight, movil = w < 1024, dpr = Math.min(2, devicePixelRatio || 1);
     lienzo.width = Math.round(w * dpr); lienzo.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const u = h / 900;
     const verEsc = P / (P + VER);
@@ -113,9 +120,10 @@ const htmlCartela = (o, i, total, opciones = {}) => {
     // (dejando sitio para el aviso), y nunca más alto que ese hueco: así el texto no lo tapa
     let vy = h * .46, altoLibre = Infinity;
     if (movil) {
-      const arriba = titulo.getBoundingClientRect().bottom + 14;
+      const y0 = seccion.getBoundingClientRect().top;
+      const arriba = titulo.getBoundingClientRect().bottom - y0 + 14;
       const conAviso = getComputedStyle(document.getElementById("aviso")).visibility !== "hidden";
-      const abajo = cartelas[0].getBoundingClientRect().top - (conAviso ? 58 : 16);
+      const abajo = cartelas[0].getBoundingClientRect().top - y0 - (conAviso ? 58 : 16);
       if (abajo - arriba > h * .2) { vy = (arriba + abajo) / 2; altoLibre = (abajo - arriba) / verEsc; }
     }
     capa.style.perspective = P + "px"; capa.style.perspectiveOrigin = `${w / 2}px ${vy}px`;
@@ -373,9 +381,17 @@ const htmlCartela = (o, i, total, opciones = {}) => {
   // la ficha va del lado contrario a la obra
   const estado = { cam: 0 };
   // el alto de la primera ficha: el aviso "Baja para recorrer" se pone justo encima (pasillo.css)
-  const medirFicha = () => document.querySelector(".pasillo").style.setProperty("--alto-ficha", cartelas[0].offsetHeight + "px");
+  const medirFicha = () => seccion.style.setProperty("--alto-ficha", cartelas[0].offsetHeight + "px");
   medirFicha(); medir(); pintar(0);
-  addEventListener("resize", () => { medirFicha(); medir(); pintar(estado.cam); });
+  // solo se vuelve a dibujar si cambió el tamaño de verdad (girar el celular, cambiar la ventana),
+  // no cada vez que la barra del navegador aparece o se esconde
+  let tamaño = innerWidth + "x" + seccion.clientHeight;
+  addEventListener("resize", () => {
+    const nuevo = innerWidth + "x" + seccion.clientHeight;
+    if (nuevo === tamaño) return;
+    tamaño = nuevo;
+    medirFicha(); medir(); pintar(estado.cam);
+  });
   // cuando cargan las letras el título cambia de alto: se vuelve a medir
   document.fonts?.ready.then(() => { medirFicha(); medir(); pintar(estado.cam); });
   if (!window.gsap) return;
@@ -408,10 +424,11 @@ const htmlCartela = (o, i, total, opciones = {}) => {
       else gsap.to(estado, { cam: destino, duration: RITMO.caminar, ease: "power2.out", overwrite: true, onUpdate: () => pintar(estado.cam) });
     },
   });
-  if (!quieto) {
+  // si está la entrada del logo (js/intro.js), el título y los pasos esperan a que termine
+  if (!quieto) (window.introLista || Promise.resolve()).then(() => {
     gsap.from("#bloque-titulo > *", { y: 18, autoAlpha: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .1 });
     // al entrar, uno da unos pasos hacia la primera obra
     gsap.fromTo(estado, { cam: -900 }, { cam: 0, duration: 1.8, ease: "power3.out", onUpdate: () => pintar(estado.cam) });
-  }
+  });
 })();
 })();

@@ -1,5 +1,11 @@
-// Preguntas: botones para ver solo las de un tema (precios, diseño, tiempo y
-// pago). Sin JavaScript los botones no aparecen y se ven todas las preguntas.
+'use strict';
+
+/* =========================================================
+   MUNDOS EN LIENZOS - Preguntas
+   Preguntas: botones para ver solo las de un tema (precios, diseño, tiempo y
+   pago). Sin JavaScript los botones no aparecen y se ven todas las preguntas.
+   ========================================================= */
+
 (function () {
     const filtros = document.querySelector("[data-filtros-preguntas]");
     if (!filtros) return;

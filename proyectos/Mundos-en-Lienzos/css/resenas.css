@@ -187,7 +187,7 @@ main > #resenas {
     }
 }
 
-html[data-movimiento="off"] .opinion__reaccion {
+html[data-movimiento="apagado"] .opinion__reaccion {
     animation: none;
 }
 

@@ -1,0 +1,94 @@
+/* ===== CUADRITO DEL MENÚ ===== */
+/* Un caballete al lado del logo. El lienzo empieza en blanco y se pinta
+   mientras la persona baja: tres pinceladas (cielo, durazno, pasto), luego
+   la huellita y al final una estrellita dorada. js/cuadrito.js pone --p
+   de 0 (arriba) a 1 (al final de la página). */
+
+.cuadrito {
+    --p: 0;
+    display: inline-flex;
+    flex: none;
+    margin-left: 2px;
+}
+
+/* .navegacion__logo svg le pone 24 px a todo dibujo del logo: aquí se le devuelve su tamaño */
+.navegacion__logo .cuadrito svg {
+    display: block;
+    width: 30px;
+    height: 35px;
+    overflow: visible;
+}
+
+.cuadrito__pata {
+    fill: none;
+    stroke: #A07A2C;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.cuadrito__lienzo {
+    fill: #FFFBF4;
+    stroke: #8A6430;
+    stroke-width: 2;
+}
+
+/* cada pincelada se dibuja en su tramo de la página */
+.cuadrito__trazo {
+    fill: none;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--desde)) / var(--tramo), 1));
+    /* escondida hasta que le toca: si no, la punta redonda se ve como un puntico */
+    opacity: clamp(0, (var(--p) - var(--desde)) * 200, 1);
+    transition: stroke-dashoffset 160ms ease-out;
+}
+
+.cuadrito__trazo--1 {
+    --desde: 0;
+    --tramo: .2;
+    stroke: #C0C9EE;
+}
+
+.cuadrito__trazo--2 {
+    --desde: .2;
+    --tramo: .2;
+    stroke: #F2B8A0;
+}
+
+.cuadrito__trazo--3 {
+    --desde: .4;
+    --tramo: .15;
+    stroke: #A8C99A;
+}
+
+/* la huella: primero el contorno y, ya casi al final, el relleno */
+.cuadrito__huella > * {
+    fill: #2B2C4F;
+    fill-opacity: clamp(0, (var(--p) - .82) / .08, 1);
+    stroke: #2B2C4F;
+    stroke-width: 1.2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - clamp(0, (var(--p) - .55) / .27, 1));
+    stroke-opacity: clamp(0, (var(--p) - .55) * 200, 1);
+    transition: stroke-dashoffset 160ms ease-out, fill-opacity 200ms ease-out;
+}
+
+/* la estrellita sale cuando se llega al final */
+.cuadrito__estrella {
+    fill: #EFCB6E;
+    stroke: #A07A2C;
+    stroke-width: .6;
+    transform-box: fill-box;
+    transform-origin: center;
+    scale: clamp(0, (var(--p) - .95) / .05, 1);
+    transition: scale 300ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Celulares angostos: un poco más pequeño para que quepa al lado del nombre */
+@media (max-width: 359px) {
+    .navegacion__logo .cuadrito svg {
+        width: 24px;
+        height: 28px;
+    }
+}
