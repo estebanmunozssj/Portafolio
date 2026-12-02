@@ -592,6 +592,9 @@ main section h2 {
   .caso > :not(.marco) { margin: 0; }
   .caso .tipo { margin-top: .5rem; }
   .acciones-caso { align-self: start; }
+  /* la regla de arriba quita los márgenes: el reel y la lista necesitan aire antes de lo siguiente */
+  .caso > .hechos { margin-bottom: 1.5rem; }
+  .caso > .caso-reel { margin-bottom: 2rem; }
 }
 
 /* 6. Pie de página */
