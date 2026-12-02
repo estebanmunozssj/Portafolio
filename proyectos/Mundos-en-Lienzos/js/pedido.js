@@ -19,6 +19,7 @@
     const foto = zona.querySelector(".caballete__foto");
     const nombre = zona.querySelector(".caballete__nombre");
     const precio = zona.querySelector(".caballete__precio b");
+    const precioDesde = zona.querySelector(".caballete__precio small");
     const fecha = zona.querySelector(".caballete__fecha");
     const burbuja = zona.querySelector(".pedido__burbuja");
     const boton = zona.querySelector(".pedido__boton");
@@ -65,6 +66,14 @@
         familia: "de mi familia",
         lugar: "de una casa o lugar especial"
     };
+    // "Otra cosa" (diseño libre): se nombra solo la pieza, sin "retrato"
+    const PIEZA = {
+        lienzo: "un lienzo",
+        retablo: "un retablo en madera",
+        maceta: "una maceta de barro",
+        funda: "una funda de celular",
+        adorno: "un adorno de Navidad"
+    };
     const CUANDO = {
         // [lo que dice el mensaje, la etiqueta del caballete, su icono de img/iconos.svg]
         navidad: ["Es para Navidad 🎄", "Para Navidad", "arbol"],
@@ -73,8 +82,8 @@
         sinafan: ["", "", ""]
     };
     const FOTOS = {
-        lienzo: { mascota: "lienzo-ares", persona: "persona-por-siempre", familia: "persona-familia", lugar: "lugar-paisaje-cafetero" },
-        retablo: { mascota: "retablo-perrito-blanco", persona: "persona-por-siempre", familia: "persona-familia", lugar: "lugar-piamonte" },
+        lienzo: { mascota: "lienzo-ares", persona: "persona-por-siempre", familia: "persona-familia", lugar: "lugar-paisaje-cafetero", otro: "otro-florero" },
+        retablo: { mascota: "retablo-perrito-blanco", persona: "persona-por-siempre", familia: "persona-familia", lugar: "lugar-piamonte", otro: "retablo-loro-azul" },
         maceta: "maceta-perro-negro",
         funda: "funda-whanda",
         adorno: "adorno-vino"
@@ -101,9 +110,16 @@
         const conTamano = Boolean(TAMANOS[en]);
         grupoTam.hidden = !conTamano;
 
+        // Se cotiza con Dahiana: otro tamaño, otra cosa (diseño libre) o una funda
+        // que no es de una mascota (con más detalle sube el precio)
+        const otroTamano = conTamano && tam === "otro";
+        const seCotiza = otroTamano || que === "otro" || (en === "funda" && que !== "mascota");
+
         let detalleTam = "";
-        let total;
-        if (conTamano) {
+        let total = 0;
+        if (otroTamano) {
+            detalleTam = " de otro tamaño (te digo la medida)";
+        } else if (conTamano) {
             detalleTam = " " + TAMANOS[en][tam][0];
             total = TAMANOS[en][tam][1];
         } else {
@@ -113,7 +129,7 @@
         // el cuadro del caballete
         pieza.dataset.forma = en;
         pieza.classList.toggle("con-foto-usuario", Boolean(fotoUsuario));
-        pieza.dataset.tam = conTamano ? tam : "mediano";
+        pieza.dataset.tam = conTamano && !otroTamano ? tam : "mediano";
         const nombreFoto = fotoUsuario ? "usuario" : (typeof FOTOS[en] === "string" ? FOTOS[en] : FOTOS[en][que]);
         if (nombreFoto !== fotoActual) {
             fotoActual = nombreFoto;
@@ -125,20 +141,23 @@
         }
         nombre.hidden = !texto;
         nombre.textContent = texto;
-        precio.textContent = pesos(total);
+        precioDesde.hidden = seCotiza;
+        precio.textContent = seCotiza ? "Se cotiza" : pesos(total);
         fecha.querySelector("[data-fecha-texto]").textContent = CUANDO[cuando][1];
         if (CUANDO[cuando][2]) fecha.querySelector("[data-fecha-icono]").setAttribute("href", "img/iconos.svg#i-" + CUANDO[cuando][2]);
         fecha.hidden = !CUANDO[cuando][1];
 
         // el mensaje
-        let mensaje = "Hola Dahiana 👋 Vengo de la página web. Quiero " + MATERIAL[en] + detalleTam + " " + QUE[que];
+        let mensaje = "Hola Dahiana 👋 Vengo de la página web. Quiero ";
+        mensaje += que === "otro" ? PIEZA[en] + detalleTam + " con un diseño libre" : MATERIAL[en] + detalleTam + " " + QUE[que];
         if (texto) mensaje += ' con el nombre "' + texto + '"';
         mensaje += ".";
         // "un adorno de Navidad… Es para Navidad" sobra: no se repite
         if (CUANDO[cuando][0] && !(en === "adorno" && cuando === "navidad")) {
             mensaje += " " + CUANDO[cuando][0] + ".";
         }
-        mensaje += " Te mando la foto.";
+        mensaje += que === "otro" ? " Te cuento la idea." : " Te mando la foto.";
+        if (seCotiza) mensaje += " ¿Cuánto me sale?";
 
         burbuja.textContent = mensaje;
         boton.href = "https://wa.me/573157349489?text=" + encodeURIComponent(mensaje);
