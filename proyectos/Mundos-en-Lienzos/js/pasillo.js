@@ -60,7 +60,9 @@ const htmlCartela = (o, i, total, opciones = {}) => {
   const tam = o.tamaño && !(o.tipo || "").toLowerCase().includes(o.tamaño.toLowerCase()) ? ` ${o.tamaño.toLowerCase()}` : "";
   // la medida va entre paréntesis: "El tamaño lo eliges" pasa a minúscula; "23 × 30 cm" queda igual
   const medida = o.medida.charAt(0).toLowerCase() + o.medida.slice(1);
-  const msj = opciones.mensaje ?? `Hola Dahiana 👋 Vengo de la página web. Quiero ${o.tipo}${tam} (${medida}) como ${o.como}.`;
+  // los precios de la página son base: el mensaje siempre pide la cotización y dice cuál vio
+  const etiqueta = (opciones.etiquetaPrecio ?? o.etiquetaPrecio ?? "Precio base").toLowerCase();
+  const msj = opciones.mensaje ?? `Hola Dahiana 👋 Vengo de la página web. Quiero cotizar ${o.tipo}${tam} como ${o.como} (${medida}, ${etiqueta} ${o.precio}).`;
   return `<div class="cartela__cabeza"><span class="cartela__num">${num}</span>${o.tamaño ? `<span class="cartela__tam">${o.tamaño}</span>` : ""}</div>
    <p class="cartela__titulo">${o.titulo}</p>
    <p class="cartela__autora">${opciones.autora ?? "Dahiana Ortega · Yotoco"}</p>
@@ -101,7 +103,7 @@ const htmlCartela = (o, i, total, opciones = {}) => {
   });
   // fichas y lista para lectores de pantalla
   fichas.innerHTML = ITEMS.map((o, i) => o.reservado
-    ? `<div class="cartela">${htmlCartela({ titulo: "Tu retrato", tecnica: "Lienzo o retablo, el tamaño lo eliges", medida: "Me mandas la foto", precio: "$55.000" }, i, 0, { num: "Próxima obra", autora: "Pintado a mano por Dahiana Ortega", etiquetaPrecio: "Desde", boton: "Mandar mi foto", mensaje: "Hola Dahiana 👋 Vengo de la página web. Quiero mi retrato. Te mando la foto" })}</div>`
+    ? `<div class="cartela">${htmlCartela({ titulo: "Tu retrato", tecnica: "Lienzo o retablo, el tamaño lo eliges", medida: "Me mandas la foto", precio: "$55.000" }, i, 0, { num: "Próxima obra", autora: "Pintado a mano por Dahiana Ortega", etiquetaPrecio: "Desde", boton: "Mandar mi foto", mensaje: "Hola Dahiana 👋 Vengo de la página web. Quiero cotizar mi retrato. Te mando la foto" })}</div>`
     : `<div class="cartela">${htmlCartela(o, i, OBRAS.length)}</div>`).join("");
   document.getElementById("lista-obras").innerHTML = OBRAS.map((o) => `<li>${o.titulo}: ${o.alt}. ${o.tecnica}. ${o.precio}.</li>`).join("");
   pasos.innerHTML = ITEMS.map(() => "<i></i>").join("");

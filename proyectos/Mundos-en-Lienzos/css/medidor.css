@@ -696,9 +696,13 @@ main > #precios {
 
 /* Celular */
 @media (max-width: 639px) {
+    /* alto fijo según el ancho de la pantalla (la escena va de borde a borde):
+       Safari (iPhone e Instagram) ignora el aspect-ratio en un contenedor que
+       mide su ancho (container-type) y la escena quedaba con alto 0 */
     .medidor__escena {
         --cm: 1.25cqi;
         min-height: 0;
+        height: 120vw;
         aspect-ratio: 1 / 1.2;
         margin-inline: calc(-1 * var(--margen));
         border-radius: 0;
@@ -742,4 +746,18 @@ main > #precios {
 
 .medidor__separas b {
     color: var(--tinta);
+}
+
+/* iPhone con iOS 15 o anterior: no entiende "cqi" y sin ella la cómoda, la
+   mata y el cuadro quedaban de tamaño 0. Se mide con el ancho de la pantalla. */
+@supports not (width: 1cqi) {
+    .medidor__escena {
+        --cm: min(1vw, 6.2px);
+    }
+
+    @media (max-width: 639px) {
+        .medidor__escena {
+            --cm: 1.25vw;
+        }
+    }
 }

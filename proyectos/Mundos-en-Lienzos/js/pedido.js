@@ -148,16 +148,18 @@
         fecha.hidden = !CUANDO[cuando][1];
 
         // el mensaje
-        let mensaje = "Hola Dahiana 👋 Vengo de la página web. Quiero ";
+        // Los precios son base (cambian según el detalle): el mensaje siempre pide
+        // la cotización y, si hay precio, dice cuál vio para que Dahiana sepa de dónde parte
+        let mensaje = "Hola Dahiana 👋 Vengo de la página web. Quiero cotizar ";
         mensaje += que === "otro" ? PIEZA[en] + detalleTam + " con un diseño libre" : MATERIAL[en] + detalleTam + " " + QUE[que];
         if (texto) mensaje += ' con el nombre "' + texto + '"';
+        if (!seCotiza) mensaje += " (precio base " + pesos(total) + ")";
         mensaje += ".";
         // "un adorno de Navidad… Es para Navidad" sobra: no se repite
         if (CUANDO[cuando][0] && !(en === "adorno" && cuando === "navidad")) {
             mensaje += " " + CUANDO[cuando][0] + ".";
         }
         mensaje += que === "otro" ? " Te cuento la idea." : " Te mando la foto.";
-        if (seCotiza) mensaje += " ¿Cuánto me sale?";
 
         burbuja.textContent = mensaje;
         boton.href = "https://wa.me/573157349489?text=" + encodeURIComponent(mensaje);
