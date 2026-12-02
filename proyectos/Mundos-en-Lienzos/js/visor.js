@@ -4,7 +4,7 @@
    MUNDOS EN LIENZOS - El visor de la galería
    Al tocar una foto del muro se abre grande, con su descripción.
    Se pasa a la anterior o la siguiente con las flechas, el teclado o
-   deslizando el dedo, y "Pedir uno así" abre WhatsApp con ese tipo.
+   deslizando el dedo, y "Cotizar uno así" abre WhatsApp con ese tipo.
    Solo recorre las fotos del grupo que se está viendo (sin las copias del carrusel).
    ========================================================= */
 

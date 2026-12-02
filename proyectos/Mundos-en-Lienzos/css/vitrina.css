@@ -305,6 +305,11 @@ main > #macetas-fundas {
     font-variant-numeric: tabular-nums;
 }
 
+/* "Otro tamaño o diseño diferente": a todo el ancho, debajo de los tamaños */
+.opcion--cotizo {
+    grid-column: 1 / -1;
+}
+
 .opcion:has(input:checked) {
     border-color: var(--tinta);
     background: color-mix(in oklab, var(--lavanda) 30%, var(--fondo));

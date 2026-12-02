@@ -71,7 +71,7 @@ const htmlCartela = (o, i, total, opciones = {}) => {
      <p class="cartela__valor${(opciones.etiquetaPrecio ?? o.etiquetaPrecio) === "Desde" ? " cartela__valor--desde" : ""}"><span>${opciones.etiquetaPrecio ?? o.etiquetaPrecio ?? "Precio base"}</span><strong>${o.precio}</strong></p>
      <a class="cartela__boton" href="${WA}${encodeURIComponent(msj)}">
        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 0 0-5.6 9.8L1.5 14.5l3.3-.9A6.5 6.5 0 1 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-       ${opciones.boton ?? "Quiero uno así"}</a>
+       ${opciones.boton ?? "Cotizar uno así"}</a>
    </div>`;
 };
 
@@ -103,7 +103,7 @@ const htmlCartela = (o, i, total, opciones = {}) => {
   });
   // fichas y lista para lectores de pantalla
   fichas.innerHTML = ITEMS.map((o, i) => o.reservado
-    ? `<div class="cartela">${htmlCartela({ titulo: "Tu retrato", tecnica: "Lienzo o retablo, el tamaño lo eliges", medida: "Me mandas la foto", precio: "$55.000" }, i, 0, { num: "Próxima obra", autora: "Pintado a mano por Dahiana Ortega", etiquetaPrecio: "Desde", boton: "Mandar mi foto", mensaje: "Hola Dahiana 👋 Vengo de la página web. Quiero cotizar mi retrato. Te mando la foto" })}</div>`
+    ? `<div class="cartela">${htmlCartela({ titulo: "Tu retrato", tecnica: "Lienzo o retablo, el tamaño lo eliges", medida: "Me mandas la foto", precio: "$55.000" }, i, 0, { num: "Próxima obra", autora: "Pintado a mano por Dahiana Ortega", etiquetaPrecio: "Desde", boton: "Cotizar mi retrato", mensaje: "Hola Dahiana 👋 Vengo de la página web. Quiero cotizar mi retrato. Te mando la foto" })}</div>`
     : `<div class="cartela">${htmlCartela(o, i, OBRAS.length)}</div>`).join("");
   document.getElementById("lista-obras").innerHTML = OBRAS.map((o) => `<li>${o.titulo}: ${o.alt}. ${o.tecnica}. ${o.precio}.</li>`).join("");
   pasos.innerHTML = ITEMS.map(() => "<i></i>").join("");
