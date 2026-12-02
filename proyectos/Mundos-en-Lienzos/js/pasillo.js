@@ -43,11 +43,6 @@ for (let i = OBRAS.length - 1; i > 1; i--) {
   [OBRAS[i], OBRAS[j]] = [OBRAS[j], OBRAS[i]];
 }
 
-const htmlObra = (o, extra = "") =>
-  `<figure class="obra${o.redonda ? " obra--redonda" : ""} ${extra}" data-id="${o.id}">
-     <div class="obra__marco"><img src="${o.img}" alt="${o.alt}" width="${o.w}" height="${o.h}" decoding="async"></div>
-   </figure>`;
-
 // la escala: el tamaño del cuadro dibujado al lado de los otros tamaños (1 cm = 1 px)
 const escala = (o) => o.cm
   ? `<span class="escala" aria-hidden="true"><i class="${o.redonda ? "redonda" : ""}" style="width:${o.cm[0]}px;height:${o.cm[1]}px"></i></span>`
@@ -286,8 +281,7 @@ const htmlCartela = (o, i, total, opciones = {}) => {
       const [lx, yTecho] = proy(o.lado * HW * .82, techo, dC);   // el foco cuelga del riel del techo
       const [, ySuelo] = proy(xC, suelo, dC);
       const [pxW, pyW] = proy(o.lado * HW, 0, dC);                 // punto de la pared a la altura de la obra
-      const [b1x, b1y] = proy(xBis, -o.ph / 2, o.d), [b2x, b2y] = proy(xLejos, -o.ph / 2, dLejos);
-      const [, t1] = proy(xBis, techo, o.d), [, t2] = proy(xLejos, techo, dLejos);
+      const [b1x] = proy(xBis, -o.ph / 2, o.d), [b2x] = proy(xLejos, -o.ph / 2, dLejos);
       const ancho = Math.max(Math.abs(b1x - b2x), 6), alto = o.ph * sc;
       const L = o.luz;
       ctx.save();

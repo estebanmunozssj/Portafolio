@@ -31,16 +31,20 @@
     /* ---------- Copias para que la vuelta no se note ---------- */
     // Se repite la fila hasta que sea más ancha que la pantalla, y después una vez más.
     // Así siempre hay fotos a la derecha mientras se mueve.
+    // Las copias se preparan dentro de un <template> (ahí no se descarga nada) y se
+    // pegan como texto: con cloneNode el navegador bajaba de una vez todas las fotos
+    // copiadas, sin esperar a que se vieran, y la página cargaba unos 3 MB de más.
+    const plantilla = document.createElement('template');
+    plantilla.innerHTML = originales.map((item) => item.outerHTML).join('');
+    [...plantilla.content.children].forEach((clon) => {
+      clon.dataset.clon = '';
+      clon.setAttribute('aria-hidden', 'true');
+      if (clon.matches('a')) clon.tabIndex = -1;
+      clon.querySelectorAll('video').forEach((video) => video.removeAttribute('data-video'));
+    });
+    const copiaHTML = plantilla.innerHTML;
     function copiar() {
-      const copia = originales.map((item) => {
-        const clon = item.cloneNode(true);
-        clon.dataset.clon = '';
-        clon.setAttribute('aria-hidden', 'true');
-        if (clon.matches('a')) clon.tabIndex = -1;
-        clon.querySelectorAll('video').forEach((video) => video.removeAttribute('data-video'));
-        return clon;
-      });
-      fila.append(...copia);
+      fila.insertAdjacentHTML('beforeend', copiaHTML);
     }
 
     // Ancho aproximado de una vuelta, con la altura de la fila y la forma de cada foto

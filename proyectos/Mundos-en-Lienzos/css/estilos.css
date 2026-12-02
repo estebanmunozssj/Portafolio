@@ -158,8 +158,6 @@ html[data-radio] .panel {
     }
 }
 
-/* Celular */
-
 :root {
     /* Colores */
     --fondo-local: var(--fondo);
@@ -469,8 +467,6 @@ html {
 /* ===== TEXTOS ===== */
 /* Títulos, párrafos y los tamaños de letra que se repiten. */
 
-/* Celular */
-
 h1,
 h2,
 h3,
@@ -678,16 +674,6 @@ main > :is(section, .seccion) > .envoltura.rejilla {
     align-content: start;
 }
 
-.grupo {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-}
-
-/* Computador */
-
-/* Celular */
-
 /* Computador */
 @media (min-width: 1024px) {
 
@@ -796,8 +782,6 @@ html[data-botones="pildora"] .boton--principal::after{
 .boton:active {
     transform: translateY(1px) scale(.985);
 }
-
-/* Celular */
 
 .enlace {
     display: inline-flex;
@@ -950,34 +934,6 @@ html:not([data-movimiento="apagado"]) .enlace:focus-visible {
     }
 }
 
-/* ===== LISTAS DE DOS COLUMNAS ===== */
-/* Nombre a la izquierda y valor a la derecha (otros precios, consejos de la
-   foto). */
-
-.filas {
-    border-top: 0;
-}
-
-.filas > li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--esp-1) var(--esp-5);
-    padding-block: var(--esp-4);
-    border-bottom: 1px solid var(--linea);
-}
-
-.filas > li:first-child {
-    padding-top: 0;
-}
-
-/* Celular pequeño */
-
-.filas > li > p {
-    grid-column: 1;
-    color: var(--tinta-local);
-    max-width: 56ch;
-}
-
 /* ===== MENÚ DE ARRIBA ===== */
 /* En el celular se abre con el botón de las rayitas; en el computador,
    "Productos" abre su menú. */
@@ -1116,17 +1072,6 @@ html:not([data-movimiento="apagado"]) .enlace:focus-visible {
     height: 12px;
     opacity: .6;
     transition: transform var(--duracion) var(--curva);
-}
-
-.navegacion__enlace[aria-current="page"]::after {
-    content: "";
-    position: absolute;
-    left: var(--esp-3);
-    right: var(--esp-3);
-    bottom: -2px;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
 }
 
 .navegacion__expandir {
@@ -1290,13 +1235,6 @@ html:not([data-movimiento="apagado"]) .enlace:focus-visible {
         padding: 0;
         font-size: 20px;
         background: none;
-    }
-
-    .navegacion.esta-abierto .navegacion__enlace[aria-current="page"]::after {
-        left: 0;
-        right: auto;
-        width: 24px;
-        bottom: 10px;
     }
 
     .navegacion.esta-abierto .navegacion__enlace::before {
@@ -1681,40 +1619,6 @@ main > .portada {
     }
 }
 
-/* Si la persona pidió menos movimiento */
-@media screen and (prefers-reduced-motion: no-preference) {
-    html.mov-entrada:not(.mov-entrada-lista)
-        .portada[data-entrada]:not( .esta-entrando, .ya-entro)
-        :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)):not( .portada__imagen, :has([data-entrada-media], .portada__fondo, .portada__imagen, .portada__escenario, .portada__arte, .portada__ventana, .portada-visual, .dis-collage)) {
-        opacity: 0;
-    }
-
-    html.mov-entrada.mov-entrada-lista:not([data-movimiento="apagado"])
-        .portada[data-entrada]:not( .esta-entrando, .ya-entro)
-        :is(h1, h1 ~ *, :has(> h1) ~ *, :has(~ h1)) {
-        transition: opacity 400ms var(--mov-curva);
-    }
-
-    html.mov-entrada:not([data-movimiento="apagado"])
-        .portada[data-entrada]:not( .esta-quieto)
-        :is( .portada__imagen:is(img, picture, video), .portada__imagen > :is(img, picture, video, .marco__img)) {
-        transition:
-            scale 1100ms var(--mov-curva-entrada),
-            clip-path 1100ms var(--mov-curva-entrada);
-    }
-
-    html.mov-entrada:not(.mov-entrada-lista)
-        .portada[data-entrada]:not( .esta-entrando, .ya-entro)
-        :is( .portada__imagen:is(img, picture, video), .portada__imagen > :is(img, picture, video, .marco__img)) {
-        scale: 1.05;
-    }
-
-    html.mov-entrada:not([data-movimiento="apagado"])
-        .portada[data-entrada]:not( .ya-entro) {
-        overflow: clip;
-    }
-}
-
 .portada {
     position: relative;
     isolation: isolate;
@@ -1727,56 +1631,8 @@ main > .portada {
     text-wrap: balance;
 }
 
-/* Celular y tablet */
-
-/* Celular y tablet */
-
-/* Celular */
-
-/* Tablet y computador */
-
-/* ===== CARRUSEL DE FOTOS ===== */
-/* Las fotos de la portada se cruzan; los puntos y la pausa van encima. */
-
-/* Si la persona pidió menos movimiento */
-
-/* Celular */
-
-/* Tablet y computador */
-
 /* ===== PRODUCTOS ===== */
-/* Los cuadros con foto: lienzos, macetas, fundas y adornos. */
-
-/* Celular */
-@media (max-width: 639px) {
-    .rejilla > .cuadro:is(.ocupa-3, .ocupa-4) {
-        grid-column: auto / span 6;
-    }
-
-    .rejilla
-        > .cuadro:is(.ocupa-3, .ocupa-4):nth-child(odd of .cuadro):nth-last-child(1 of .cuadro) {
-        grid-column: 1 / -1;
-    }
-}
-
-/* Tablet */
-@media (min-width: 640px) and (max-width: 1023px) {
-    .rejilla > .cuadro:is(.ocupa-3, .ocupa-4, .ocupa-6) {
-        grid-column: auto / span 6;
-    }
-
-    .rejilla
-        > .cuadro:is(.ocupa-3, .ocupa-4, .ocupa-6):nth-child(odd of .cuadro):nth-last-child(1 of .cuadro) {
-        grid-column: 1 / -1;
-    }
-}
-
-.cuadro {
-    display: grid;
-    gap: var(--esp-4);
-    align-content: start;
-    color: inherit;
-}
+/* Las fotos de la galería (cuadro__imagen). */
 
 .cuadro__imagen {
     position: relative;
@@ -1791,18 +1647,6 @@ main > .portada {
     height: 100%;
     object-fit: cover;
     transition: transform 600ms var(--curva);
-}
-
-/* Solo con mouse (en el celular no hay "pasar por encima") */
-@media (hover: hover) and (pointer: fine) {
-    a.cuadro:hover .cuadro__imagen > img {
-        transform: scale(1.03);
-    }
-}
-
-.cuadro > p {
-    color: var(--tinta-local);
-    max-width: 52ch;
 }
 
 html:not([data-movimiento="apagado"]) :is(.marco__img, .cuadro__imagen > img) {
@@ -1830,11 +1674,6 @@ html:not([data-movimiento="apagado"]) :is(.marco__img, .cuadro__imagen > img) {
     }
 }
 
-.cuadro h3 {
-    font-stretch: 100%;
-    font-variation-settings: normal;
-}
-
 /* ===== TRABAJOS ENTREGADOS ===== */
 /* El fondo de la sección; la galería está en css/galeria.css. */
 
@@ -1847,32 +1686,6 @@ html:not([data-movimiento="apagado"]) :is(.marco__img, .cuadro__imagen > img) {
 
 :not(.tarjeta) > .panel {
     border-radius: var(--p-radio, var(--radio-md));
-}
-
-.marco {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--superficie-local);
-    border-radius: var(--radio-lg);
-    border: 1px solid var(--linea);
-    padding: clamp(var(--esp-4), 4vw, var(--esp-7));
-}
-
-.marco::before {
-    content: "";
-    flex: none;
-    width: 0;
-    padding-top: var(--proporcion, 0px);
-}
-
-.marco > :not(canvas, .marco__img) {
-    position: relative;
-    max-width: 100%;
-    min-width: 0;
 }
 
 :is(.marco, .panel) > .marco__img {
@@ -2197,51 +2010,6 @@ main [data-momento="capitulos"][data-momento].esta-activo > .cap__rejilla {
     }
 }
 
-/* ===== PREGUNTAS ===== */
-
-.preguntas > :is(.preguntas__item, details) {
-    display: grid;
-    gap: var(--esp-2);
-    padding: var(--esp-5) 0;
-    border-bottom: 1px solid var(--linea);
-}
-
-.preguntas > :is(.preguntas__item, details):first-child {
-    padding-top: 0;
-}
-
-.preguntas :is(.preguntas__item > h3, summary) {
-    display: block;
-    font: 500 var(--txt-resumen)/1.4 var(--letra-texto);
-    letter-spacing: 0;
-    list-style: none;
-    cursor: text;
-}
-
-.preguntas summary {
-    pointer-events: none;
-}
-
-.preguntas summary::-webkit-details-marker {
-    display: none;
-}
-
-.preguntas details::details-content {
-    content-visibility: visible;
-}
-
-.preguntas :is(.preguntas__item, details) p {
-    color: var(--tinta-local);
-    max-width: 64ch;
-}
-
-/* Celular */
-@media (max-width: 639px) {
-    .preguntas > :is(.preguntas__item, details) {
-        padding: var(--esp-4) 0;
-    }
-}
-
 /* ===== LOGO Y LETRA DE PINCEL ===== */
 
 .logo-icono {
@@ -2360,10 +2128,6 @@ footer.despedida > .envoltura {
         color: var(--accion-local);
     }
 }
-
-/* Celular y tablet */
-
-/* Tablet */
 
 footer.despedida {
     border-top: 0;

@@ -32,7 +32,7 @@
 .pruebas__ver {
     padding: 4px 2px;
     font: 600 14px/1.2 var(--letra-texto);
-    color: var(--oro-oscuro);
+    color: #7A5C1E; /* oro más oscuro: el --oro-oscuro no se lee bien en letra pequeña */
 }
 
 /* Solo con mouse */

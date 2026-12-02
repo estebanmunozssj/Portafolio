@@ -65,6 +65,8 @@
 
   /* ---------- Ritmo general ---------- */
   // Cambie estos números para que todo sea más lento o más rápido
+  // Lo que espera su turno se esconde solo con opacity (no con visibility): así el lector de
+  // pantalla sigue encontrando los títulos y textos aunque la persona no haya bajado hasta ahí.
   const RITMO = {
     subir: 36,          // px que sube cada cosa al aparecer
     duracion: .9,       // segundos que tarda en aparecer
@@ -91,9 +93,9 @@
     if (fila) partes.push(...fila.querySelectorAll(':scope > .enlace'));
     partes.forEach((parte) => parte.classList.add('r-aparece'));
     gsap.fromTo(partes,
-      { autoAlpha: 0, '--r-y': '20px' },
+      { opacity: 0, '--r-y': '20px' },
       {
-        autoAlpha: 1, '--r-y': '0px',
+        opacity: 1, '--r-y': '0px',
         duration: .7, ease: 'power2.out',
         scrollTrigger: alLlegar({ trigger: titulo, start: 'top 92%' }),
       });
@@ -114,14 +116,14 @@
     '.pie2__columna', '.pie2__contacto > *',
   ].join(','));
   tarjetas.forEach((tarjeta) => tarjeta.classList.add('r-aparece'));
-  gsap.set(tarjetas, { autoAlpha: 0, '--r-y': RITMO.subir + 'px' });
+  gsap.set(tarjetas, { opacity: 0, '--r-y': RITMO.subir + 'px' });
   ScrollTrigger.batch(tarjetas, {
     start: 'top 90%',
     once: true,
     interval: .12,
     batchMax: 6,
     onEnter: (tanda) => gsap.to(tanda, {
-      autoAlpha: 1, '--r-y': '0px',
+      opacity: 1, '--r-y': '0px',
       duration: RITMO.duracion, stagger: RITMO.entre, ease: RITMO.curva, overwrite: true,
     }),
   });
@@ -162,9 +164,9 @@
     const fotos = todos('.artista__foto');
     fotos.forEach((foto) => foto.classList.add('r-pega'));
     gsap.fromTo(fotos,
-      { autoAlpha: 0, '--r-escala': 1.18, '--r-giro': (i) => (i % 2 ? 7 : -7) + 'deg' },
+      { opacity: 0, '--r-escala': 1.18, '--r-giro': (i) => (i % 2 ? 7 : -7) + 'deg' },
       {
-        autoAlpha: 1, '--r-escala': 1, '--r-giro': '0deg',
+        opacity: 1, '--r-escala': 1, '--r-giro': '0deg',
         duration: .8, stagger: .14, ease: 'back.out(1.6)',
         scrollTrigger: alLlegar({ trigger: collage, start: 'top 75%' }),
       });

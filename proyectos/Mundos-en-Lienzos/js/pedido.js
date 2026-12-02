@@ -271,7 +271,7 @@
                     subirTexto.textContent = "Probar con otra foto";
                     mostrarNota(NOTA, false);
                     actualizar();
-                } catch (error) {
+                } catch {
                     mostrarNota("No pude pintar esa foto. Prueba con otra.", true);
                     subirTexto.textContent = "Prueba con tu foto";
                 }

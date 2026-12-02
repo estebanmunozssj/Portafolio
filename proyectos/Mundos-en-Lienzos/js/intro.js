@@ -16,7 +16,7 @@
   let vista = false;
   try {
     vista = sessionStorage.getItem('intro-vista') === '1';
-  } catch (error) {
+  } catch {
     vista = false;
   }
 
@@ -35,7 +35,7 @@
   raiz.classList.add('con-intro');
   try {
     sessionStorage.setItem('intro-vista', '1');
-  } catch (error) {
+  } catch {
     // sin sessionStorage la entrada sale en cada visita, no pasa nada
   }
 

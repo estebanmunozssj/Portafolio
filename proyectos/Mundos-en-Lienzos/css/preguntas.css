@@ -86,7 +86,7 @@ main > #preguntas {
 .charla__burbuja strong {
     display: block;
     font-size: 13px;
-    color: var(--lila-3);
+    color: var(--lila-texto);
 }
 
 .charla__burbuja p {
@@ -329,12 +329,15 @@ main > #preguntas {
     display: none;
 }
 
+/* flex: none: en la fila que se desliza (celular) Safari encogía la píldora y el
+   número se salía por la derecha */
 .preguntas-filtro {
+    flex: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     height: 40px;
-    padding: 0 14px;
+    padding: 0 9px 0 14px;
     border: 0;
     border-radius: 999px;
     background: #fff;
@@ -347,6 +350,7 @@ main > #preguntas {
 }
 
 .preguntas-filtro span {
+    flex: none;
     display: grid;
     place-items: center;
     min-width: 22px;
