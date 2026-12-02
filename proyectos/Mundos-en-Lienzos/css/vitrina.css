@@ -293,6 +293,13 @@ main > #macetas-fundas {
     font: 600 15px/1.2 var(--letra-serif);
 }
 
+/* la medida de la maceta, más pequeña al lado del nombre */
+.opcion__nombre small {
+    font: 500 12px/1 var(--letra-texto);
+    opacity: .7;
+    white-space: nowrap;
+}
+
 .opcion__precio {
     font: 600 14px/1.2 var(--letra-texto);
     font-variant-numeric: tabular-nums;

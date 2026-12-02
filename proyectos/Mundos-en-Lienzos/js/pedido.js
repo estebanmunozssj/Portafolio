@@ -46,9 +46,9 @@
             grande: ["grande (35 × 40 cm)", 120000]
         },
         maceta: {
-            pequeno: ["pequeña", 67000],
-            mediano: ["mediana", 80000],
-            grande: ["grande", 92000]
+            pequeno: ["pequeña (12 cm)", 67000],
+            mediano: ["mediana (17 cm)", 80000],
+            grande: ["grande (20 cm)", 92000]
         }
     };
     const SIN_TAMANO = { funda: 80000, adorno: 25000 };
@@ -83,7 +83,7 @@
     };
     const FOTOS = {
         lienzo: { mascota: "lienzo-ares", persona: "persona-por-siempre", familia: "persona-familia", lugar: "lugar-paisaje-cafetero", otro: "otro-florero" },
-        retablo: { mascota: "retablo-perrito-blanco", persona: "persona-por-siempre", familia: "persona-familia", lugar: "lugar-piamonte", otro: "retablo-loro-azul" },
+        retablo: { mascota: "retablo-pandebono", persona: "persona-por-siempre", familia: "persona-familia", lugar: "lugar-piamonte", otro: "retablo-loro-azul" },
         maceta: "maceta-perro-negro",
         funda: "funda-whanda",
         adorno: "adorno-vino"

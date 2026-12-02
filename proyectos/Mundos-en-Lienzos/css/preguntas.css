@@ -232,6 +232,11 @@ main > #preguntas {
     gap: var(--esp-2);
 }
 
+/* la tercera tabla (macetas) ocupa todo el ancho para no quedar sola a media fila */
+.respuesta__tallas > div:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
 .respuesta__tallas > div {
     display: grid;
     gap: 6px;
