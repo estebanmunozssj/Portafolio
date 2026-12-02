@@ -131,7 +131,7 @@
         fecha.hidden = !CUANDO[cuando][1];
 
         // el mensaje
-        let mensaje = "Hola Dahiana 👋 Quiero " + MATERIAL[en] + detalleTam + " " + QUE[que];
+        let mensaje = "Hola Dahiana 👋 Vengo de la página web. Quiero " + MATERIAL[en] + detalleTam + " " + QUE[que];
         if (texto) mensaje += ' con el nombre "' + texto + '"';
         mensaje += ".";
         // "un adorno de Navidad… Es para Navidad" sobra: no se repite
