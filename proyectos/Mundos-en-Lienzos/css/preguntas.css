@@ -264,6 +264,16 @@ main > #preguntas {
     white-space: nowrap;
 }
 
+/* última fila: cualquier otra medida se cotiza */
+.respuesta__tallas .respuesta__otra {
+    padding-top: 6px;
+    border-top: 1px dashed color-mix(in oklab, var(--tinta) 18%, transparent);
+}
+
+.respuesta__tallas .respuesta__otra b {
+    color: #7A5C1E; /* oro oscuro, se lee en letra pequeña */
+}
+
 /* línea de tiempo */
 .respuesta__tiempo {
     display: grid;
