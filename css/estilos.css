@@ -494,6 +494,76 @@ main section h2 {
 }
 .caso-reel p { margin: 0; color: var(--suave); font-size: .95rem; }
 .caso-reel strong { color: var(--texto); font-weight: 500; }
+/* Varios clientes: aire entre una tarjeta y la otra */
+.caso + .caso { margin-top: 2rem; }
+
+/* Reseña del cliente dentro del caso: tarjeta dorada (el color de Mundos en Lienzos) para que
+   se distinga del lima de los datos, con estrellas, comilla grande de fondo y la firma con el logo */
+.resena {
+  --dorado: #EFCB6E;
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid rgba(239, 203, 110, .32);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(239, 203, 110, .1), transparent 60%),
+    var(--fondo);
+  box-shadow: 0 0 32px -18px rgba(239, 203, 110, .6);
+}
+/* Comilla decorativa grande detrás del texto */
+.resena::before {
+  content: "“";
+  position: absolute;
+  top: -.9rem;
+  right: .6rem;
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  font-size: 8rem;
+  line-height: 1;
+  color: var(--dorado);
+  opacity: .14;
+  pointer-events: none;
+}
+.resena-arriba { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin-bottom: .75rem; }
+.estrellas { color: var(--dorado); letter-spacing: .12em; font-size: 1rem; text-shadow: 0 0 10px rgba(239, 203, 110, .45); }
+.resena-fuente {
+  padding: .15rem .55rem;
+  border: 1px solid rgba(239, 203, 110, .3);
+  border-radius: 999px;
+  font-size: .72rem;
+  letter-spacing: .02em;
+  color: var(--suave);
+}
+.resena blockquote { position: relative; margin: 0; }
+.resena blockquote p {
+  margin: 0;
+  color: var(--texto);
+  font-size: 1.08rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.resena figcaption {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-top: 1rem;
+  padding-top: .9rem;
+  border-top: 1px solid rgba(239, 203, 110, .18);
+  font-size: .82rem;
+  color: var(--suave);
+}
+.resena figcaption img {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--dorado);
+  object-fit: cover;
+}
+.resena figcaption strong { display: block; color: var(--texto); font-weight: 600; font-size: .95rem; }
+
 .hechos li { position: relative; padding: .3rem 0 .3rem 1.5rem; }
 .hechos li::before { content: "✓"; position: absolute; left: 0; color: var(--cian); }
 
@@ -595,6 +665,10 @@ main section h2 {
   /* la regla de arriba quita los márgenes: el reel y la lista necesitan aire antes de lo siguiente */
   .caso > .hechos { margin-bottom: 1.5rem; }
   .caso > .caso-reel { margin-bottom: 2rem; }
+  .caso > .resena { margin-bottom: 1.5rem; }
+  /* Caso con reseña: la reseña llena el espacio bajo la foto en vez de alargar la columna de texto */
+  .caso--resena .marco { grid-row: 1 / span 4; }
+  .caso--resena > .resena { grid-column: 1; grid-row: 5 / span 3; align-self: start; margin-top: 1.25rem; }
 }
 
 /* 6. Pie de página */

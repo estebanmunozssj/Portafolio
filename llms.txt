@@ -22,6 +22,7 @@ Datos clave (actualizados el 26 de noviembre de 2026):
 ## Trabajos
 
 - [S. B. Privé](https://sbprive.com/): perfumería de Cali, cliente real. Catálogo de 178 perfumes de 56 marcas con filtros, página por perfume y lista de pedido que llega armada en un solo mensaje de WhatsApp. También tiene reels y un carrusel hechos por Esteban DEV.
+- [Mundos en Lienzos](https://mundosenlienzos.online/): artista de Yotoco que pinta a mano mascotas, familias y lugares, cliente real. Página tipo exposición con galería de 57 trabajos por tipo, simulador de tamaños con precio y cotización por WhatsApp. También tiene reels hechos por Esteban DEV.
 - [Piamonte Café](https://estebandev.online/proyectos/Piamonte-Cafe/): café de Yotoco, cliente real, en construcción.
 
 ## Redes
