@@ -25,7 +25,7 @@ const OBRAS = [
     alt: "Retrato pintado a mano de un hombre con gorra negra y amarilla abrazando a un niño pequeño, los dos sonriendo, sobre fondo verde", como: "el del abrazo", tipo: "un retrato familiar" },
   { id: "linda", titulo: "Linda", img: "img/pasillo/linda.avif", w: 826, h: 1100, tecnica: "Pintura a mano sobre lienzo", ...T.mediano,
     alt: "Retrato de Linda, una gata carey de ojos verdes sobre fondo verde oliva", como: "el de Linda", tipo: "un lienzo" },
-  { id: "loro", titulo: "El loro", img: "img/pasillo/loro-retablo.avif", w: 1100, h: 1100, redonda: true, tecnica: "Madera con terminado en resina", ...T.redondo,
+  { id: "loro", titulo: "El loro", img: "img/pasillo/loro-retablo.avif", w: 1100, h: 1100, redonda: true, tecnica: "Madera con terminado en resina", ...T.redondo, precio: "$75.000",
     alt: "Retablo redondo de madera con un loro verde de frente amarilla, terminado en resina", como: "el del loro", tipo: "un retablo redondo" },
   { id: "sammy", titulo: "Sammy", img: "img/pasillo/sammy.avif", w: 1078, h: 1100, tecnica: "Pintura a mano sobre lienzo", ...T.grande,
     alt: "Retrato de Sammy, un perro blanco asomado entre hojas verdes", como: "el de Sammy", tipo: "un lienzo" },
