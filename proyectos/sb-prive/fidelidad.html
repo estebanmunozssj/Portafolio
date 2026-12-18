@@ -37,6 +37,10 @@
         <script src="js/fidelidad.js" defer></script>
         <link rel="icon" href="img/logo/icono-32.png" sizes="32x32" type="image/png">
         <link rel="apple-touch-icon" href="img/logo/icono-180.png">
+        <!-- Guardada en la pantalla de inicio del iPhone: se llama "Club Privé" y abre sin la barra de Safari -->
+        <meta name="apple-mobile-web-app-title" content="Club Privé">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     </head>
 
     <body>
@@ -68,6 +72,12 @@
                 <rect x="3.5" y="8.5" width="17" height="4.5" rx="1"/>
                 <path d="M5 13v7.5h14V13M12 8.5v12"/>
                 <path d="M12 8.5C10 4 6.2 4.6 7.4 7.5M12 8.5c2-4.5 5.8-3.9 4.6-1"/>
+            </symbol>
+            <!-- El ícono de Compartir de iPhone (cuadro con flecha hacia arriba), para la ayuda de "Agregar a inicio" -->
+            <symbol id="i-compartir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/>
+                <path d="M8 7l4-4 4 4"/>
+                <path d="M8.5 10H6.5a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5h-2"/>
             </symbol>
             <symbol id="i-actualizar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/>
@@ -234,6 +244,12 @@
                         <img src="img/wallet/agregar-a-billetera-google.svg" alt="Agregar a la Billetera de Google" width="378" height="50">
                     </a>
                     <p class="club__wallet-nota" id="wallet-nota" hidden></p>
+                    <!-- En iPhone no hay Google Wallet: se ofrece guardar la página en la pantalla de inicio (js/fidelidad.js) -->
+                    <div class="club__iphone" id="ayuda-iphone" hidden>
+                        <p class="club__iphone-titulo">Tenla siempre en tu iPhone</p>
+                        <p>Toca <svg class="icono" role="img" aria-label="Compartir"><use href="#i-compartir"/></svg> Compartir y luego <strong>Agregar a inicio</strong>. Te queda como una app con tus sellos al día.</p>
+                        <p class="club__iphone-nota">La primera vez que la abras desde ahí, escribe tu celular.</p>
+                    </div>
                     <button type="button" class="boton-club boton-club--borde" id="actualizar"><svg class="icono" aria-hidden="true"><use href="#i-actualizar"/></svg>Actualizar mis sellos</button>
                     <p class="club__cambio"><button type="button" class="enlace-boton" id="salir">No soy yo</button></p>
                 </div>

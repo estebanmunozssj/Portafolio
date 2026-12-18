@@ -600,6 +600,46 @@
     outline-offset: 3px;
 }
 
+/* Ayuda para iPhone: guardar la página en la pantalla de inicio */
+.club__iphone {
+    margin-top: 4px;
+    padding: 16px 18px;
+    border: 1px solid rgba(200, 164, 92, 0.35);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--crema);
+}
+
+.club__iphone p {
+    margin: 0;
+}
+
+.club__iphone .icono {
+    width: 18px;
+    height: 18px;
+    vertical-align: -3px;
+    color: var(--dorado-claro);
+}
+
+.club__iphone strong {
+    font-weight: 500;
+    color: var(--dorado-claro);
+}
+
+.club__iphone .club__iphone-titulo {
+    margin-bottom: 6px;
+    font-family: var(--fuentes-titulos);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--dorado-claro);
+}
+
+.club__iphone .club__iphone-nota {
+    margin-top: 8px;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
 .club__wallet-nota {
     margin: 0;
     font-size: 14px;

@@ -108,7 +108,14 @@
   const esIphone = !/Android/.test(navigator.userAgent) && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)); // iPad que se hace pasar por Mac
 
+  // En iPhone, en vez del botón: cómo guardar la página en la pantalla de inicio.
+  // Si ya la abrió desde la pantalla de inicio (navigator.standalone), no hace falta decírselo
+  const ayudaIphone = document.getElementById('ayuda-iphone');
+  const yaEnInicio = window.navigator.standalone === true ||
+    window.matchMedia('(display-mode: standalone)').matches;
+
   function mostrarWallet(enlace) {
+    ayudaIphone.hidden = !esIphone || yaEnInicio;
     notaWallet.hidden = true;
     const hay = !esIphone && (MODO_DEMO || Boolean(enlace));
     botonWallet.hidden = !hay;
