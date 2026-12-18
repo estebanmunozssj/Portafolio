@@ -228,6 +228,12 @@
                     <p class="club__ayuda">Cuando pidas por WhatsApp, te ponemos el sello al confirmar el pago.</p>
                     <!-- Solo con la tarjeta llena (js/fidelidad.js) -->
                     <a class="boton-club" id="pedir-regalo" href="https://wa.me/573158599499?text=Hola%2C%20complet%C3%A9%20mi%20tarjeta%20del%20Club%20Priv%C3%A9%20y%20quiero%20mi%20decant%20de%20regalo" target="_blank" rel="noopener" hidden><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pedir mi decant de regalo</a>
+                    <!-- Google Wallet: el enlace lo arma Google Apps Script (fidelizacion/Wallet.gs). Solo en Android y computador -->
+                    <a class="boton-wallet" id="agregar-wallet" href="#" target="_blank" rel="noopener" hidden>
+                        <!-- Botón oficial de Google, español de Latinoamérica (es419), de sus guías de marca. No cambiarle colores ni texto -->
+                        <img src="img/wallet/agregar-a-billetera-google.svg" alt="Agregar a la Billetera de Google" width="378" height="50">
+                    </a>
+                    <p class="club__wallet-nota" id="wallet-nota" hidden></p>
                     <button type="button" class="boton-club boton-club--borde" id="actualizar"><svg class="icono" aria-hidden="true"><use href="#i-actualizar"/></svg>Actualizar mis sellos</button>
                     <p class="club__cambio"><button type="button" class="enlace-boton" id="salir">No soy yo</button></p>
                 </div>
@@ -261,6 +267,7 @@
                 <summary>Aviso de privacidad del Club Privé</summary>
                 <p>Para la tarjeta de sellos guardamos tu nombre, tu celular, cuántos sellos tienes y la fecha de cada sello. Los usamos solo para llevar tu tarjeta: no los vendemos ni te enviamos publicidad.</p>
                 <p>Este celular recuerda tu número para abrir tu tarjeta más rápido. Con "No soy yo" se borra.</p>
+                <p>Si guardas la tarjeta en Google Wallet, Google recibe tu primer nombre y tus sellos, no tu celular.</p>
                 <p>Puedes conocer, actualizar o pedir que borremos tus datos escribiéndonos al WhatsApp 315 859 9499. Más detalles en la <a href="privacidad.html">política de privacidad</a>.</p>
             </details>
             <p class="pie__legal">&copy; 2026 S. B. Privé. Alta perfumería, Cali.</p>

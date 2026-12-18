@@ -574,6 +574,41 @@
     color: var(--dorado-claro);
 }
 
+/* Agregar a la Billetera de Google: la imagen oficial de Google tal cual (sus guías de marca
+   no permiten cambiarle colores, texto ni proporción). Solo se ajusta el ancho */
+.boton-wallet {
+    display: block;
+    width: 100%;
+    max-width: 378px;
+    margin: 4px auto 0;
+    border-radius: 999px;
+    transition: transform 160ms ease-out, filter 200ms ease;
+}
+
+.boton-wallet img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.boton-wallet:active {
+    transform: scale(0.97);
+}
+
+.boton-wallet:focus-visible {
+    outline: 2px solid var(--crema);
+    outline-offset: 3px;
+}
+
+.club__wallet-nota {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--crema);
+    opacity: 0.8;
+    text-align: center;
+}
+
 /* Botón que se ve como enlace ("Saca tu tarjeta gratis", "No soy yo") */
 .enlace-boton {
     min-height: 44px;
@@ -601,6 +636,10 @@
 
     .enlace-boton:hover {
         color: var(--crema);
+    }
+
+    .boton-wallet:hover {
+        filter: brightness(1.25);
     }
 }
 

@@ -18,7 +18,9 @@ Equipo (panel.html) ──────┘   (revisa PIN y reglas)   (Clientes + 
 | `js/fidelidad-api.js` | Conexión con Google. Aquí van la dirección, el dominio y los mensajes de la tarjeta |
 | `css/fidelidad.css` | Estilos de las dos páginas (usa los colores y letras de `css/estilos.css`) |
 | `fidelizacion/Codigo.gs` | El programa que se pega en Google Apps Script |
-| `fidelizacion/probar-backend.js` | Prueba `Codigo.gs` en tu computador sin tocar la hoja real |
+| `fidelizacion/Wallet.gs` | Segundo archivo del mismo Apps Script: la tarjeta en Google Wallet (ver la sección al final) |
+| `img/wallet/` | Logo (660 × 660) y portada (1032 × 336) que Google muestra en la tarjeta de Wallet, y el botón oficial "Agregar a la Billetera de Google" |
+| `fidelizacion/probar-backend.js` | Prueba `Codigo.gs` y `Wallet.gs` en tu computador sin tocar la hoja real ni Wallet |
 
 **Modo demo:** mientras `URL_TARJETA` esté vacía, o la página no esté en un dominio de `DOMINIOS_REALES`,
 todo se guarda en el navegador y sale "Demo". Así el portafolio funciona como muestra sin escribir en la hoja de la tienda.
@@ -117,6 +119,99 @@ La primera respuesta de Google puede tardar 2 o 3 segundos. Después es más rá
    (iPhone: Compartir → Agregar a inicio. Android: ⋮ → Agregar a pantalla principal). Queda como "Club Privé".
 2. Haz una prueba con él: saca su tarjeta desde su celular y desde el panel ponle el primer sello.
 3. Que agregue el enlace `sbprive.com/fidelidad.html` a sus respuestas rápidas de WhatsApp Business y a la bio de Instagram.
+
+---
+
+## Google Wallet (tarjeta en el celular)
+
+El cliente toca **Agregar a Google Wallet** en su tarjeta y queda guardada en la billetera de su Android.
+Cada vez que el equipo sella, quita un sello o entrega el regalo, `Wallet.gs` le avisa a Google y la tarjeta
+del celular cambia sola. En iPhone el botón no sale (Google Wallet no existe allá; Apple Wallet es otro proyecto).
+
+```
+Panel (+1 sello) ─► Apps Script ─► Hoja de Google
+                         └──────► Google Wallet API ─► la tarjeta en el celular del cliente
+```
+
+Si Wallet falla o no está configurado, **la tarjeta de la página y los sellos siguen funcionando igual**: el botón
+simplemente no aparece.
+
+### Lo que ya está hecho (18 de diciembre de 2026, con la cuenta de la tienda)
+
+- Cuenta de emisor en la consola de Google Pay y Wallet (`pay.google.com/business/console`): **S. B. Privé**,
+  ID de la entidad emisora `3388000000023273582` (ya está en `Wallet.gs`).
+- Proyecto de Google Cloud `club-prive-wallet` con la **Google Wallet API** habilitada. Sin facturación.
+- Cuenta de servicio (el "robot") `club-prive-wallet@club-prive-wallet.iam.gserviceaccount.com`, agregada como
+  **Desarrollador** en **Usuarios** de la consola de Wallet.
+- Su llave `.json` está en `Clientes/S. B. Privé (perfumería)/Privado/`. **Nunca va en la web ni en GitHub**:
+  quien la tenga puede cambiar las tarjetas del Club Privé.
+
+### W1. Publicar la página primero
+
+Google descarga el logo y la portada desde `sbprive.com/img/wallet/`, así que tienen que estar en línea antes del paso W4.
+Publica como siempre (paso 8). Es seguro: mientras Apps Script no tenga `Wallet.gs`, el botón no aparece.
+
+### W2. Pegar el código nuevo en Apps Script
+
+1. Abre la hoja del Club Privé → **Extensiones → Apps Script**.
+2. Reemplaza todo el contenido de `Código.gs` por el `fidelizacion/Codigo.gs` nuevo.
+3. Al lado de "Archivos", toca **+ → Secuencia de comandos**, llámalo `Wallet` y pega `fidelizacion/Wallet.gs`.
+4. **Guardar** (el disquete).
+
+### W3. Guardar la llave del robot
+
+1. Abre el `.json` de la carpeta `Privado` con TextEdit, **Cmd + A** y **Cmd + C** (todo, con las llaves `{ }`).
+2. En Apps Script: **Configuración del proyecto** (el engranaje de la izquierda) → abajo, **Propiedades de la secuencia de comandos** →
+   **Agregar propiedad**.
+3. Propiedad: `WALLET_LLAVE`. Valor: pega todo el contenido. **Guardar propiedades de la secuencia de comandos**.
+
+Ahí queda guardada en la cuenta de la tienda y nadie la ve desde la página.
+
+### W4. Crear el diseño de la tarjeta
+
+1. En el editor, arriba, elige la función **crearClaseWallet** y toca **Ejecutar**.
+2. Google pide un permiso nuevo ("Conectarse a un servicio externo"): **Revisar permisos → la cuenta de la tienda →
+   Configuración avanzada → Ir a … (no seguro) → Permitir**. Es el mismo aviso del paso 3: sale porque el programa es tuyo, no de Google.
+3. En el registro debe salir `Diseño creado: 3388000000023273582.club_prive`.
+
+Si cambias colores, textos o imágenes en `Wallet.gs`, vuelve a ejecutar **crearClaseWallet**: actualiza el diseño.
+
+### W5. Probar en tu celular
+
+Mientras Google no apruebe la cuenta (W8), **solo las cuentas de prueba** pueden guardar la tarjeta.
+
+1. En la consola de Wallet → **Usuarios**, invita tu Gmail personal (el de tu Android) como **Desarrollador**.
+2. En Apps Script ejecuta **probarWallet**. En el registro sale un enlace largo `https://pay.google.com/gp/v/save/...`.
+3. Mándatelo y ábrelo en tu Android con tu cuenta: debe salir la tarjeta verde "Club Privé", "Prueba", **2 de 6**.
+
+### W6. Publicar la versión nueva (sin cambiar la URL)
+
+**Implementar → Gestionar implementaciones → lápiz → Versión: Nueva versión → Implementar.**
+(No "Nueva implementación": cambiaría la URL de la página.)
+
+### W7. Prueba completa
+
+1. En tu Android abre `https://sbprive.com/fidelidad.html`, busca tu tarjeta y toca **Agregar a Google Wallet**.
+2. Desde el panel ponte un sello. En uno o dos minutos la tarjeta del Wallet dice el número nuevo.
+3. Quítate el sello de prueba desde el panel.
+
+### W8. Pedir acceso de publicación (para que funcione con todos los clientes)
+
+En la consola de Wallet → **API de la Billetera de Google → Administrar → Solicitar acceso de publicación**.
+Google responde por correo en 2 o 3 días. Cuando lo apruebe, cualquier cliente con Android puede guardar su tarjeta.
+Google revisa que el botón sea el oficial: ya lo es (`img/wallet/agregar-a-billetera-google.svg`, versión
+en español de Latinoamérica, descargada de sus guías de marca). No le cambies colores, texto ni proporción.
+
+### Si algo no sale
+
+- **El botón no aparece:** falta `WALLET_LLAVE` (W3), no se publicó la versión nueva (W6), o es un iPhone.
+- **Google dice que no puede agregar la tarjeta:** la cuenta del celular no es de prueba (W5) o falta la aprobación (W8).
+- **La tarjeta del Wallet no cambia:** en Apps Script → **Ejecuciones** busca "Wallet no se actualizó" y el motivo.
+- **Cambió el premio o el número de sellos:** cambia `SELLOS_PARA_PREMIO` en `Codigo.gs` y `WALLET_PREMIO` en `Wallet.gs`,
+  corre las pruebas, pégalos, ejecuta **crearClaseWallet** y publica una versión nueva. Las tarjetas se ponen al día
+  con el siguiente sello de cada cliente.
+- **No borres la propiedad `WALLET_SAL`** (se crea sola): con ella se arma el ID de cada tarjeta. Si se borra,
+  las tarjetas ya guardadas dejan de actualizarse.
 
 ---
 

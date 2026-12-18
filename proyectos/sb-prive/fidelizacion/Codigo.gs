@@ -95,12 +95,14 @@ function inscribir(datos) {
 
   return conCandado(() => {
     const fila = buscarFila(celular);
-    if (fila) return { ok: true, yaExistia: true, tarjeta: tarjetaPublica(fila) };
+    if (fila) return { ok: true, yaExistia: true, tarjeta: tarjetaPublica(fila), wallet: walletDe(fila) };
 
     const ahora = new Date();
-    hoja(HOJA_CLIENTES).appendRow([celular, nombre, 0, 0, ahora, '', 'Sí']);
+    const nueva = [celular, nombre, 0, 0, ahora, '', 'Sí'];
+    hoja(HOJA_CLIENTES).appendRow(nueva);
     anotar(celular, nombre, 'Inscripción', 0);
-    return { ok: true, tarjeta: { nombre: primerNombre(nombre), sellos: 0, meta: SELLOS_PARA_PREMIO, premios: 0 } };
+    return { ok: true, tarjeta: { nombre: primerNombre(nombre), sellos: 0, meta: SELLOS_PARA_PREMIO, premios: 0 },
+             wallet: walletDe({ valores: nueva }) };
   });
 }
 
@@ -109,7 +111,7 @@ function verTarjeta(datos) {
   if (!celular) return { ok: false, error: 'celular_invalido' };
   const fila = buscarFila(celular);
   if (!fila) return { ok: false, error: 'no_existe' };
-  return { ok: true, tarjeta: tarjetaPublica(fila) };
+  return { ok: true, tarjeta: tarjetaPublica(fila), wallet: walletDe(fila) };
 }
 
 // Lo que ve cualquiera que escriba el celular: solo el primer nombre y los sellos
@@ -136,8 +138,10 @@ function sellar(datos) {
   const celular = limpiarCelular(datos.celular);
   if (!celular) return { ok: false, error: 'celular_invalido' };
 
-  return conCandado(() => {
+  let cambiada = null;
+  const resultado = conCandado(() => {
     const fila = buscarFila(celular);
+    cambiada = fila;
     if (!fila) return { ok: false, error: 'no_existe' };
     const sellos = Number(fila.valores[2]) || 0;
     if (sellos >= SELLOS_PARA_PREMIO) return { ok: false, error: 'tarjeta_llena', cliente: clienteCompleto(fila) };
@@ -158,6 +162,8 @@ function sellar(datos) {
     anotar(celular, fila.valores[1], datos.forzar ? 'Sello (confirmado)' : 'Sello', sellos + 1);
     return { ok: true, cliente: clienteCompleto(fila) };
   });
+  if (resultado.ok) actualizarWalletSiHay(cambiada); // Fuera del candado: Google puede tardar un segundo
+  return resultado;
 }
 
 // Para corregir un sello puesto por error
@@ -165,8 +171,10 @@ function quitar(datos) {
   const celular = limpiarCelular(datos.celular);
   if (!celular) return { ok: false, error: 'celular_invalido' };
 
-  return conCandado(() => {
+  let cambiada = null;
+  const resultado = conCandado(() => {
     const fila = buscarFila(celular);
+    cambiada = fila;
     if (!fila) return { ok: false, error: 'no_existe' };
     const sellos = Number(fila.valores[2]) || 0;
     if (sellos <= 0) return { ok: false, error: 'sin_sellos', cliente: clienteCompleto(fila) };
@@ -176,14 +184,18 @@ function quitar(datos) {
     anotar(celular, fila.valores[1], 'Sello quitado', sellos - 1);
     return { ok: true, cliente: clienteCompleto(fila) };
   });
+  if (resultado.ok) actualizarWalletSiHay(cambiada); // Fuera del candado: Google puede tardar un segundo
+  return resultado;
 }
 
 function canjear(datos) {
   const celular = limpiarCelular(datos.celular);
   if (!celular) return { ok: false, error: 'celular_invalido' };
 
-  return conCandado(() => {
+  let cambiada = null;
+  const resultado = conCandado(() => {
     const fila = buscarFila(celular);
+    cambiada = fila;
     if (!fila) return { ok: false, error: 'no_existe' };
     const sellos = Number(fila.valores[2]) || 0;
     if (sellos < SELLOS_PARA_PREMIO) return { ok: false, error: 'faltan_sellos', cliente: clienteCompleto(fila) };
@@ -195,6 +207,8 @@ function canjear(datos) {
     anotar(celular, fila.valores[1], 'Premio canjeado', 0);
     return { ok: true, cliente: clienteCompleto(fila) };
   });
+  if (resultado.ok) actualizarWalletSiHay(cambiada); // Fuera del candado: Google puede tardar un segundo
+  return resultado;
 }
 
 function clienteCompleto(fila) {
@@ -207,6 +221,22 @@ function clienteCompleto(fila) {
     premios: Number(fila.valores[3]) || 0,
     ultimoSello: ultimo instanceof Date ? ultimo.toISOString() : null
   };
+}
+
+// ===== GOOGLE WALLET (archivo Wallet.gs) =====
+// Si Wallet.gs no está pegado o no tiene llave, estas dos no hacen nada y la tarjeta sigue igual
+function walletDe(fila) {
+  if (typeof enlaceWallet !== 'function') return null;
+  try {
+    return enlaceWallet(fila);
+  } catch (err) {
+    console.error('Enlace de Wallet: ' + err);
+    return null;
+  }
+}
+
+function actualizarWalletSiHay(fila) {
+  if (fila && typeof actualizarWallet === 'function') actualizarWallet(fila);
 }
 
 // ===== SEGURIDAD DEL PIN =====

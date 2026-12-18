@@ -63,7 +63,7 @@
     const respuesta = await pedirTarjeta('tarjeta', { celular });
     cargando(boton, false);
 
-    if (respuesta.ok) return abrirTarjeta(celular, respuesta.tarjeta);
+    if (respuesta.ok) return abrirTarjeta(celular, respuesta.tarjeta, respuesta.wallet);
     error.textContent = mensajeError(respuesta.error);
     if (respuesta.error === 'no_existe') {
       error.textContent += ' Sácala abajo, es gratis.';
@@ -87,17 +87,43 @@
     const respuesta = await pedirTarjeta('inscribir', datos);
     cargando(boton, false);
 
-    if (respuesta.ok) return abrirTarjeta(datos.celular, respuesta.tarjeta);
+    if (respuesta.ok) return abrirTarjeta(datos.celular, respuesta.tarjeta, respuesta.wallet);
     error.textContent = mensajeError(respuesta.error);
   });
 
   // ===== LA TARJETA =====
-  function abrirTarjeta(celular, tarjeta) {
+  function abrirTarjeta(celular, tarjeta, wallet) {
     celularActual = celular;
     guardarLocal(CLAVE_CELULAR, celular);
     pintar(tarjeta);
+    mostrarWallet(wallet);
     mostrar('tarjeta', false);
   }
+
+  // ===== GOOGLE WALLET =====
+  // El enlace llega firmado desde Google Apps Script (fidelizacion/Wallet.gs).
+  // En iPhone no sale: Google Wallet no existe allá (Apple Wallet sería otro proyecto)
+  const botonWallet = document.getElementById('agregar-wallet');
+  const notaWallet = document.getElementById('wallet-nota');
+  const esIphone = !/Android/.test(navigator.userAgent) && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)); // iPad que se hace pasar por Mac
+
+  function mostrarWallet(enlace) {
+    notaWallet.hidden = true;
+    const hay = !esIphone && (MODO_DEMO || Boolean(enlace));
+    botonWallet.hidden = !hay;
+    if (hay) botonWallet.href = MODO_DEMO ? '#' : enlace;
+  }
+
+  botonWallet.addEventListener('click', (evento) => {
+    if (MODO_DEMO) {
+      evento.preventDefault();
+      notaWallet.textContent = 'Demo: en sbprive.com este botón guarda tu tarjeta en Google Wallet, y cada sello nuevo aparece ahí solo.';
+    } else {
+      notaWallet.textContent = 'Cuando la guardes, cada sello nuevo aparece solo en tu Google Wallet.';
+    }
+    notaWallet.hidden = false;
+  });
 
   // Tarjeta de ejemplo antes de entrar: 2 sellos para que se entienda la idea
   function pintarMuestra() {
@@ -205,7 +231,10 @@
     if (boton) cargando(boton, true);
     const respuesta = await pedirTarjeta('tarjeta', { celular: celularActual });
     if (boton) cargando(boton, false);
-    if (respuesta.ok) pintar(respuesta.tarjeta);
+    if (respuesta.ok) {
+      pintar(respuesta.tarjeta);
+      if (respuesta.wallet) botonWallet.href = respuesta.wallet;
+    }
   }
 
   const botonActualizar = document.getElementById('actualizar');
@@ -230,7 +259,7 @@
   const recordado = leerLocal(CLAVE_CELULAR);
   if (recordado) {
     pedirTarjeta('tarjeta', { celular: recordado }).then((respuesta) => {
-      if (respuesta.ok) abrirTarjeta(recordado, respuesta.tarjeta);
+      if (respuesta.ok) abrirTarjeta(recordado, respuesta.tarjeta, respuesta.wallet);
       else guardarLocal(CLAVE_CELULAR, null);
     });
   }
