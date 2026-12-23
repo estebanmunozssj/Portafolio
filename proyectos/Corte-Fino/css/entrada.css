@@ -1,0 +1,144 @@
+/* =========================================
+   CORTE FINO - La persiana de la entrada
+   Prende el farol, se ve el CF pintado en la lata y la persiana sube.
+   Solo mueve transform y opacity, para que no se trabe mientras carga la portada
+   ========================================= */
+
+.persiana {
+    display: none;
+}
+
+.con-persiana {
+    overflow: hidden;
+}
+
+.con-persiana .persiana {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* ===== LA LATA ===== */
+.persiana__lata {
+    --lama: 2.1rem; /* Alto de cada lámina */
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(180deg, #4b5059 0, #34373e 0.2rem, #26282d 0.6rem, #1a1b1f 1.7rem, #050506 1.85rem, #050506 var(--lama));
+    animation: subir-persiana 1050ms 1350ms both;
+}
+
+/* La sombra de las láminas por encima del logo: así se ve pintado y no pegado */
+.persiana__lata::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        repeating-linear-gradient(180deg, rgb(255 255 255 / 0.12) 0, transparent 0.25rem, transparent 1.1rem, rgb(5 5 6 / 0.5) 1.7rem, #050506 1.85rem, #050506 var(--lama)),
+        radial-gradient(75% 62% at 50% 42%, transparent 25%, rgb(5 5 6 / 0.88));
+}
+
+.persiana__logo {
+    width: min(74vw, 62svh);
+    transform: rotate(-4deg);
+}
+
+/* El número del local, pintado abajo */
+.persiana__numero {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 3.25rem;
+    z-index: 2; /* Por encima de la sombra: si no, casi no se lee */
+    opacity: 0.6;
+    font-family: var(--letra-titulo);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--plata);
+}
+
+/* La barra de abajo, de cromo, y la luz del local que se sale por debajo */
+.persiana__barra {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    height: 1.5rem;
+    background: linear-gradient(180deg, #f4f6f9, #8d95a2 45%, #3a3e46 52%, #a7abb2);
+}
+
+.persiana__barra::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 45svh;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(185 203 255 / 0.35) 18%, transparent);
+}
+
+/* Primero el jalón, que se queda corto, y después sube de una */
+@keyframes subir-persiana {
+    0% {
+        transform: none;
+        animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+    }
+
+    24% {
+        transform: translateY(-9%);
+        animation-timing-function: ease-in;
+    }
+
+    36% {
+        transform: translateY(-7%);
+        animation-timing-function: cubic-bezier(0.6, 0, 0.25, 1);
+    }
+
+    100% {
+        transform: translateY(-150%); /* Más de su alto, para que la luz también salga */
+    }
+}
+
+/* ===== EL FAROL: titila dos veces y se queda prendido ===== */
+.persiana__noche {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #050506;
+    animation: prender-farol 750ms 120ms linear both;
+}
+
+@keyframes prender-farol {
+    0%,
+    12% {
+        opacity: 1;
+    }
+
+    15%,
+    26% {
+        opacity: 0.35;
+    }
+
+    30%,
+    62% {
+        opacity: 0.94;
+    }
+
+    66%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* La portada espera quieta hasta que la persiana empiece a subir */
+.persiana-cerrada .portada .lema,
+.persiana-cerrada .portada .lema::before,
+.persiana-cerrada .portada .lema::after {
+    animation-play-state: paused;
+}

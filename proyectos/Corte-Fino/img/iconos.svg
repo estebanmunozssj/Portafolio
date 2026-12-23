@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- Íconos de Corte Fino: trazo parejo y esquinas en punta. Toman el color del texto.
+     Uso: <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg> -->
+<symbol id="calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><path d="M3.5 6h17v15h-17zM3.5 10.5h17M8 2.5V7M16 2.5V7M8.3 15.5l2.7 2.7 5-5.2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><path d="M12 22 5.6 13.2C2.6 8.6 6.2 2.5 12 2.5s9.4 6.1 6.4 10.7z"/><path d="M12 6.2 14.8 9 12 11.8 9.2 9z"/></symbol>
+<symbol id="reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12.6l4 2.4"/></symbol>
+<symbol id="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5M4.6 4.6 7 7M17 17l2.4 2.4M19.4 4.6 17 7M7 17l-2.4 2.4"/></symbol>
+<symbol id="billete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><path d="M2 5.5h20v13H2z"/><path d="M12 8.6 15.4 12 12 15.4 8.6 12z"/><path d="M5 12h1.5M17.5 12H19"/></symbol>
+<symbol id="instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path stroke-linecap="round" d="M17.2 6.8h.01"/></symbol>
+<symbol id="whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><path d="M3 21l1.5-4.9a8.8 8.8 0 1 1 3.5 3.5z"/><path fill="currentColor" stroke="none" d="M8.3 7.2h1.9l1.1 2.6-1.1 1.2c.6 1.3 1.5 2.2 2.8 2.8l1.2-1.1 2.6 1.1v1.9c-.6.7-1.4 1-2.3.9-3.6-.5-6.6-3.5-7.1-7.1-.1-.9.2-1.7.9-2.3z"/></symbol>
+<symbol id="tijera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><circle cx="6" cy="6" r="2.8"/><circle cx="6" cy="18" r="2.8"/><path d="M8.2 7.9 21 19M8.2 16.1 21 5"/></symbol>
+<symbol id="etiqueta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-miterlimit="10"><path d="M3 3h9.5l8.8 8.8-9.5 9.5L3 12.5z"/><path d="M7.7 5.8 9.6 7.7 7.7 9.6 5.8 7.7z" fill="currentColor" stroke="none"/></symbol>
+</svg>

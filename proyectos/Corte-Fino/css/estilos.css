@@ -1,0 +1,1382 @@
+/* =========================================
+   CORTE FINO - Estilos generales y página de inicio
+   Pensado primero para celular. Al final, @media ajusta para pantallas grandes
+   ========================================= */
+
+/* ===== COLORES Y LETRAS (del manual de marca) ===== */
+:root {
+    --negro: #0a0a0b;
+    --hueso: #efede7;
+    --carbon: #1b1c1f;
+    --carbon-claro: #2b2d32;  /* Líneas y bordes sobre negro */
+    --plata: #a7abb2;         /* Textos de apoyo */
+    --azul: #0a4dff;          /* Azul eléctrico: botones y el corte */
+    --azul-oscuro: #0036d1;
+    --charol-azul: linear-gradient(144deg, #2a66ff 0%, #0a4dff 46%, #0038dc 46.4%, #0a4dff 100%); /* El azul con brillo de los botones */
+    --gris-hueso: #55565b;    /* Textos de apoyo sobre hueso */
+
+    --letra-titulo: 'Grenze Gotisch', 'Times New Roman', serif;
+    --letra-texto: 'Instrument Sans', system-ui, sans-serif;
+
+    --margen: 1.25rem;
+    --ancho: 72rem;
+    --alto-encabezado: 4rem;
+    --aire: 5rem;             /* Espacio arriba y abajo de cada sección */
+    --salida: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ===== BASE ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--alto-encabezado);
+    background: var(--negro);
+}
+
+body {
+    margin: 0;
+    font-family: var(--letra-texto);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--hueso);
+    background: var(--negro);
+    -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--letra-titulo);
+    font-weight: 700;
+    line-height: 1;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(2.6rem, 6vw, 4.25rem);
+}
+
+h3 {
+    font-size: 1.9rem;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--hueso);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: var(--hueso);
+    background: var(--azul);
+}
+
+/* ===== PIEZAS QUE SE REPITEN ===== */
+.ancho {
+    width: min(100% - var(--margen) * 2, var(--ancho));
+    margin-inline: auto;
+}
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.sin-partir {
+    white-space: nowrap;
+}
+
+.saltar-link {
+    position: fixed;
+    top: 1rem;
+    left: -999px;
+    z-index: 30;
+    padding: 0.75rem 1rem;
+    color: var(--negro);
+    background: var(--hueso);
+}
+
+.saltar-link:focus {
+    left: 1rem;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--azul);
+    border-top-color: #8fb0ff; /* El filo de luz */
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background: var(--charol-azul);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 140ms var(--salida);
+}
+
+.boton:active {
+    transform: scale(0.97);
+}
+
+/* Íconos: vienen de img/iconos.svg y toman el color del texto */
+.icono {
+    flex: none;
+    width: 1.35em;
+    height: 1.35em;
+}
+
+.boton--borde {
+    border-color: var(--plata);
+    color: var(--hueso);
+    background: transparent;
+}
+
+.boton--grande {
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+    font-size: 1.125rem;
+}
+
+/* ===== ENCABEZADO FIJO ===== */
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--alto-encabezado);
+    padding-inline: max(var(--margen), (100% - var(--ancho)) / 2);
+    background: var(--negro);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+/* En celular los enlaces van en el menú (css/menu.css) */
+.nav {
+    display: none;
+}
+
+.nav a {
+    padding-block: 0.6rem;
+    text-decoration: none;
+    text-underline-offset: 0.4em;
+}
+
+/* ===== PORTADA =====
+   El pelo se dibuja en el lienzo (js/pelo.js) y copia el lugar
+   y el tamaño de .portada__logo: para mover el logo, se mueve aquí */
+.portada {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100svh; /* El pelo llega hasta arriba, por debajo de la barra */
+    min-height: 36rem;
+    overflow: hidden;
+    touch-action: pan-y; /* De lado se motila; hacia abajo se sigue bajando la página */
+}
+
+.portada picture {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding-block: 4rem 3rem;
+}
+
+.portada__logo {
+    width: min(74vw, 42svh);
+}
+
+/* Celulares bajitos: el logo se achica para no tocar el título */
+@media (max-height: 40rem) and (max-width: 47.99rem) {
+    .portada__logo {
+        width: min(74vw, 33svh);
+    }
+}
+
+/* El lienzo ya trae el logo dibujado: la imagen queda guardando el puesto */
+.con-pelo .portada__logo {
+    opacity: 0;
+}
+
+.portada__pelo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 350ms ease; /* El pelo tapa el logo con suavidad antes de motilarlo */
+}
+
+.con-pelo .portada__pelo {
+    opacity: 1;
+}
+
+.portada__texto {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1.1rem;
+    width: min(100% - var(--margen) * 2, var(--ancho));
+    margin-inline: auto;
+    padding-bottom: 1.25rem;
+}
+
+.portada h1 {
+    display: grid;
+    justify-items: start;
+    /* "pero elegante" mide 5.3 veces su letra: así llena el ancho del celular */
+    font-size: min((100vw - var(--margen) * 2) / 5.4, 8.6svh);
+}
+
+.portada .lema {
+    --alto: 1.06;
+}
+
+/* Cromo: claro arriba, un horizonte nítido y el reflejo del piso. La primera capa es el destello */
+.lema--cromo,
+.lema--cromo::before,
+.lema--cromo::after {
+    background:
+        linear-gradient(126deg, transparent 46%, #ffffff 50%, transparent 54%) 100% 0 / 300% 100% no-repeat,
+        linear-gradient(174deg, #ffffff 30%, #c3c9d3 55%, #838b98 56.5%, #eceff4 86%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: brillar 5.5s ease-in-out 1.6s infinite;
+}
+
+@keyframes brillar {
+    from {
+        background-position: 100% 0, 0 0;
+    }
+
+    40%,
+    to {
+        background-position: 0 0, 0 0;
+    }
+}
+
+/* Al abrir, cada renglón llega partido y las dos mitades se juntan por el corte */
+.lema::before,
+.lema::after {
+    visibility: visible;
+}
+
+.lema {
+    animation: aparecer 0s 1.15s backwards;
+}
+
+.lema--cromo {
+    animation: aparecer 0s 1.3s backwards, brillar 5.5s ease-in-out 1.6s infinite;
+}
+
+.lema::before {
+    animation: juntar 750ms var(--salida) 400ms backwards;
+}
+
+.lema::after {
+    animation: juntar-abajo 750ms var(--salida) 400ms backwards;
+}
+
+.lema--cromo::before {
+    animation: juntar 750ms var(--salida) 550ms backwards, brillar 5.5s ease-in-out 1.6s infinite;
+}
+
+.lema--cromo::after {
+    animation: juntar-abajo 750ms var(--salida) 550ms backwards, brillar 5.5s ease-in-out 1.6s infinite;
+}
+
+@keyframes aparecer {
+    from {
+        visibility: hidden;
+    }
+}
+
+@keyframes juntar {
+    from {
+        opacity: 0;
+        transform: translate(0.55em, -0.4em);
+    }
+}
+
+@keyframes juntar-abajo {
+    from {
+        opacity: 0;
+        transform: translate(-0.55em, 0.4em);
+    }
+}
+
+.portada__texto p {
+    margin-top: 0.5rem;
+    color: var(--plata);
+}
+
+.portada__botones {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 0.6rem;
+}
+
+/* Las mismas teclas del menú, más compactas para que quepan las dos */
+.portada .tecla {
+    column-gap: 0.4rem;
+    min-height: 4.75rem;
+    padding: 0.6rem 0.8rem 0.7rem 0.9rem;
+}
+
+.portada .tecla__nombre {
+    font-size: clamp(1.5rem, 7.2vw, 1.9rem);
+}
+
+.portada .tecla__dato {
+    grid-column: 1 / -1;
+    white-space: nowrap;
+}
+
+.portada .tecla__flecha {
+    grid-row: 1;
+    width: 1.4rem;
+}
+
+/* La invitación a motilar solo sale si el pelo está funcionando */
+.portada__texto .portada__pista {
+    display: none;
+    margin-top: 0;
+    font-size: clamp(0.9375rem, 4.4vw, 1.0625rem);
+    white-space: nowrap;
+    text-align: center;
+    color: var(--hueso);
+}
+
+.con-pelo .portada__texto .portada__pista {
+    display: block;
+}
+
+.portada__pista svg {
+    display: inline-block;
+    width: 1.1em;
+    margin-left: 0.15em;
+    vertical-align: -0.2em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    animation: baje 1.8s ease-in-out infinite;
+}
+
+@keyframes baje {
+    50% {
+        transform: translateY(0.3rem);
+    }
+}
+
+/* La pista cambia según con qué se motila */
+.solo-mouse {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lema,
+    .lema::before,
+    .lema::after,
+    .portada__pista svg {
+        animation: none;
+    }
+}
+
+/* ===== PRECIOS ===== */
+
+/* Cuánto se abren las tijeras. Registrada así, se puede animar */
+@property --abertura {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: 21deg;
+}
+
+.precios {
+    padding-block: calc(var(--aire) - 1.75rem) var(--aire);
+    background: radial-gradient(120% 34rem at 50% 0, #1d1f24, var(--negro));
+}
+
+.dibujos {
+    position: absolute;
+}
+
+.hoja--atras {
+    transform: rotate(calc(var(--abertura) * -1));
+}
+
+.hoja--frente {
+    transform: rotate(var(--abertura));
+}
+
+.tijera--cruzada {
+    --abertura: 47deg;
+}
+
+.precios__cuadro {
+    display: grid;
+    gap: 2.25rem;
+}
+
+.precios__intro p {
+    max-width: 24rem;
+    margin-top: 1.25rem;
+    color: var(--plata);
+}
+
+/* ===== CORTES HECHOS EN LA BARBERÍA =====
+   Tiras partidas en diagonal. Todas en blanco y negro menos la que está prendida.
+   En celular se pasan con el dedo; en computador se abren al pasar el mouse */
+.motilados {
+    --diagonal: 2.75rem;
+    --tira: min(78vw, 27rem);
+    padding-top: var(--aire);
+    padding-bottom: 2.5rem;
+    overflow: hidden;
+}
+
+.motilados__fila {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 2.25rem;
+    padding-inline: calc((100vw - var(--tira)) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.motilados__fila::-webkit-scrollbar {
+    display: none;
+}
+
+.motilado {
+    flex: 0 0 var(--tira);
+    height: calc(var(--tira) * 1.25);
+    scroll-snap-align: center;
+    clip-path: polygon(var(--diagonal) 0, 100% 0, calc(100% - var(--diagonal)) 100%, 0 100%);
+}
+
+.motilado + .motilado {
+    margin-left: calc(var(--diagonal) * -1);
+}
+
+.motilado img,
+.motilado video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--cara, 50%) 50%;
+    filter: grayscale(1) contrast(1.1) brightness(0.6);
+    transition: filter 450ms ease;
+}
+
+/* Hacia dónde se encuadra cuando la tira está angosta */
+.motilado--barbero {
+    --cara: 20%;
+}
+
+.motilado.esta-prendido img,
+.motilado.esta-prendido video {
+    filter: none;
+}
+
+/* La segunda parte del título, en cromo como la portada */
+.titulo-cromo {
+    display: block;
+    width: fit-content;
+    background: linear-gradient(174deg, #ffffff 30%, #c3c9d3 52%, #838b98 53.5%, #eceff4 86%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lista-precios {
+    display: grid;
+    gap: 0.75rem;
+}
+
+/* Cada servicio es una tecla negra brillante, como las del menú */
+.precio {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    min-height: 5.75rem;
+    padding: 0.6rem 1rem 0.6rem 0.6rem;
+    border: 1px solid #34363c;
+    border-top-color: #85898f;
+    text-decoration: none;
+    background: linear-gradient(144deg, #2c2e34 0%, #17181b 46%, #0b0b0d 46.4%, #121316 100%);
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.5);
+    transition: transform 140ms var(--salida), border-color 180ms ease;
+}
+
+.precio:active {
+    transform: scale(0.98);
+}
+
+/* El dibujo va hundido en la tecla */
+.precio__dibujo {
+    width: 4.4rem;
+    height: 4.4rem;
+    padding: 0.3rem;
+    background: #060607;
+    box-shadow: inset 0 0.2rem 0.6rem #000000, 0 1px 0 #3a3d44;
+    --abertura: 21deg;
+}
+
+.precio__nombre {
+    font-family: var(--letra-titulo);
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.precio__valor {
+    padding-left: 0.75rem;
+    border-left: 1px solid #44474f;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 2.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Celulares muy angostos */
+@media (max-width: 21.5rem) {
+    .precio__dibujo {
+        width: 3.5rem;
+        height: 3.5rem;
+        padding: 0.15rem;
+    }
+}
+
+.llego .precio__dibujo {
+    animation: tijeretazo 900ms ease-in-out 350ms;
+}
+
+@keyframes tijeretazo {
+    25%,
+    70% {
+        --abertura: 4deg;
+    }
+
+    48% {
+        --abertura: 25deg;
+    }
+}
+
+/* El mismo gesto con otro nombre, para que se repita al pasar el mouse */
+@keyframes tijeretazo-otra-vez {
+    25%,
+    70% {
+        --abertura: 4deg;
+    }
+
+    48% {
+        --abertura: 25deg;
+    }
+}
+
+/* ===== CÓMO SE SEPARA LA CITA ===== */
+.separar {
+    overflow: hidden; /* La tijera no debe ensanchar la página */
+    padding-block: var(--aire);
+}
+
+.recorrido {
+    --avance: 1;              /* Cuánto lleva cortado la tijera, de 0 a 1 */
+    --riel: 2.75rem;          /* Espacio para el camino */
+    position: relative;
+    margin-block: 2.75rem 0;
+    padding-left: var(--riel);
+}
+
+/* El camino: línea punteada, como la de "corte por aquí" */
+.camino {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.75rem;
+    width: 0;
+    border-left: 2px dashed #5a5e67;
+}
+
+/* Lo que ya se cortó: una ranura negra con los dos filos brillando */
+.camino__cortado {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -4px;
+    width: 6px;
+    border-inline: 1px solid #dfe3ea;
+    background: #000000;
+    transform: scaleY(var(--avance));
+    transform-origin: top;
+}
+
+.camino__tijera {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    transform: translateY(calc(var(--avance) * 100%));
+}
+
+.camino__tijera svg {
+    position: absolute;
+    top: -1.75rem;
+    left: -1.75rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    transform: rotate(180deg);
+}
+
+.pasos {
+    display: grid;
+    gap: 1rem;
+    counter-reset: paso;
+}
+
+.paso {
+    display: grid;
+    grid-template: auto 1fr / 1fr auto;
+    column-gap: 1rem;
+    padding-block: 1rem 1.25rem;
+    border-bottom: 1px solid var(--carbon-claro);
+    counter-increment: paso;
+}
+
+.paso:last-child {
+    border-bottom: 0;
+}
+
+.paso h3 {
+    font-size: clamp(1.45rem, 6.6vw, 1.75rem);
+}
+
+.paso h3::before {
+    content: counter(paso) '. ';
+}
+
+.paso p {
+    max-width: 22rem;
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--plata);
+}
+
+.paso__dibujo {
+    grid-area: 1 / 2 / span 2;
+    width: 5.5rem;
+    height: 5.5rem;
+    padding: 0.5rem;
+    background: #030304; /* Hundido y sin filo: no es un botón */
+    box-shadow: inset 0 0.2rem 0.6rem #000000, 0 1px 0 #2b2d32;
+}
+
+/* Mientras la tijera no llega, el dibujo espera apagado */
+.con-tijera .paso__dibujo use {
+    opacity: 0.28;
+    transition: opacity 260ms ease;
+}
+
+.con-tijera .esta-prendido .paso__dibujo use {
+    opacity: 1;
+}
+
+/* Celulares muy angostos */
+@media (max-width: 21.5rem) {
+    .paso {
+        column-gap: 0.75rem;
+    }
+
+    .paso__dibujo {
+        width: 4rem;
+        height: 4rem;
+        padding: 0.3rem;
+    }
+}
+
+/* En celular ya está el botón fijo de abajo */
+.separar__boton {
+    display: none;
+}
+
+/* ===== ROPA ===== */
+.ropa {
+    overflow: hidden;
+    padding-block: var(--aire);
+    background: #050506;
+}
+
+.ropa__cuadro {
+    display: grid;
+    justify-items: start;
+}
+
+.ropa__texto p {
+    max-width: 24rem;
+    margin-block: 1.25rem 2rem;
+    color: var(--plata);
+}
+
+/* La camiseta se sale un poco de los márgenes para que la luz no se corte */
+.camiseta {
+    position: relative;
+    justify-self: center;
+    width: min(100% + 2.5rem, 36rem);
+    aspect-ratio: 1;
+    margin-inline: -1.25rem;
+}
+
+.camiseta img {
+    width: 82%;
+    margin: 9%;
+}
+
+.camiseta__luz {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.esta-lista img {
+    visibility: hidden;
+}
+
+.ropa__pista {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+}
+
+/* ===== DÓNDE ESTAMOS ===== */
+.donde {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--aire);
+    background: var(--negro);
+}
+
+.donde__cuadro {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.donde__estado {
+    min-height: 1.55em; /* Reserva el renglón para que nada brinque cuando aparece */
+    margin-block: 1.25rem 2rem;
+    color: var(--plata);
+}
+
+.horario div {
+    position: relative;
+    padding-block: 0.8rem;
+    padding-left: 3.75rem;
+    border-top: 1px solid #3a3c42;
+}
+
+.horario dt {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: var(--plata);
+}
+
+.horario dd {
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Hundidos, como los dibujos de los pasos: se ven, pero no se tocan */
+.horario .icono {
+    position: absolute;
+    top: calc(50% - 1.375rem);
+    left: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.6rem;
+    color: var(--hueso);
+    background: #030304;
+    box-shadow: inset 0 0.15rem 0.4rem #000000, 0 1px 0 #2b2d32;
+}
+
+/* El mapa empieza con el corte en diagonal, y por el corte corren dos filos de cromo */
+.mapa {
+    --corte: 5.5rem;
+    position: relative;
+    height: 31rem;
+}
+
+.mapa__calles {
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%);
+}
+
+.mapa__calles img,
+.mapa__calles svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* El mapa se apaga hacia los bordes, para que mande el pin */
+.mapa__calles::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(75% 60% at 50% 50%, transparent 30%, rgb(10 10 11 / 0.82));
+}
+
+.mapa__calles svg {
+    z-index: 1;
+}
+
+.mapa__filo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--corte);
+    overflow: visible;
+    fill: none;
+    stroke: #c3c9d3;
+    stroke-width: 1px;
+    pointer-events: none;
+}
+
+.mapa__filo path {
+    vector-effect: non-scaling-stroke;
+}
+
+.mapa__ruta {
+    fill: none;
+    stroke: #dfe7ff;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+}
+
+.mapa__pin,
+.mapa__brillo {
+    transform-origin: 500px 540px;
+}
+
+.mapa__nombre {
+    font-family: var(--letra-titulo);
+    font-size: 48px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: #ffffff;
+    stroke: #050506;
+    stroke-width: 12px;
+    paint-order: stroke;
+}
+
+.mapa__credito {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 0.6rem var(--margen);
+    font-size: 0.75rem;
+    text-decoration: none;
+    color: var(--plata);
+}
+
+/* Al llegar: la luz recorre la Calle 18, el pin cae y queda alumbrando */
+.espera-mapa .mapa__ruta {
+    stroke-dashoffset: 100;
+}
+
+.espera-mapa .mapa__pin {
+    opacity: 0;
+    transform: translateY(-160px);
+}
+
+.espera-mapa .mapa__brillo {
+    opacity: 0;
+    transform: scale(0.2);
+}
+
+.espera-mapa .mapa__nombre {
+    opacity: 0;
+}
+
+.llego .mapa__ruta {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1100ms cubic-bezier(0.65, 0, 0.35, 1) 200ms;
+}
+
+.llego .mapa__pin {
+    transition: transform 420ms cubic-bezier(0.5, 0, 0.9, 0.6) 950ms, opacity 160ms ease 950ms;
+}
+
+.llego .mapa__brillo {
+    transition: transform 500ms var(--salida) 1330ms, opacity 200ms ease 1330ms;
+}
+
+.llego .mapa__nombre {
+    transition: opacity 400ms ease 1500ms;
+}
+
+/* ===== PIE ===== */
+.pie {
+    padding-block: 4rem calc(7rem + env(safe-area-inset-bottom)); /* Deja libre el botón fijo de la cita */
+}
+
+.pie__cuadro {
+    display: grid;
+    justify-items: center;
+}
+
+/* La línea de luz debajo del logo */
+.fulgor {
+    width: min(100%, 26rem);
+    height: 1.5rem;
+    margin-block: 0.75rem 0.5rem;
+    background:
+        radial-gradient(closest-side, #ffffff, rgb(185 203 255 / 0.4) 25%, transparent) center / 7rem 0.6rem no-repeat,
+        linear-gradient(90deg, transparent, #c3c9d3 50%, transparent) center / 100% 1px no-repeat;
+}
+
+.pie__lema {
+    margin-bottom: 1.75rem;
+    font-family: var(--letra-titulo);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.pie__legal {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2.75rem;
+    margin: 0.5rem auto 0;
+    font-size: 0.9375rem;
+    text-underline-offset: 0.3em;
+    color: var(--plata);
+}
+
+/* La firma de quien hizo la página */
+.firma {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: fit-content;
+    min-height: 2.75rem;
+    margin: 2.5rem auto 0;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    color: var(--plata);
+}
+
+.firma strong {
+    font-weight: 600;
+    color: var(--hueso);
+}
+
+.firma__insignia {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #0a0a12;
+    box-shadow: 0 0 0 2px rgb(180 255 0 / 0.35);
+    transition: transform 250ms var(--salida), box-shadow 250ms ease;
+}
+
+.firma__insignia svg {
+    width: 2rem;
+}
+
+/* La iguana parpadea de vez en cuando */
+.firma__parpado {
+    opacity: 0;
+    animation: parpadear 5s linear infinite;
+}
+
+@keyframes parpadear {
+    0%,
+    93% {
+        opacity: 0;
+    }
+
+    94%,
+    97% {
+        opacity: 1;
+    }
+
+    98%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ===== AJUSTES POR PANTALLA ===== */
+
+/* Tablet */
+@media (min-width: 48rem) {
+    :root {
+        --margen: 2.5rem;
+        --aire: 7rem;
+    }
+
+    .portada__logo {
+        width: min(80vw, 76rem, 190svh);
+    }
+
+    .portada__texto {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 0.35rem 2rem;
+        padding-bottom: 3rem;
+    }
+
+    .portada h1 {
+        font-size: clamp(3.25rem, 5.6vw, 4.75rem);
+    }
+
+    .portada__botones {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+        grid-template-columns: 13.5rem 9rem;
+    }
+
+    .portada .tecla {
+        min-height: 5.5rem;
+        padding-inline: 1.25rem 1.1rem;
+    }
+
+    .portada .tecla__nombre {
+        font-size: 2rem;
+    }
+
+    .portada__texto .portada__pista {
+        text-align: left;
+    }
+
+    .ropa__cuadro {
+        grid-template-columns: 2fr 3fr;
+        column-gap: 2rem;
+    }
+
+    .camiseta {
+        grid-area: 1 / 2 / span 2;
+    }
+
+    .ropa__texto {
+        align-self: end;
+    }
+
+    .ropa__pista {
+        align-self: start;
+    }
+
+}
+
+/* Computador */
+@media (min-width: 64rem) {
+    /* El mapa va a la derecha y el corte baja por su lado izquierdo */
+    .donde {
+        padding-bottom: var(--aire);
+    }
+
+    .donde__cuadro {
+        gap: 3rem;
+    }
+
+    .donde__texto {
+        max-width: 33rem;
+    }
+
+    .horario {
+        width: 24rem;
+    }
+
+    .mapa {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: min(62vw, 100% - 32rem);
+        height: auto;
+        --corte: 12rem;
+    }
+
+    .mapa__calles {
+        clip-path: polygon(var(--corte) 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .mapa__filo {
+        width: var(--corte);
+        height: 100%;
+    }
+
+    .pie {
+        padding-bottom: 3rem;
+    }
+
+    /* En computador el lema va en un solo renglón */
+    .portada h1 {
+        display: block;
+        font-size: clamp(3.25rem, 5.4vw, 4.75rem);
+    }
+
+    .portada__botones {
+        grid-template-columns: 15rem 10.5rem;
+    }
+
+    /* En computador los pasos van uno al lado del otro y la tijera corta hacia la derecha */
+    .recorrido {
+        margin-block: 4.5rem 3rem;
+        padding: 3.5rem 0 0;
+    }
+
+    .camino {
+        inset: 0 0 auto;
+        width: auto;
+        height: 0;
+        border-top: 2px dashed #5a5e67;
+        border-left: 0;
+    }
+
+    .camino__cortado {
+        inset: -4px 0 auto;
+        width: auto;
+        height: 6px;
+        border-block: 1px solid #dfe3ea;
+        border-inline: 0;
+        transform: scaleX(var(--avance));
+        transform-origin: left;
+    }
+
+    .camino__tijera {
+        inset: -1px 0 auto;
+        transform: translateX(calc(var(--avance) * 100%));
+    }
+
+    .camino__tijera svg {
+        top: -2.25rem;
+        left: -2.25rem;
+        width: 4.5rem;
+        height: 4.5rem;
+        transform: rotate(90deg);
+    }
+
+    .pasos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+    }
+
+    .paso {
+        grid-template: auto auto 1fr / 1fr;
+        padding: 0;
+        border: 0;
+    }
+
+    .paso__dibujo {
+        grid-area: 1 / 1;
+        width: 100%;
+        height: 11rem;
+        margin-bottom: 1.5rem;
+        padding: 1.25rem;
+    }
+
+    .paso h3 {
+        font-size: 2rem;
+    }
+
+    .separar__boton {
+        display: inline-flex;
+    }
+
+    /* Las seis tiras caben de lado a lado y la prendida se abre */
+    .motilados {
+        --diagonal: 5rem;
+    }
+
+    .motilados__fila {
+        width: min(100% - var(--margen) * 2, 84rem);
+        margin-inline: auto;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .motilado {
+        flex: 1 1 0;
+        height: 34rem;
+        transition: flex-grow 600ms var(--salida);
+    }
+
+    .motilado.esta-prendido {
+        flex-grow: 2.7;
+    }
+
+    /* En computador los servicios se ven como cuatro tarjetas */
+    .lista-precios {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+    }
+
+    .precio {
+        grid-template: auto 1fr auto / 1fr;
+        justify-items: center;
+        height: 100%;
+        padding: 1rem 1rem 0.75rem;
+        text-align: center;
+    }
+
+    .precio__dibujo {
+        width: 100%;
+        height: 11.5rem;
+        padding: 1rem;
+    }
+
+    .precio__nombre {
+        margin-block: 1.25rem 0.9rem;
+        align-self: center;
+        font-size: 1.75rem;
+        text-wrap: balance;
+    }
+
+    .precio__valor {
+        width: 100%;
+        padding: 0.3rem 0 0;
+        border-top: 1px solid #44474f;
+        border-left: 0;
+        font-size: 1.375rem;
+    }
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .firma:hover .firma__insignia {
+        transform: rotate(-10deg) scale(1.1);
+        box-shadow: 0 0 0 2px #b4ff00;
+    }
+
+    .solo-mouse {
+        display: inline;
+    }
+
+    .solo-dedo {
+        display: none;
+    }
+
+    .boton:hover {
+        border-color: var(--azul-oscuro);
+        background: var(--azul-oscuro);
+    }
+
+    .boton--borde:hover {
+        border-color: var(--hueso);
+        color: var(--negro);
+        background: var(--hueso);
+    }
+
+    .precio:hover {
+        border-color: #85898f;
+        transform: translateY(-2px);
+    }
+
+    .precio:hover .precio__dibujo {
+        animation: tijeretazo-otra-vez 900ms ease-in-out;
+    }
+
+}
+
+/* Quien pidió menos movimiento en su celular */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .boton,
+    .precio {
+        transition: none;
+    }
+
+    .precio .precio__dibujo {
+        animation: none;
+    }
+
+    .motilado,
+    .motilado img,
+    .motilado video {
+        transition: none;
+    }
+
+    .firma__parpado {
+        animation: none;
+    }
+}

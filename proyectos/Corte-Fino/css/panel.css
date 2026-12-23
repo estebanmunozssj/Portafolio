@@ -1,0 +1,171 @@
+/* =========================================
+   CORTE FINO - Panel del barbero
+   Se carga después de estilos.css y cita.css
+   Es para trabajar rápido con una mano: letras claras y botones grandes
+   ========================================= */
+
+.panel {
+    max-width: 46rem;
+    min-height: calc(100svh - var(--alto-encabezado));
+    padding-block: 1.5rem 4rem;
+}
+
+.panel h1 {
+    font-size: 2.4rem;
+}
+
+.encabezado .volver {
+    margin: 0;
+}
+
+/* ===== ENTRADA ===== */
+.entrada form,
+.ventana form {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.entrada form {
+    max-width: 20rem;
+    margin-top: 1.5rem;
+}
+
+.entrada input {
+    font-size: 1.5rem;
+    letter-spacing: 0.4em;
+}
+
+/* ===== POR REVISAR ===== */
+.revisar {
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--azul);
+    border-top-color: #8fb0ff;
+    background: #0b0d14;
+}
+
+.revisar > p {
+    margin-top: 0.5rem;
+    color: var(--plata);
+}
+
+.cuentas-dia {
+    margin-top: 0.4rem;
+    color: var(--plata);
+}
+
+/* ===== RENGLONES: una hora por renglón ===== */
+.renglones {
+    margin-top: 1rem;
+}
+
+.renglon {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.35rem 0.75rem;
+    align-items: center;
+    min-height: 4rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--carbon-claro);
+}
+
+.renglon__hora {
+    align-self: start;
+    font-weight: 600;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+
+.renglon__hora small {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--plata);
+}
+
+.renglon__hora small::first-letter {
+    text-transform: uppercase;
+}
+
+.renglon__quien strong {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.renglon__quien span {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--plata);
+}
+
+.renglon__botones {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* La marca de la izquierda dice de un vistazo cómo está la hora */
+.renglon[data-estado="confirmada"] .renglon__hora,
+.renglon[data-estado="enviada"] .renglon__hora {
+    padding-left: 0.75rem;
+    border-left: 4px solid var(--hueso);
+}
+
+.renglon[data-estado="enviada"] .renglon__hora {
+    border-left-color: var(--azul);
+}
+
+.renglon[data-estado="cupo"] .renglon__hora,
+.renglon[data-estado="bloqueada"] .renglon__hora,
+.renglon[data-estado="apartada"] .renglon__hora,
+.renglon[data-estado="vencida"] .renglon__hora {
+    padding-left: 0.75rem;
+    border-left: 4px solid var(--carbon-claro);
+    color: var(--plata);
+}
+
+.boton:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+/* ===== VENTANA PARA ANOTAR ===== */
+.ventana {
+    width: min(100% - 2rem, 26rem);
+    padding: 1.5rem;
+    border: 1px solid #44474f;
+    color: var(--hueso);
+    background: var(--carbon);
+}
+
+.ventana::backdrop {
+    background: rgb(0 0 0 / 0.75);
+}
+
+.ventana h2 {
+    font-size: 2rem;
+}
+
+.ventana h2::first-letter {
+    text-transform: uppercase;
+}
+
+.ventana select {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #6c7078;
+    border-radius: 0;
+    font: inherit;
+    color: inherit;
+    background: var(--carbon);
+}
+
+.ventana .volver {
+    justify-self: center;
+    margin: 0;
+}

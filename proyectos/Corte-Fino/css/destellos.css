@@ -1,0 +1,41 @@
+/* =========================================================
+   DESTELLOS DE DIAMANTE
+   La estrellita que sale en la punta de una letra o en el filo de un botón.
+   Cuándo y dónde sale lo decide js/destellos.js
+   ========================================================= */
+
+.lleva-destello {
+    position: relative;
+}
+
+.destello {
+    position: absolute;
+    z-index: 2;
+    width: var(--tamano, 2.75rem);
+    height: var(--tamano, 2.75rem);
+    margin: calc(var(--tamano, 2.75rem) / -2);
+    pointer-events: none;
+    background:
+        radial-gradient(closest-side, #ffffff 0 7%, rgb(170 200 255 / 0.5) 14%, transparent 46%),
+        radial-gradient(3.5% 50% at center, #ffffff 25%, transparent),
+        radial-gradient(38% 3.5% at center, #ffffff 25%, transparent);
+    opacity: 0;
+    animation: destellar 950ms ease-in-out both;
+}
+
+@keyframes destellar {
+    0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-18deg);
+    }
+
+    45% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(14deg);
+    }
+}

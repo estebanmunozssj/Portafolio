@@ -1,0 +1,547 @@
+/* =========================================
+   CORTE FINO - Página para separar la cita
+   Se carga después de estilos.css
+   ========================================= */
+
+/* ===== MARCO ===== */
+.cita {
+    min-height: calc(100svh - var(--alto-encabezado));
+    padding-block: 1.5rem 4rem;
+}
+
+.cita h1 {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+}
+
+.cita h1:focus {
+    outline: none; /* El foco llega solo al cambiar de paso, para el lector de pantalla */
+}
+
+.encabezado__volver {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--plata);
+    text-underline-offset: 0.3em;
+}
+
+.cinta-prueba {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: var(--negro);
+    background: var(--hueso);
+}
+
+.cita__cuadro {
+    display: grid;
+    gap: 3rem;
+}
+
+.cita__pasos {
+    min-width: 0; /* Deja que la fila de días ruede sin ensanchar la página */
+}
+
+/* La línea punteada que la tijera va cortando: --avance lo pone js/cita.js */
+.avance {
+    --avance: 0;
+    margin-bottom: 2rem;
+}
+
+.avance p {
+    color: var(--plata);
+}
+
+.avance__linea {
+    position: relative;
+    height: 3rem;
+    margin-right: 1.5rem;
+}
+
+.avance__linea::before,
+.avance__cortado {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1px);
+    right: 0;
+    left: 0;
+    border-top: 2px dashed #5a5e67;
+}
+
+.avance__cortado {
+    top: calc(50% - 3px);
+    height: 6px;
+    border-block: 1px solid #dfe3ea;
+    background: #000000;
+    transform: scaleX(var(--avance));
+    transform-origin: left;
+    transition: transform 700ms var(--salida);
+}
+
+.avance__tijera {
+    position: absolute;
+    top: 0;
+    left: calc(var(--avance) * 100%);
+    transition: left 700ms var(--salida);
+}
+
+.avance__tijera svg {
+    position: absolute;
+    left: -1.25rem;
+    width: 3rem;
+    height: 3rem;
+    transform: rotate(90deg);
+}
+
+.aviso {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--azul);
+    background: var(--carbon);
+}
+
+.volver {
+    min-height: 2.75rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    border: 0;
+    color: var(--plata);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    background: none;
+}
+
+/* ===== PASO 1: SERVICIO ===== */
+.opciones {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+/* La tecla de la lista de precios (.precio), siempre acostada */
+.opciones .precio {
+    grid-template: auto / auto 1fr auto;
+    justify-items: start;
+    width: 100%;
+    padding: 0.6rem 1rem 0.6rem 0.6rem;
+    text-align: left;
+}
+
+.opciones .precio__dibujo {
+    width: 4.4rem;
+    height: 4.4rem;
+    padding: 0.3rem;
+}
+
+.opciones .precio__nombre {
+    margin: 0;
+}
+
+.opciones .precio__valor {
+    width: auto;
+    padding: 0 0 0 0.75rem;
+    border-top: 0;
+    border-left: 1px solid #44474f;
+}
+
+/* Lo escogido se ve igual en servicios, días y horas */
+.opciones .precio[aria-pressed="true"],
+.dia[aria-pressed="true"],
+.hora[aria-pressed="true"] {
+    border-color: var(--azul);
+    border-top-color: #8fb0ff;
+    color: #ffffff;
+    background: var(--charol-azul);
+}
+
+/* ===== PASO 2: DÍA Y HORA ===== */
+.dias {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    margin-inline: calc(var(--margen) * -1); /* La fila rueda de borde a borde */
+    padding: 2rem var(--margen) 0.75rem;
+    scroll-padding-inline: var(--margen);
+    scrollbar-width: thin;
+    scrollbar-color: var(--carbon-claro) transparent;
+}
+
+.dia {
+    flex: 0 0 4rem;
+    display: grid;
+    justify-items: center;
+    padding-block: 0.7rem;
+    border: 1px solid #34363c;
+    border-top-color: #85898f;
+    background: linear-gradient(144deg, #2c2e34 0%, #17181b 46%, #0b0b0d 46.4%, #121316 100%);
+    transition: transform 140ms var(--salida);
+}
+
+.dia:active,
+.hora:active {
+    transform: scale(0.96);
+}
+
+.dia__semana {
+    font-size: 0.9375rem;
+}
+
+.dia__numero {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.dia-escogido {
+    margin-top: 1.5rem;
+    font-family: var(--letra-titulo);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Solo la primera letra en mayúscula: "Jueves, 24 de diciembre" */
+.dia-escogido::first-letter,
+#resumen-hora::first-letter {
+    text-transform: uppercase;
+}
+
+.jornada {
+    margin-top: 1.5rem;
+}
+
+.jornada h2 {
+    font-family: var(--letra-texto);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--plata);
+}
+
+.jornada__horas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.hora {
+    min-height: 3rem;
+    padding: 0.5rem;
+    border: 1px solid #34363c;
+    border-top-color: #85898f;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(144deg, #2c2e34 0%, #17181b 46%, #0b0b0d 46.4%, #121316 100%);
+    transition: transform 140ms var(--salida), border-color 180ms ease;
+}
+
+/* Lo ocupado se ve hundido y tachado: ya no es un botón */
+.hora:disabled,
+.dia:disabled {
+    border-color: #1d1f23;
+    font-weight: 400;
+    color: #7d8189;
+    background: #030304;
+    box-shadow: inset 0 0.15rem 0.4rem #000000;
+    cursor: not-allowed;
+}
+
+.hora:disabled {
+    text-decoration: line-through;
+}
+
+/* ===== PASO 3: DATOS ===== */
+#formulario {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 28rem;
+    margin-top: 2rem;
+}
+
+.campo {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.campo label {
+    font-weight: 600;
+}
+
+.campo input:not([type="checkbox"]) {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #6c7078;
+    border-radius: 0;
+    background: var(--carbon);
+}
+
+.campo input[aria-invalid="true"] {
+    border-color: #ff8f7a;
+}
+
+.campo .permiso {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 2.75rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.permiso input {
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin: 0;
+    accent-color: var(--azul);
+    color-scheme: dark;
+}
+
+.campo__error {
+    font-size: 0.9375rem;
+    color: #ff8f7a;
+}
+
+/* ===== PASO 4: PAGO ===== */
+#pago-valor {
+    font-family: var(--letra-texto);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.reloj {
+    margin-top: 1.5rem;
+}
+
+/* La barra se va acabando con el tiempo */
+.reloj__barra {
+    height: 4px;
+    margin-top: 0.6rem;
+    background: var(--carbon-claro);
+}
+
+.reloj__barra span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #a7abb2, #ffffff);
+    transform-origin: left;
+}
+
+.reloj strong {
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.cuentas {
+    display: grid;
+    gap: 0.75rem;
+    margin-block: 2rem;
+}
+
+.cuenta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--carbon);
+}
+
+.cuenta span {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--plata);
+}
+
+.cuenta strong {
+    font-size: 1.375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-paso="pago"] > .boton {
+    display: flex;
+    margin-top: 1.75rem;
+}
+
+/* ===== LISTO ===== */
+[data-paso="listo"] p {
+    max-width: 32rem;
+    margin-top: 1.25rem;
+}
+
+.listo__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+/* ===== EL TIQUETE =====
+   Papel hueso con dos mordiscos a los lados, donde se arranca el talón */
+.tiquete {
+    --talon: 5.25rem;
+    align-self: start;
+    padding: 1.25rem 1.5rem 0;
+    color: var(--negro);
+    background: var(--hueso);
+    -webkit-mask: radial-gradient(circle 0.7rem at 0 calc(100% - var(--talon)), transparent 97%, #000000) left / 51% 100% no-repeat,
+        radial-gradient(circle 0.7rem at 100% calc(100% - var(--talon)), transparent 97%, #000000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 0.7rem at 0 calc(100% - var(--talon)), transparent 97%, #000000) left / 51% 100% no-repeat,
+        radial-gradient(circle 0.7rem at 100% calc(100% - var(--talon)), transparent 97%, #000000) right / 51% 100% no-repeat;
+}
+
+.tiquete__arriba {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+}
+
+.tiquete__arriba img {
+    padding: 0.35rem;
+    background: var(--negro);
+}
+
+.tiquete__titulo {
+    font-family: var(--letra-titulo);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* El sello de caucho */
+.tiquete__sello {
+    margin-left: auto;
+    padding: 0.25rem 0.6rem;
+    border: 2px solid currentColor;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--gris-hueso);
+    transform: rotate(-6deg);
+}
+
+.tiquete[data-estado="confirmada"] .tiquete__sello {
+    color: var(--azul-oscuro);
+    animation: sellar 320ms var(--salida);
+}
+
+@keyframes sellar {
+    from {
+        opacity: 0;
+        transform: rotate(-6deg) scale(1.8);
+    }
+}
+
+.tiquete dl div {
+    padding-block: 0.7rem;
+    border-top: 1px solid #c9c7c0;
+}
+
+.tiquete dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.15rem;
+    font-size: 0.9375rem;
+    color: var(--gris-hueso);
+}
+
+.tiquete dd {
+    font-weight: 600;
+}
+
+.tiquete__abajo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--talon);
+    margin-top: 0.5rem;
+    border-top: 2px dashed #8b8c8f;
+    font-variant-numeric: tabular-nums;
+}
+
+.tiquete__abajo strong {
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+}
+
+.tiquete__abajo span {
+    font-weight: 600;
+}
+
+/* En celular sale apenas haya algo escogido, y de primero cuando la cita ya está hecha */
+@media (max-width: 59.99rem) {
+    .tiquete.esta-vacio {
+        display: none;
+    }
+}
+
+/* ===== AJUSTES POR PANTALLA ===== */
+
+/* Computador */
+@media (min-width: 60rem) {
+    .cita {
+        padding-top: 3rem;
+    }
+
+    .cita__cuadro {
+        grid-template-columns: minmax(0, 1fr) 21rem;
+        gap: 5rem;
+    }
+
+    .dias {
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    .opciones {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .opciones .precio__nombre {
+        font-size: 1.5rem;
+    }
+
+    .tiquete {
+        position: sticky;
+        top: calc(var(--alto-encabezado) + 2rem);
+    }
+
+    [data-paso="pago"] > .boton {
+        display: inline-flex;
+    }
+
+    #cambiar-cita {
+        display: block;
+    }
+}
+
+/* Solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+    .dia:hover,
+    .hora:not(:disabled):hover {
+        border-color: var(--plata);
+    }
+
+    .volver:hover,
+    .encabezado__volver:hover {
+        color: var(--hueso);
+    }
+}
+
+/* Quien pidió menos movimiento en su celular */
+@media (prefers-reduced-motion: reduce) {
+    .avance__cortado,
+    .avance__tijera,
+    .dia,
+    .hora {
+        transition: none;
+    }
+
+    .tiquete[data-estado="confirmada"] .tiquete__sello {
+        animation: none;
+    }
+}

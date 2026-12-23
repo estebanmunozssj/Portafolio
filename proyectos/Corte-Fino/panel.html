@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- SEGURIDAD (CSP): sitios desde donde la página puede cargar cosas; lo demás se bloquea. Los de script.google son la agenda -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Agenda | Corte Fino</title>
+    <meta name="theme-color" content="#0a0a0b">
+    <!-- El panel es solo para el barbero: Google nunca lo debe mostrar. No quitar -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Instrument+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/cita.css">
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <span class="logo"><img src="img/logo-horizontal.svg" alt="Corte Fino" width="142" height="32"></span>
+        <button class="volver" type="button" id="salir" hidden>Salir</button>
+    </header>
+
+    <main class="panel ancho">
+        <p class="cinta-prueba" id="cinta-prueba" hidden>Agenda de prueba: solo se guarda en este navegador. PIN 123456.</p>
+
+        <!-- ===== ENTRADA CON PIN ===== -->
+        <section class="entrada" id="entrada">
+            <h1>Agenda</h1>
+            <form id="formulario-pin">
+                <div class="campo">
+                    <label for="pin">PIN</label>
+                    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="error-pin">
+                    <p class="campo__error" id="error-pin" role="alert"></p>
+                </div>
+                <button class="boton boton--grande" type="submit">Entrar</button>
+            </form>
+        </section>
+
+        <!-- ===== AGENDA (la arma js/panel.js) ===== -->
+        <div id="agenda" hidden>
+            <p class="aviso" id="aviso" role="alert" hidden></p>
+            <section class="revisar" id="revisar" hidden>
+                <h1>Por revisar</h1>
+                <p>Mire en Nequi o en el banco que sí haya llegado la plata antes de confirmar.</p>
+                <ul class="renglones" id="lista-revisar"></ul>
+            </section>
+            <section>
+                <div class="dias" id="dias" role="group" aria-label="Días"></div>
+                <h1 class="dia-escogido" id="dia-escogido"></h1>
+                <p class="cuentas-dia" id="cuentas-dia"></p>
+                <ul class="renglones" id="horas"></ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== ANOTAR A ALGUIEN QUE LLAMÓ O LLEGÓ ===== -->
+    <dialog class="ventana" id="ventana" aria-labelledby="ventana-titulo">
+        <form id="formulario-anotar" novalidate>
+            <h2 id="ventana-titulo"></h2>
+            <div class="campo">
+                <label for="anotar-nombre">Nombre</label>
+                <input id="anotar-nombre" type="text" autocomplete="off" maxlength="60">
+            </div>
+            <div class="campo">
+                <label for="anotar-celular">Celular (si lo tiene)</label>
+                <input id="anotar-celular" type="tel" inputmode="tel" autocomplete="off" maxlength="20">
+            </div>
+            <div class="campo">
+                <label for="anotar-servicio">Servicio</label>
+                <select id="anotar-servicio"></select>
+            </div>
+            <p class="campo__error" id="error-anotar" role="alert"></p>
+            <button class="boton boton--grande" type="submit">Anotar cita</button>
+            <button class="boton boton--borde" type="button" id="bloquear">No voy a atender a esta hora</button>
+            <button class="volver" type="button" id="cerrar-ventana">Cancelar</button>
+        </form>
+    </dialog>
+
+    <script src="js/datos.js"></script>
+    <script src="js/reglas.js"></script>
+    <script src="js/agenda.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+
+</html>

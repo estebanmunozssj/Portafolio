@@ -1,0 +1,53 @@
+/* =========================================
+   CORTE FINO - Política de privacidad
+   Se carga después de estilos.css y cita.css
+   ========================================= */
+
+.legal {
+    max-width: 42rem;
+    padding-block: 1.5rem 5rem;
+}
+
+.legal h1 {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+}
+
+.legal h2 {
+    margin-top: 2.75rem;
+    font-size: 1.9rem;
+}
+
+.legal p,
+.legal ul {
+    margin-top: 0.9rem;
+}
+
+.legal .cinta-prueba {
+    margin-top: 0;
+}
+
+.legal__fecha {
+    color: var(--plata);
+}
+
+.legal li {
+    position: relative;
+    padding: 0.3rem 0 0.3rem 1.5rem;
+}
+
+/* El corte del logo, en vez de una viñeta */
+.legal li::before {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    left: 0.3rem;
+    width: 2px;
+    height: 0.9rem;
+    background: var(--plata);
+    transform: rotate(36deg);
+}
+
+.legal p a,
+.legal li a {
+    text-underline-offset: 0.25em;
+}

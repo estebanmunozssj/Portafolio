@@ -1,0 +1,681 @@
+/* =========================================
+   CORTE FINO - Barra de navegación y menú
+   Solo para el inicio. Se carga después de estilos.css
+   ========================================= */
+
+/* ===== PALABRA CORTADA =====
+   La palabra se dibuja en dos mitades, partidas a 36 grados como el logo.
+   --alto es el alto de la caja en em: de él sale la inclinación exacta del corte */
+.corte {
+    --alto: 2;
+    --lado: calc(var(--alto) * 0.688em); /* La mitad de lo que avanza el corte: alto / tan(36) / 2 */
+    position: relative;
+    display: inline-block;
+    line-height: calc(var(--alto) * 1em);
+    white-space: nowrap;
+}
+
+.corte::before,
+.corte::after {
+    content: attr(data-texto);
+    content: attr(data-texto) / ''; /* Vacío para el lector de pantalla: si no, la lee tres veces */
+    position: absolute;
+    inset: 0;
+}
+
+.corte::before {
+    clip-path: polygon(-1em 0, calc(50% + var(--lado)) 0, calc(50% - var(--lado)) 100%, -1em 100%);
+}
+
+.corte::after {
+    clip-path: polygon(calc(50% + var(--lado)) 0, calc(100% + 1em) 0, calc(100% + 1em) 100%, calc(50% - var(--lado)) 100%);
+}
+
+/* ===== BARRA ===== */
+.encabezado--flota {
+    position: fixed;
+    inset: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* Los lados miden igual: el logo queda en el centro exacto */
+    grid-template-rows: 100%; /* Que el poste no estire la barra */
+    height: 5.5rem;
+    background: transparent;
+    transition: height 350ms var(--salida), background-color 250ms ease;
+}
+
+/* Sombra que baja desde el borde, para leer la barra encima del pelo */
+.encabezado--flota::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -2rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(var(--negro) 15%, transparent);
+    transition: opacity 250ms ease;
+}
+
+.encabezado--flota.esta-abajo {
+    height: var(--alto-encabezado);
+    background: var(--negro);
+}
+
+.encabezado--flota.esta-abajo::before {
+    opacity: 0;
+}
+
+.encabezado__lado {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.encabezado__acciones {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+}
+
+/* ===== POSTE DE BARBERÍA ===== */
+.poste {
+    width: auto;
+    height: min(3.4rem, 100% - 0.9rem);
+}
+
+.poste__rojo {
+    fill: #d3202f;
+}
+
+.poste__azul {
+    fill: var(--azul);
+}
+
+/* ===== SEPARAR CITA =====
+   En celular queda abajo, a la mano del pulgar; en computador, en la barra */
+.encabezado__cita {
+    position: fixed;
+    right: var(--margen);
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    left: var(--margen);
+    min-height: 3.5rem;
+    font-size: 1.125rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1rem);
+    box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.35);
+    transition: opacity 200ms ease, transform 300ms var(--salida), visibility 0s 200ms, background-color 180ms ease;
+}
+
+.con-cita .encabezado__cita {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+}
+
+/* ===== BOTÓN DEL MENÚ: dos cuchillas que se cruzan a 36 grados ===== */
+.boton-menu {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    border: 0;
+    background: none;
+}
+
+.boton-menu::before,
+.boton-menu::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1.5px);
+    right: 0.5rem;
+    width: 1.75rem;
+    height: 3px;
+    background: var(--hueso);
+    transition: transform 400ms var(--salida), width 400ms var(--salida);
+}
+
+.boton-menu::before {
+    transform: translateY(-5px);
+}
+
+.boton-menu::after {
+    width: 1.1rem;
+    transform: translateY(5px);
+}
+
+.boton-menu[aria-expanded="true"]::before {
+    transform: rotate(-36deg);
+}
+
+.boton-menu[aria-expanded="true"]::after {
+    width: 1.75rem;
+    transform: rotate(36deg);
+}
+
+/* ===== MENÚ =====
+   Dos hojas bajan con el borde a 36 grados: primero una hueso y detrás la negra.
+   72.65vw es lo que sube el corte de un lado al otro de la pantalla */
+.menu,
+.menu::before {
+    --borde: 0px;
+    position: fixed;
+    inset: 0;
+    clip-path: polygon(0 -80vw, 100% -80vw, 100% calc(var(--borde) - 72.65vw), 0 var(--borde));
+}
+
+.menu {
+    z-index: 15;
+    visibility: hidden;
+    background: var(--hueso);
+    transition: clip-path 450ms cubic-bezier(0.7, 0, 0.3, 1), visibility 0s 450ms;
+}
+
+.menu::before {
+    content: '';
+    /* Negro charol: el reflejo de una ventana, con un borde nítido a 36 grados */
+    background:
+        linear-gradient(144deg, rgb(255 255 255 / 0.08) 0%, rgb(255 255 255 / 0.01) 30%, transparent 30.2%),
+        linear-gradient(144deg, transparent 62%, rgb(255 255 255 / 0.045) 62.2%, transparent 82%),
+        #050506;
+    transition: clip-path 300ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.menu-abierto .menu,
+.menu-abierto .menu::before {
+    --borde: calc(100% + 72.65vw);
+    transition: clip-path 650ms cubic-bezier(0.6, 0, 0.1, 1);
+}
+
+.menu-abierto .menu {
+    visibility: visible;
+}
+
+.menu-abierto .menu::before {
+    transition-delay: 110ms;
+}
+
+.menu__cuadro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    height: 100%;
+    padding: 5.75rem var(--margen) calc(1.25rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* ===== TECLAS: cada sección es un botón de charol ===== */
+.menu__teclas {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.tecla {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1rem;
+    min-height: 5rem;
+    padding: 0.7rem 1.1rem 0.8rem;
+    border: 1px solid #34363c;
+    border-top-color: #85898f; /* El filo de luz de arriba: hace que se vea levantada */
+    text-decoration: none;
+    color: var(--hueso);
+    background: linear-gradient(144deg, #2c2e34 0%, #17181b 46%, #0b0b0d 46.4%, #121316 100%);
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.6);
+    transition: transform 140ms var(--salida);
+}
+
+/* En el menú esperan abajo hasta que se abre */
+.menu .tecla {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: transform 0s 450ms, opacity 0s 450ms;
+}
+
+.tecla__nombre {
+    font-family: var(--letra-titulo);
+    font-size: clamp(2.1rem, 10.5vw, 2.9rem);
+    font-weight: 700;
+    justify-self: start;
+}
+
+.tecla .corte {
+    --alto: 1.1;
+}
+
+.tecla__dato {
+    grid-row: 2;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    color: var(--plata);
+}
+
+.tecla__flecha {
+    grid-area: 1 / 2 / span 2;
+    width: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+}
+
+/* Al abrir suben una detrás de otra y la flecha hace el gesto de "por aquí" */
+.menu-abierto .tecla {
+    opacity: 1;
+    transform: none;
+    transition: transform 500ms var(--salida) var(--turno), opacity 200ms ease var(--turno), background-color 120ms ease;
+}
+
+.menu-abierto .tecla__flecha {
+    animation: por-aqui 700ms ease-in-out calc(var(--turno) + 550ms) both;
+}
+
+@keyframes por-aqui {
+    40% {
+        transform: translateX(0.5rem);
+    }
+}
+
+.menu__teclas li {
+    --turno: 260ms;
+}
+
+.menu__teclas li:nth-child(2) {
+    --turno: 330ms;
+}
+
+.menu__teclas li:nth-child(3) {
+    --turno: 400ms;
+}
+
+/* Al tocarla se hunde, se prende en hueso y la palabra se parte */
+.menu .tecla:active,
+.portada .tecla:active,
+.menu .tecla.esta-tocada {
+    border-color: var(--hueso);
+    color: var(--negro);
+    background: var(--hueso);
+    transform: scale(0.975);
+    transition: transform 90ms ease;
+}
+
+.tecla:active .tecla__dato,
+.tecla.esta-tocada .tecla__dato {
+    color: var(--gris-hueso);
+}
+
+.tecla .corte::before,
+.tecla .corte::after {
+    visibility: hidden;
+    color: var(--negro);
+    transition: transform 160ms var(--salida);
+}
+
+.tecla:active .corte,
+.tecla.esta-tocada .corte {
+    color: transparent;
+}
+
+.tecla:active .corte::before,
+.tecla:active .corte::after,
+.tecla.esta-tocada .corte::before,
+.tecla.esta-tocada .corte::after {
+    visibility: visible;
+}
+
+.tecla:active .corte::before,
+.tecla.esta-tocada .corte::before {
+    transform: translate(0.03em, -0.06em);
+}
+
+.tecla:active .corte::after,
+.tecla.esta-tocada .corte::after {
+    transform: translate(-0.03em, 0.06em);
+}
+
+/* ===== LAS CF EN CHAROL: ocupan el espacio que quede libre ===== */
+.menu__sello {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    container-type: size;
+    pointer-events: none;
+}
+
+.menu__pieza {
+    position: relative;
+    width: min(100cqw, 100cqh); /* Cuadrada y siempre completa */
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0s 450ms, transform 0s 450ms;
+}
+
+.menu-abierto .menu__pieza {
+    opacity: 1;
+    transform: none;
+    transition: opacity 500ms ease 450ms, transform 900ms var(--salida) 450ms;
+}
+
+/* Si el hueco es muy chiquito, mejor no mostrarlas que verlas diminutas */
+@container (max-height: 6rem) {
+    .menu__pieza {
+        display: none;
+    }
+}
+
+/* Un destello que solo se ve sobre las letras */
+.menu__destello {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(126deg, transparent 47%, rgb(255 255 255 / 0.7) 50%, transparent 53%) 100% 0 / 300% 100%;
+    -webkit-mask: url('../img/cf-charol.webp') center / 100% 100%;
+    mask: url('../img/cf-charol.webp') center / 100% 100%;
+}
+
+.menu-abierto .menu__destello {
+    animation: destello 4.5s ease-in-out 900ms infinite;
+}
+
+@keyframes destello {
+    from {
+        background-position: 100% 0;
+    }
+
+    45%,
+    to {
+        background-position: 0 0;
+    }
+}
+
+.menu__pie {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    color: var(--hueso);
+    opacity: 0;
+    transition: opacity 0s 450ms;
+}
+
+.menu-abierto .menu__pie {
+    opacity: 1;
+    transition: opacity 400ms ease 550ms;
+}
+
+/* El letrero de abierto o cerrado, al lado de Instagram */
+.menu__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.letrero {
+    position: relative;
+    padding-left: 1.5rem;
+    line-height: 1.25;
+}
+
+.letrero strong {
+    display: block;
+    font-family: var(--letra-titulo);
+    font-size: 1.625rem;
+    line-height: 1.1;
+}
+
+.letrero span {
+    font-size: 0.9375rem;
+    color: var(--plata);
+}
+
+/* La luz: un tubo inclinado como el corte del logo; gris si está cerrado */
+.letrero::before {
+    position: absolute;
+    top: 0.2rem;
+    bottom: 0.2rem;
+    left: 0.35rem;
+    width: 0.25rem;
+    content: '';
+    background: #4a4d54;
+    transform: skewX(-12deg);
+}
+
+.letrero.esta-prendido::before {
+    background: #dbe6ff;
+    box-shadow: 0 0 0.3rem 0.1rem #3f78ff, 0 0 1rem 0.25rem var(--azul);
+}
+
+.menu-abierto .letrero.esta-prendido::before {
+    animation: prender 700ms linear 750ms backwards;
+}
+
+/* Prende como un tubo de neón: dos intentos y queda fijo */
+@keyframes prender {
+    0%, 22%, 40%, 58% {
+        background: #4a4d54;
+        box-shadow: none;
+    }
+
+    30%, 34%, 72%, 100% {
+        background: #dbe6ff;
+        box-shadow: 0 0 0.3rem 0.1rem #3f78ff, 0 0 1rem 0.25rem var(--azul);
+    }
+}
+
+.menu__redes {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding-inline: 0.9rem 1.1rem;
+    border: 1px solid #34363c;
+    border-top-color: #85898f;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--hueso);
+    background: linear-gradient(144deg, #2c2e34 0%, #17181b 46%, #0b0b0d 46.4%, #121316 100%);
+    transition: transform 140ms var(--salida);
+}
+
+.menu__redes svg {
+    width: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.menu__redes:active {
+    color: var(--negro);
+    background: var(--hueso);
+    transform: scale(0.97);
+}
+
+/* La tecla principal: el mismo charol, en azul eléctrico */
+.tecla--cita {
+    --turno: 480ms;
+    border-color: #2f69ff;
+    border-top-color: #b3c9ff;
+    color: #ffffff;
+    background: var(--charol-azul);
+    box-shadow: 0 0.4rem 1.75rem rgb(10 77 255 / 0.45);
+}
+
+.tecla--cita .tecla__dato {
+    color: #ffffff;
+}
+
+/* Con el menú abierto la barra no estorba y la página no rueda */
+.menu-abierto body {
+    overflow: hidden;
+}
+
+.menu-abierto .encabezado--flota {
+    background: transparent;
+}
+
+.menu-abierto .encabezado--flota::before {
+    opacity: 0;
+}
+
+.menu-abierto .encabezado__cita {
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* ===== AJUSTES POR PANTALLA ===== */
+
+/* Tablet: las teclas más grandes */
+@media (min-width: 48rem) {
+    .tecla {
+        min-height: 7rem;
+        padding-inline: 1.75rem;
+    }
+
+    .tecla__nombre {
+        font-size: 4rem;
+    }
+}
+
+/* Celulares bajitos: primero las teclas; las CF solo si caben */
+@media (max-height: 38rem) {
+    .tecla {
+        min-height: 4.25rem;
+        padding-block: 0.4rem 0.5rem;
+    }
+
+    .menu__cuadro {
+        padding-top: 5rem;
+    }
+}
+
+@media (max-height: 34rem) {
+    .menu__sello {
+        display: none;
+    }
+}
+
+/* Computador: los enlaces van en la barra y el menú no hace falta */
+@media (min-width: 64rem) {
+    .menu,
+    .boton-menu {
+        display: none;
+    }
+
+    .encabezado__cita {
+        position: static;
+        min-height: 2.75rem;
+        font-size: 1rem;
+        transform: translateY(-0.5rem);
+        box-shadow: none;
+    }
+
+    .encabezado--flota .nav {
+        display: flex;
+        margin-left: 2.75rem;
+    }
+
+    .encabezado--flota .nav {
+        gap: 2.25rem;
+    }
+
+    .encabezado--flota .nav a {
+        padding-block: 0.4rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    /* En reposo se ve la palabra normal; las mitades salen solo cuando se va a cortar */
+    .nav .corte {
+        transition: color 0s 220ms;
+    }
+
+    .nav .corte::before,
+    .nav .corte::after {
+        color: var(--hueso);
+        visibility: hidden;
+        transition: transform 220ms var(--salida), visibility 0s 220ms;
+    }
+
+    /* La sección donde va: un tajito azul a 36 grados antes de la palabra */
+    .encabezado--flota .nav a {
+        position: relative;
+    }
+
+    .nav a::before {
+        content: '';
+        position: absolute;
+        top: calc(50% + 0.25rem); /* Gira desde abajo: así queda centrado con la palabra */
+        left: -1.4rem;
+        width: 1rem;
+        height: 3px;
+        background: #5c88ff; /* Azul un poco más claro, para que se vea sobre negro */
+        transform: rotate(-36deg) scaleX(0);
+        transform-origin: left;
+        transition: transform 300ms var(--salida);
+    }
+
+    .nav a[aria-current]::before {
+        transform: rotate(-36deg) scaleX(1);
+    }
+}
+
+/* Solo con mouse: la cuchilla parte la palabra al pasar */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .nav a:hover .corte {
+        color: transparent;
+        transition-delay: 0s;
+    }
+
+    .nav a:hover .corte::before,
+    .nav a:hover .corte::after {
+        visibility: visible;
+        transition-delay: 0s;
+    }
+
+    .nav a:hover .corte::before {
+        transform: translate(0.02em, -0.08em);
+    }
+
+    .nav a:hover .corte::after {
+        transform: translate(-0.02em, 0.08em);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tecla__flecha {
+        transition: transform 220ms var(--salida);
+    }
+
+    .tecla:hover .tecla__flecha {
+        transform: translateX(0.3rem);
+    }
+
+    .portada .tecla:hover {
+        border-color: var(--plata);
+    }
+}
+
+/* Quien pidió menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .encabezado--flota,
+    .encabezado__cita,
+    .menu-abierto .menu__destello,
+    .nav a::before,
+    .boton-menu::before,
+    .boton-menu::after,
+    .menu,
+    .menu::before,
+    .menu-abierto .menu,
+    .menu-abierto .menu::before,
+    .menu-abierto .menu__pie,
+    .menu-abierto .menu__pieza,
+    .menu-abierto .tecla,
+    .menu-abierto .tecla__flecha,
+    .menu-abierto .letrero.esta-prendido::before {
+        transition: none;
+        animation: none;
+    }
+}
