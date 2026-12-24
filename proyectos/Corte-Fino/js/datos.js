@@ -6,21 +6,22 @@
    Se cambia una vez y se actualiza en las dos páginas.
    ========================================================= */
 
-// PENDIENTE: WhatsApp de la barbería, 57 + número, sin + ni espacios. Ej: '573001234567'
-const WHATSAPP = '';
+// WhatsApp de la barbería: 57 + número, sin + ni espacios.
+// Si cambia, cámbielo también en index.html y privacidad.html
+const WHATSAPP = '573024518650';
 
-// PENDIENTE: datos para recibir el pago. Lo que esté vacío no se le muestra al cliente
+// Datos para recibir el pago. La cuenta sin número no se le muestra al cliente
 const PAGOS = [
-    { nombre: 'Nequi', numero: '', titular: '' },
-    { nombre: 'Transferencia', numero: '', titular: '' } // En nombre va el banco. Ej: 'Bancolombia, ahorros'
+    { nombre: 'Nequi', icono: 'nequi', numero: '3024518650', titular: 'Jhon González' },
+    { nombre: 'Transferencia', icono: 'billete', numero: '', titular: '' } // En nombre va el banco. Ej: 'Bancolombia, ahorros'
 ];
 
-// Precios en pesos. "minutos" es lo que se demora cada servicio (POR CONFIRMAR con el barbero)
+// Precios en pesos. "minutos" es lo que se demora cada servicio: de 30 a 40, se deja el más largo
 const SERVICIOS = [
-    { id: 'corte', nombre: 'Corte', precio: 20000, minutos: 60 },
-    { id: 'corte-mascarilla', nombre: 'Corte y mascarilla', precio: 23000, minutos: 60 },
-    { id: 'corte-barba', nombre: 'Corte y barba', precio: 25000, minutos: 60 },
-    { id: 'completo', nombre: 'Corte, barba y mascarilla', precio: 27000, minutos: 60 }
+    { id: 'corte', nombre: 'Corte', precio: 20000, minutos: 40 },
+    { id: 'corte-mascarilla', nombre: 'Corte y mascarilla', precio: 23000, minutos: 40 },
+    { id: 'corte-barba', nombre: 'Corte y barba', precio: 25000, minutos: 40 },
+    { id: 'completo', nombre: 'Corte, barba y mascarilla', precio: 27000, minutos: 40 }
 ];
 
 // Cuánto se paga para separar el cupo. null = el valor completo. Con 10000, un abono de $10.000
@@ -40,8 +41,17 @@ const HORARIO = {
 // Días que no se atiende, año-mes-día (POR CONFIRMAR con el barbero)
 const DIAS_CERRADOS = ['2026-12-25', '2027-01-01'];
 
+// Hora de almuerzo: a esas horas no se ofrecen cupos. null = atiende de corrido
+// PENDIENTE: preguntarle al barbero. Ej: { desde: 12, hasta: 13 }
+const ALMUERZO = null;
+
+// Cambios de hora que hace el mismo cliente (POR CONFIRMAR con el barbero).
+// Si cambian, cámbielos también en el texto de index.html
+const MAXIMO_CAMBIOS = 1;         // Cuántas veces puede cambiar la misma cita
+const HORAS_PARA_CAMBIAR = 3;     // Con cuántas horas de anticipación
+
 const DIAS_VISIBLES = 14;         // Hasta cuántos días adelante se puede separar
-const MINUTOS_ENTRE_CITAS = 60;   // Cada cuánto empieza un cupo
+const MINUTOS_ENTRE_CITAS = 40;   // Cada cuánto empieza un cupo. Atiende una sola persona
 const MINUTOS_ANTICIPACION = 60;  // Lo mínimo antes de la cita para poder separarla
 const MINUTOS_PARA_PAGAR = 30;    // Lo que se guarda el cupo mientras llega el comprobante
 const DIAS_GUARDADAS = 180;       // A los cuántos días se borra una cita vieja. Si cambia, cambie también privacidad.html

@@ -10,7 +10,7 @@
     const fila = document.getElementById('motilados');
     if (!fila) return;
 
-    const piezas = [...fila.children];
+    const piezas = [...fila.querySelectorAll('.motilado')];
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let prendida = null;
     let aLaVista = false;
@@ -60,6 +60,11 @@
         if (!paso || seDesliza()) return;
         evento.preventDefault();
         prender(piezas[piezas.indexOf(prendida) + paso]);
+    });
+
+    // Las fotos de los videos bajan de últimas, para que la portada abra rápido
+    window.addEventListener('load', () => {
+        fila.querySelectorAll('video').forEach((video) => { video.poster = video.dataset.poster; });
     });
 
     prender(piezas[1]);

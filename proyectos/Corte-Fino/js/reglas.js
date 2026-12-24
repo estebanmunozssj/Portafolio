@@ -38,7 +38,7 @@ const Reglas = (() => {
     }
 
     // Las horas de un día para un servicio: [{ inicio: 540, libre: true }, ...]
-    function cuposDe(citas, dia, minutos) {
+    function cuposDe(citas, dia, minutos, menos = '') {
         const horario = horarioDe(dia);
         const ahora = ahoraEnBuga();
         const lista = [];
@@ -46,9 +46,27 @@ const Reglas = (() => {
 
         for (let inicio = horario.abre * 60; inicio + minutos <= horario.cierra * 60; inicio += MINUTOS_ENTRE_CITAS) {
             if (dia === ahora.dia && inicio < ahora.minutos + MINUTOS_ANTICIPACION) continue; // Ya pasó o está muy encima
-            lista.push({ inicio, libre: !estaOcupado(citas, dia, inicio, minutos) });
+            if (ALMUERZO && inicio < ALMUERZO.hasta * 60 && inicio + minutos > ALMUERZO.desde * 60) continue;
+            lista.push({ inicio, libre: !estaOcupado(citas, dia, inicio, minutos, menos) });
         }
         return lista;
+    }
+
+    // ¿Un cliente puede tomar esa hora? Revisa la fecha, el horario y que esté libre
+    function sePuedeTomar(citas, dia, inicio, minutos, menos = '') {
+        return typeof dia === 'string'
+            && dia <= sumarDias(ahoraEnBuga().dia, DIAS_VISIBLES - 1)
+            && cuposDe(citas, dia, minutos, menos).some((cupo) => cupo.inicio === inicio && cupo.libre);
+    }
+
+    // Por qué el cliente ya no puede cambiar la hora, o '' si todavía puede
+    function peroCambiar(cita) {
+        if (!['enviada', 'confirmada'].includes(cita.estado)) return 'no_existe';
+        if (cita.cambios >= MAXIMO_CAMBIOS) return 'sin_cambios';
+        const ahora = ahoraEnBuga();
+        const dias = (Date.parse(cita.dia) - Date.parse(ahora.dia)) / (24 * 60 * 60 * 1000);
+        const faltan = dias * 24 * 60 + cita.inicio - ahora.minutos;
+        return faltan < HORAS_PARA_CAMBIAR * 60 ? 'tarde' : '';
     }
 
     const servicioDe = (id) => SERVICIOS.find((servicio) => servicio.id === id) || null;
@@ -98,10 +116,7 @@ const Reglas = (() => {
 
             const hoy = ahoraEnBuga().dia;
             const { dia, inicio } = datos;
-            const enFecha = typeof dia === 'string' && dia <= sumarDias(hoy, DIAS_VISIBLES - 1);
-            if (!enFecha || !cuposDe(citas, dia, servicio.minutos).some((cupo) => cupo.inicio === inicio && cupo.libre)) {
-                return mal('ocupado');
-            }
+            if (!sePuedeTomar(citas, dia, inicio, servicio.minutos)) return mal('ocupado');
 
             const sinConfirmar = citas.filter((cita) => cita.celular === celular && cita.dia >= hoy
                 && ['apartada', 'enviada'].includes(estadoDe(cita)));
@@ -120,12 +135,13 @@ const Reglas = (() => {
                 vence: Date.now() + MINUTOS_PARA_PAGAR * 60 * 1000,
                 creada: Date.now(),
                 llave,
-                acepta: 'sí' // Constancia del permiso para guardar sus datos
+                acepta: 'sí', // Constancia del permiso para guardar sus datos
+                cambios: 0,
+                recordada: ''
             };
             return bien({ cita }, cita);
         },
 
-        // Para saber si el barbero ya confirmó
         mia(citas, datos) {
             const cita = laSuya(citas, datos);
             return cita ? bien({ cita: { ...cita, estado: estadoDe(cita) } }) : mal('no_existe');
@@ -148,6 +164,18 @@ const Reglas = (() => {
             if (!cita) return mal('no_existe');
             if (cita.estado !== 'apartada') return mal('ya_pago');
             return bien({}, { ...cita, estado: 'libre' });
+        },
+
+        // Pasa a otra hora una cita que ya pagó. La hora vieja queda libre de una vez
+        cambiar(citas, { codigo, llave, dia, inicio }) {
+            const cita = laSuya(citas, { codigo, llave });
+            if (!cita) return mal('no_existe');
+            const pero = peroCambiar(cita);
+            if (pero) return mal(pero);
+            const esLaMisma = cita.dia === dia && cita.inicio === inicio;
+            if (esLaMisma || !sePuedeTomar(citas, dia, inicio, cita.minutos, codigo)) return mal('ocupado');
+            const nueva = { ...cita, dia, inicio, cambios: cita.cambios + 1, recordada: '' };
+            return bien({ cita: nueva }, nueva);
         }
     };
 
@@ -179,6 +207,26 @@ const Reglas = (() => {
             return cita ? bien({}, { ...cita, estado: 'libre' }) : mal('no_existe');
         },
 
+        // El barbero la pasa a otra hora. No le gasta el cambio al cliente
+        mover(citas, { codigo, dia, inicio }) {
+            const cita = citas.find((una) => una.codigo === codigo);
+            const horario = horarioDe(String(dia));
+            if (!cita || !['enviada', 'confirmada'].includes(cita.estado)) return mal('no_existe');
+            if (!horario || dia < ahoraEnBuga().dia || !Number.isInteger(inicio)
+                || inicio < horario.abre * 60 || inicio >= horario.cierra * 60) return mal('ocupado');
+            if (estaOcupado(citas, dia, inicio, cita.minutos, codigo)) return mal('ocupado');
+            const nueva = { ...cita, dia, inicio, recordada: '' };
+            return bien({ cita: sinLlave(nueva) }, nueva);
+        },
+
+        // Deja anotado que ya se le mandó el recordatorio
+        recordar(citas, { codigo }) {
+            const cita = citas.find((una) => una.codigo === codigo);
+            if (!cita || cita.estado !== 'confirmada') return mal('no_existe');
+            const nueva = { ...cita, recordada: 'sí' };
+            return bien({ cita: sinLlave(nueva) }, nueva);
+        },
+
         // El que llama o llega sin cita, o una hora que no va a atender (bloquear: true)
         anotar(citas, { dia, inicio, servicio, nombre, celular, bloquear }) {
             const horario = horarioDe(String(dia));
@@ -205,11 +253,13 @@ const Reglas = (() => {
                 vence: 0,
                 creada: Date.now(),
                 llave: '',
-                acepta: ''
+                acepta: '', // Vacío: la anotó el barbero, no entró por la página
+                cambios: 0,
+                recordada: ''
             };
             return bien({ cita: sinLlave(cita) }, cita);
         }
     };
 
-    return { cliente, equipo, ocupa, estaOcupado };
+    return { cliente, equipo, ocupa, estaOcupado, peroCambiar };
 })();

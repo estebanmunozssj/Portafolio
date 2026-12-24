@@ -32,7 +32,6 @@
     menu.addEventListener('click', (evento) => {
         const enlace = evento.target.closest('a');
         if (!enlace) return;
-        // La tecla se queda prendida mientras el menú se cierra: la persona ve qué tocó
         enlace.classList.add('esta-tocada');
         setTimeout(() => enlace.classList.remove('esta-tocada'), 600);
         cambiar(false);
@@ -58,7 +57,7 @@
 
     // "Separar cita" entra a la barra cuando el botón grande de la portada ya no se ve
     new IntersectionObserver(([entrada]) => {
-        barra.classList.toggle('con-cita', !entrada.isIntersecting && entrada.boundingClientRect.top < 200);
+        barra.classList.toggle('con-cita', !entrada.isIntersecting && entrada.boundingClientRect.top < window.innerHeight * 0.7);
     }, { rootMargin: '-64px 0px 0px 0px' }).observe(portada.querySelector('.portada__botones'));
 
     /* ===== POSTE DE BARBERÍA =====

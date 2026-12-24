@@ -1,7 +1,6 @@
 /* =========================================
    CORTE FINO - La persiana de la entrada
-   Prende el farol, se ve el CF pintado en la lata y la persiana sube.
-   Solo mueve transform y opacity, para que no se trabe mientras carga la portada
+   Prende el farol, se ve el grafiti y la persiana sube
    ========================================= */
 
 .persiana {
@@ -26,40 +25,35 @@
     --lama: 2.1rem; /* Alto de cada lámina */
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
-    background: repeating-linear-gradient(180deg, #4b5059 0, #34373e 0.2rem, #26282d 0.6rem, #1a1b1f 1.7rem, #050506 1.85rem, #050506 var(--lama));
+    background: repeating-linear-gradient(180deg, #6a707b 0, #474b54 0.2rem, #33363d 0.6rem, #22242a 1.7rem, #050506 1.85rem, #050506 var(--lama));
     animation: subir-persiana 1050ms 1350ms both;
 }
 
-/* La sombra de las láminas por encima del logo: así se ve pintado y no pegado */
-.persiana__lata::before {
+/* El grafiti. Hay uno parado para celular y otro acostado para computador */
+.persiana__pintada {
+    position: absolute;
+    inset: 0;
+}
+
+.con-persiana .persiana__pintada {
+    background: url('../img/pintada-movil.webp') center / cover no-repeat;
+}
+
+@media (min-aspect-ratio: 1 / 1) {
+    .con-persiana .persiana__pintada {
+        background-image: url('../img/pintada-compu.webp');
+    }
+}
+
+/* Las láminas por encima del grafiti, para que se vea pintado y no pegado.
+   La luz cae desde arriba, como la del poste de la calle */
+.persiana__lata::after {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 1;
     background:
-        repeating-linear-gradient(180deg, rgb(255 255 255 / 0.12) 0, transparent 0.25rem, transparent 1.1rem, rgb(5 5 6 / 0.5) 1.7rem, #050506 1.85rem, #050506 var(--lama)),
-        radial-gradient(75% 62% at 50% 42%, transparent 25%, rgb(5 5 6 / 0.88));
-}
-
-.persiana__logo {
-    width: min(74vw, 62svh);
-    transform: rotate(-4deg);
-}
-
-/* El número del local, pintado abajo */
-.persiana__numero {
-    position: absolute;
-    right: 1.5rem;
-    bottom: 3.25rem;
-    z-index: 2; /* Por encima de la sombra: si no, casi no se lee */
-    opacity: 0.6;
-    font-family: var(--letra-titulo);
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1;
-    color: var(--plata);
+        repeating-linear-gradient(180deg, rgb(255 255 255 / 0.2) 0, transparent 0.25rem, transparent 1.1rem, rgb(5 5 6 / 0.45) 1.7rem, rgb(5 5 6 / 0.92) 1.85rem, rgb(5 5 6 / 0.92) var(--lama)),
+        radial-gradient(95% 85% at 50% 42%, transparent 48%, rgb(5 5 6 / 0.72));
 }
 
 /* La barra de abajo, de cromo, y la luz del local que se sale por debajo */
@@ -103,6 +97,12 @@
     100% {
         transform: translateY(-150%); /* Más de su alto, para que la luz también salga */
     }
+}
+
+/* Mientras baja la imagen del grafiti (js/entrada.js) */
+.espera-pintada .persiana__lata,
+.espera-pintada .persiana__noche {
+    animation-play-state: paused;
 }
 
 /* ===== EL FAROL: titila dos veces y se queda prendido ===== */

@@ -47,9 +47,15 @@
             <p class="aviso" id="aviso" role="alert" hidden></p>
             <section class="revisar" id="revisar" hidden>
                 <h1>Por revisar</h1>
-                <p>Mire en Nequi o en el banco que sí haya llegado la plata antes de confirmar.</p>
+                <p>Mire en Nequi que sí haya llegado la plata antes de confirmar.</p>
                 <ul class="renglones" id="lista-revisar"></ul>
             </section>
+            <!-- Las citas de hoy y mañana a las que no se les ha escrito -->
+            <details class="recordar" id="recordar" hidden>
+                <summary id="recordar-titulo"></summary>
+                <p>Toque el botón: WhatsApp se abre con el mensaje escrito y usted solo lo manda.</p>
+                <ul class="renglones" id="lista-recordar"></ul>
+            </details>
             <section>
                 <div class="dias" id="dias" role="group" aria-label="Días"></div>
                 <h1 class="dia-escogido" id="dia-escogido"></h1>
@@ -79,6 +85,25 @@
             <button class="boton boton--grande" type="submit">Anotar cita</button>
             <button class="boton boton--borde" type="button" id="bloquear">No voy a atender a esta hora</button>
             <button class="volver" type="button" id="cerrar-ventana">Cancelar</button>
+        </form>
+    </dialog>
+
+    <!-- ===== PASAR UNA CITA A OTRA HORA ===== -->
+    <dialog class="ventana" id="ventana-mover" aria-labelledby="mover-titulo">
+        <form id="formulario-mover" novalidate>
+            <h2 id="mover-titulo"></h2>
+            <p id="mover-actual"></p>
+            <div class="campo">
+                <label for="mover-dia">Día</label>
+                <select id="mover-dia"></select>
+            </div>
+            <div class="campo">
+                <label for="mover-hora">Hora</label>
+                <select id="mover-hora"></select>
+            </div>
+            <p class="campo__error" id="error-mover" role="alert"></p>
+            <button class="boton boton--grande" type="submit" id="mover-boton">Mover la cita</button>
+            <button class="volver" type="button" id="cerrar-mover">Cancelar</button>
         </form>
     </dialog>
 

@@ -7,7 +7,7 @@
          La agenda solo se usa en cita.html y panel.html -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Corte Fino | Barbería y ropa en Buga</title>
+    <title>Corte Fino | Barbería en Buga</title>
     <meta name="description" content="Barbería en Buga, Calle 18 #11-93. Corte desde $20.000, barba y mascarilla. Separe su cita en la página, de lunes a domingo.">
     <meta name="theme-color" content="#0a0a0b">
     <!-- Mientras esté en prueba, Google no la muestra. Quitar esta línea al publicar -->
@@ -29,12 +29,12 @@
     <meta property="og:locale" content="es_CO">
     <meta property="og:site_name" content="Corte Fino">
     <meta property="og:title" content="Corte Fino, de barrio pero elegante">
-    <meta property="og:description" content="Barbería y ropa en Buga. Mire los precios y separe su cita.">
+    <meta property="og:description" content="Barbería en Buga. Mire los cortes, los precios y separe su cita.">
     <meta property="og:url" content="https://estebandev.online/proyectos/Corte-Fino/">
     <meta property="og:image" content="https://estebandev.online/proyectos/Corte-Fino/img/compartir.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Persiana de la barbería Corte Fino abriéndose">
+    <meta property="og:image:alt" content="Persiana de Corte Fino con el logo pintado en grafiti">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Datos para Google: dirección y horario -->
@@ -61,8 +61,9 @@
             "opens": "09:00",
             "closes": "14:00"
         }],
-        "paymentAccepted": "Nequi, transferencia",
-        "sameAs": ["https://www.instagram.com/barberia__cortefino/"]
+        "telephone": "+573024518650",
+        "paymentAccepted": "Nequi",
+        "sameAs": ["https://www.instagram.com/barberia__cortefino/", "https://www.tiktok.com/@barberia__cortefino"]
     }
     </script>
 </head>
@@ -71,8 +72,7 @@
     <!-- ===== LA PERSIANA: sube al entrar (js/entrada.js y css/entrada.css) ===== -->
     <div class="persiana" aria-hidden="true">
         <div class="persiana__lata">
-            <img class="persiana__logo" src="img/logo-iniciales.svg" alt="" width="695" height="698">
-            <span class="persiana__numero">11-93</span>
+            <div class="persiana__pintada"></div>
             <span class="persiana__barra"></span>
         </div>
         <div class="persiana__noche"></div>
@@ -83,7 +83,6 @@
     <!-- ===== BARRA (js/menu.js y css/menu.css) ===== -->
     <header class="encabezado encabezado--flota" id="encabezado">
         <div class="encabezado__lado">
-            <!-- Poste de barbería: las rayas giran al deslizar (js/menu.js) -->
             <svg class="poste" viewBox="0 0 28 66" aria-hidden="true" focusable="false">
                 <defs>
                     <clipPath id="poste-tubo"><path d="M6 14H22V52H6Z"/></clipPath>
@@ -125,8 +124,8 @@
                 </g>
             </svg>
             <nav class="nav" aria-label="Principal">
+                <a href="#cortes"><span class="corte" data-texto="Cortes">Cortes</span></a>
                 <a href="#precios"><span class="corte" data-texto="Precios">Precios</span></a>
-                <a href="#ropa"><span class="corte" data-texto="Ropa">Ropa</span></a>
                 <a href="#donde"><span class="corte" data-texto="Dónde estamos">Dónde estamos</span></a>
             </nav>
         </div>
@@ -145,16 +144,16 @@
             <nav aria-label="Menú">
                 <ul class="menu__teclas">
                     <li>
-                        <a class="tecla" href="#precios">
-                            <span class="tecla__nombre corte" data-texto="Precios">Precios</span>
-                            <span class="tecla__dato">Desde $20.000</span>
+                        <a class="tecla" href="#cortes">
+                            <span class="tecla__nombre corte" data-texto="Cortes">Cortes</span>
+                            <span class="tecla__dato">Mire cómo quedan</span>
                             <svg class="tecla__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H20M13 5l7 7-7 7"/></svg>
                         </a>
                     </li>
                     <li>
-                        <a class="tecla" href="#ropa">
-                            <span class="tecla__nombre corte" data-texto="Ropa">Ropa</span>
-                            <span class="tecla__dato">Viene en camino</span>
+                        <a class="tecla" href="#precios">
+                            <span class="tecla__nombre corte" data-texto="Precios">Precios</span>
+                            <span class="tecla__dato">Desde $20.000</span>
                             <svg class="tecla__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H20M13 5l7 7-7 7"/></svg>
                         </a>
                     </li>
@@ -168,7 +167,6 @@
                 </ul>
             </nav>
 
-            <!-- Las iniciales en negro charol; el destello pasa por encima -->
             <div class="menu__sello" aria-hidden="true">
                 <div class="menu__pieza">
                     <img src="img/cf-charol.webp" alt="" width="1000" height="1000">
@@ -180,10 +178,17 @@
                 <div class="menu__fila">
                     <!-- El letrero: la luz se prende cuando la barbería está abierta (js/main.js) -->
                     <p class="letrero" id="letrero"><strong></strong> <span></span></p>
-                    <a class="menu__redes" href="https://www.instagram.com/barberia__cortefino/" target="_blank" rel="noopener" aria-label="Instagram de Corte Fino, @barberia__cortefino">
-                        <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#instagram"/></svg>
-                        Instagram
-                    </a>
+                    <div class="redes">
+                        <a class="menu__redes menu__redes--solo" href="https://wa.me/573024518650" target="_blank" rel="noopener" aria-label="Escribir a Corte Fino por WhatsApp">
+                            <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>
+                        </a>
+                        <a class="menu__redes menu__redes--solo" href="https://www.instagram.com/barberia__cortefino/" target="_blank" rel="noopener" aria-label="Instagram de Corte Fino">
+                            <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#instagram"/></svg>
+                        </a>
+                        <a class="menu__redes menu__redes--solo" href="https://www.tiktok.com/@barberia__cortefino" target="_blank" rel="noopener" aria-label="TikTok de Corte Fino">
+                            <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#tiktok"/></svg>
+                        </a>
+                    </div>
                 </div>
                 <a class="tecla tecla--cita" href="cita.html">
                     <span class="tecla__nombre corte" data-texto="Separar cita">Separar cita</span>
@@ -206,9 +211,8 @@
 
             <div class="portada__texto">
                 <div>
-                    <!-- "De barrio" va mate y "pero elegante" en cromo, como el logo -->
                     <h1><span class="corte lema" data-texto="De barrio">De barrio</span> <span class="corte lema lema--cromo" data-texto="pero elegante">pero elegante</span></h1>
-                    <p>Barbería y ropa en Buga</p>
+                    <p>Barbería en Buga</p>
                 </div>
                 <div class="portada__botones">
                     <a class="tecla tecla--cita" href="cita.html">
@@ -216,9 +220,9 @@
                         <span class="tecla__dato">Desde $20.000</span>
                         <svg class="tecla__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H20M13 5l7 7-7 7"/></svg>
                     </a>
-                    <a class="tecla" href="#ropa">
-                        <span class="tecla__nombre corte" data-texto="Ropa">Ropa</span>
-                        <span class="tecla__dato">En camino</span>
+                    <a class="tecla" href="#cortes">
+                        <span class="tecla__nombre corte" data-texto="Cortes">Cortes</span>
+                        <span class="tecla__dato">Mírelos</span>
                         <svg class="tecla__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H20M13 5l7 7-7 7"/></svg>
                     </a>
                 </div>
@@ -228,21 +232,29 @@
 
         <!-- ===== CORTES HECHOS EN LA BARBERÍA: fotos y videos del cliente (js/cortes.js prende uno a la vez) ===== -->
         <section class="motilados" id="cortes">
-            <h2 class="ancho">Sí motilamos. <span class="titulo-cromo">Mire cómo quedan</span></h2>
-            <ul class="motilados__fila" id="motilados" tabindex="0" aria-label="Cortes hechos en Corte Fino">
-                <li class="motilado motilado--foto-3"><img src="img/cortes/foto-3.webp" alt="Corte bajo con degradado y línea recta en la frente" width="880" height="1100" loading="lazy"></li>
-                <li class="motilado motilado--corte-1"><video data-src="video/corte-1.mp4" poster="img/cortes/corte-1.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte rizado con degradado alto, visto de lado a lado"></video></li>
-                <li class="motilado motilado--barbero"><video data-src="video/barbero.mp4" poster="img/cortes/barbero.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="El barbero motilando con navaja a un cliente"></video></li>
-                <li class="motilado motilado--foto-1"><img src="img/cortes/foto-1.webp" alt="Corte largo atrás con los lados rapados, y mascarilla negra en la nariz" width="880" height="1100" loading="lazy"></li>
-                <li class="motilado motilado--corte-2"><video data-src="video/corte-2.mp4" poster="img/cortes/corte-2.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte corto arriba con degradado a los lados, visto de lado a lado"></video></li>
-                <li class="motilado motilado--foto-2"><img src="img/cortes/foto-2.webp" alt="Corte con flequillo, degradado a los lados y largo atrás" width="880" height="1100" loading="lazy"></li>
-            </ul>
+            <h2 class="ancho">Sí motilamos. <span class="motilados__senal"><span class="titulo-cromo">Hábleme de eso</span> <svg class="motilados__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V21M4 13l8 8 8-8"/></svg></span></h2>
+            <div class="motilados__fila" id="motilados" tabindex="0" role="group" aria-label="Cortes hechos en Corte Fino">
+                <ul class="motilados__hilera">
+                    <li class="motilado motilado--corte-4"><video data-src="video/corte-4.mp4" data-poster="img/cortes/corte-4.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte bien bajo con los lados rapados y largo atrás"></video></li>
+                    <li class="motilado motilado--corte-1"><video data-src="video/corte-1.mp4" data-poster="img/cortes/corte-1.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte rizado con degradado alto, visto de lado a lado"></video></li>
+                    <li class="motilado motilado--barbero"><video data-src="video/barbero.mp4" data-poster="img/cortes/barbero.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="El barbero motilando con navaja a un cliente"></video></li>
+                    <li class="motilado motilado--corte-7"><video data-src="video/corte-7.mp4" data-poster="img/cortes/corte-7.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte con la frente cuadrada, degradado a los lados y largo atrás"></video></li>
+                    <li class="motilado motilado--foto-1"><img src="img/cortes/foto-1.webp" alt="Corte largo atrás con los lados rapados, y mascarilla negra en la nariz" width="880" height="1100" loading="lazy"></li>
+                    <li class="motilado motilado--corte-6"><video data-src="video/corte-6.mp4" data-poster="img/cortes/corte-6.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Cabeza rapada y barba perfilada"></video></li>
+                </ul>
+                <ul class="motilados__hilera">
+                    <li class="motilado motilado--foto-3"><img src="img/cortes/foto-3.webp" alt="Corte bajo con degradado y línea recta en la frente" width="880" height="1100" loading="lazy"></li>
+                    <li class="motilado motilado--corte-5"><video data-src="video/corte-5.mp4" data-poster="img/cortes/corte-5.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte con flequillo corto, degradado a los lados y largo atrás"></video></li>
+                    <li class="motilado motilado--corte-2"><video data-src="video/corte-2.mp4" data-poster="img/cortes/corte-2.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte corto arriba con degradado a los lados, visto de lado a lado"></video></li>
+                    <li class="motilado motilado--corte-3"><video data-src="video/corte-3.mp4" data-poster="img/cortes/corte-3.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte bajo con la frente marcada y degradado a los lados"></video></li>
+                    <li class="motilado motilado--foto-2"><img src="img/cortes/foto-2.webp" alt="Corte con flequillo, degradado a los lados y largo atrás" width="880" height="1100" loading="lazy"></li>
+                </ul>
+            </div>
         </section>
 
         <!-- ===== DIBUJOS DE LOS SERVICIOS (cada renglón de la lista usa el suyo: icono- más el id del servicio) ===== -->
         <svg class="dibujos" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
-                <!-- La cara es de cromo; el pelo, la barba y la mascarilla son negros con brillo -->
                 <linearGradient id="cromo-cara" gradientUnits="userSpaceOnUse" x1="38" y1="26" x2="56" y2="80">
                     <stop offset="0" stop-color="#ffffff"/>
                     <stop offset=".5" stop-color="#ccd2db"/>
@@ -282,7 +294,6 @@
                     <stop offset="1" stop-color="#0a4dff"/>
                 </linearGradient>
 
-                <!-- Media tijera, parada en el tornillo (0, 0). La otra mitad es la misma al revés -->
                 <g id="media-tijera">
                     <path fill="url(#acero)" d="M-4.6 5 -4 -7 .6 -43 .6 5Z"/>
                     <path fill="url(#acero-sombra)" d="M.6 -43 4 -7 4.6 5 .6 5Z"/>
@@ -298,7 +309,6 @@
                     <circle r="3.3" fill="#16171a" stroke="#ffffff" stroke-width="1.4"/>
                 </g>
 
-                <!-- Cabeza motilada: orejas, cara, degradado a los lados y copete -->
                 <g id="cabeza">
                     <path fill="#8d95a2" d="M30 45c-5-3-7 1-6 5s4 8 7 7zM66 45c5-3 7 1 6 5s-4 8-7 7z"/>
                     <path fill="url(#cromo-cara)" d="M30 26h36l1 28c0 9-4 15-9 20q-10 9-20 0C33 69 29 63 29 54z"/>
@@ -310,12 +320,10 @@
                     <path fill="none" stroke="#6b7380" stroke-width="1.5" stroke-linecap="round" d="M46.5 49l-1 7q2.5 2 5 0"/>
                     <path fill="none" stroke="#4a505b" stroke-width="2" stroke-linecap="round" d="M42.5 64.5q5.5 1.5 11 0"/>
                 </g>
-                <!-- La barba perfilada: línea limpia en la mejilla y bigote unido -->
                 <g id="barba">
                     <path fill="url(#negro-brillo)" stroke="#a9b1bd" stroke-width="1.2" stroke-linejoin="round" fill-rule="evenodd" d="M29.5 48l3 1c1 6 3 9 7 10.5q4.5-3 8.5-1 4-2 8.5 1c4-1.5 6-4.5 7-10.5l3-1c2 13 0 21-6 27q-12.5 11-25 0c-6-6-8-14-6-27zM41.5 64q6.5-3.5 13 0-6.5 4.5-13 0z"/>
                     <path fill="none" stroke="#8f98a6" stroke-width="1.2" stroke-linecap="round" d="M35 64q2 7 7 11M61 64q-2 7-7 11M48 71v7"/>
                 </g>
-                <!-- La mascarilla negra, con el reflejo de cuando está fresca -->
                 <g id="mascarilla">
                     <path fill="url(#negro-brillo)" fill-rule="evenodd" d="M36 32q12 3 24 0l3.5 10 .5 13c0 7-3 11-7 15q-9 8-18 0c-4-4-7-8-7-15l.5-13zM34 46.5q6-8 12.5-.5-5.5 6.500-12.5.5zM62 46.5q-6-8-12.5-.5 5.5 6.500 12.5.5zM40.5 64.5q7.5-5.5 15 0-7.5 6-15 0z"/>
                     <path fill="none" stroke="#e6e9ee" stroke-width="1.6" stroke-linecap="round" d="M39 36.5q5 1.3 10 1.100M49.5 48v8M36 55q.5 6 4 10"/>
@@ -336,7 +344,6 @@
                 <use href="#barba"/>
             </symbol>
 
-            <!-- El completo: todo junto, con la tijera cruzada atrás como un escudo -->
             <symbol id="icono-completo" viewBox="0 3 96 96">
                 <use class="tijera--cruzada" href="#tijera" transform="translate(48 59) scale(1.2)"/>
                 <g transform="translate(9.6 5) scale(.8)">
@@ -347,7 +354,6 @@
                 </g>
             </symbol>
 
-            <!-- Los tres pasos para separar el cupo. Lo azul es lo que uno hace en cada paso -->
             <symbol id="icono-hora" viewBox="0 0 96 96">
                 <path fill="url(#negro-brillo)" stroke="url(#acero)" stroke-width="2.4" d="M12 18h72v66H12z"/>
                 <path fill="url(#cromo-cara)" d="M12 18h72v17H12z"/>
@@ -386,7 +392,7 @@
             <div class="ancho precios__cuadro">
                 <div class="precios__intro">
                     <h2>¿Cuánto vale <span class="titulo-cromo">la motilada?</span></h2>
-                    <p>Toque el servicio que quiere y escoja la hora. Se atiende con cita.</p>
+                    <p>Toque el servicio que quiere y escoja la hora. Se atiende con cita y se demora de 30 a 40 minutos.</p>
                 </div>
                 <ul class="lista-precios" id="lista-precios"></ul>
             </div>
@@ -396,7 +402,6 @@
         <section class="separar">
             <div class="ancho">
                 <h2>Así separa <span class="titulo-cromo">su cupo</span></h2>
-                <!-- La tijera corta el camino de un paso al otro a medida que se baja (js/recorrido.js) -->
                 <div class="recorrido" id="recorrido">
                     <div class="camino" aria-hidden="true">
                         <span class="camino__cortado"></span>
@@ -410,7 +415,7 @@
                         </li>
                         <li class="paso">
                             <h3>Haga la transferencia</h3>
-                            <p>Por Nequi o al banco. Le guardamos el cupo 30 minutos mientras paga.</p>
+                            <p>Se paga por adelantado, por Nequi. Le guardamos el cupo 30 minutos mientras paga.</p>
                             <svg class="paso__dibujo" viewBox="0 0 96 96" aria-hidden="true"><use href="#icono-transferencia"/></svg>
                         </li>
                         <li class="paso">
@@ -420,23 +425,8 @@
                         </li>
                     </ol>
                 </div>
+                <p class="separar__regla">¿No puede venir? Cambie la hora en la página, una vez y mínimo 3 horas antes. No hay devolución.</p>
                 <a class="boton boton--grande separar__boton" href="cita.html"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>Separar cita</a>
-            </div>
-        </section>
-
-        <!-- ===== ROPA (aquí va la tienda cuando lleguen las fotos, tallas y precios) ===== -->
-        <section class="ropa" id="ropa">
-            <div class="ancho ropa__cuadro">
-                <div class="ropa__texto">
-                    <h2>La ropa <span class="titulo-cromo">viene en camino</span></h2>
-                    <p>Estamos preparando las prendas. Mientras tanto, pille lo nuevo en Instagram.</p>
-                    <a class="boton boton--grande" href="https://www.instagram.com/barberia__cortefino/" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#instagram"/></svg>Ver Instagram</a>
-                </div>
-                <p class="ropa__pista">¿Quiere ver? <span class="solo-mouse">Alúmbrela con el mouse.</span><span class="solo-dedo">Alúmbrela con el dedo.</span></p>
-                <!-- La luz la pone js/camiseta.js. Si no puede, queda este dibujo -->
-                <div class="camiseta" id="camiseta">
-                    <img src="img/camiseta.svg" alt="Camiseta negra con las iniciales de Corte Fino" width="600" height="600" loading="lazy">
-                </div>
             </div>
         </section>
 
@@ -458,8 +448,8 @@
                         <dd>9:00 a. m. a 2:00 p. m.</dd>
                     </div>
                     <div>
-                        <dt><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#billete"/></svg>Pagos</dt>
-                        <dd>Nequi y transferencia</dd>
+                        <dt><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#nequi"/></svg>Pagos</dt>
+                        <dd>Por adelantado, por Nequi</dd>
                     </div>
                 </dl>
             </div>
@@ -477,7 +467,6 @@
                                 <stop offset="1" stop-color="#b9cbff" stop-opacity="0"/>
                             </radialGradient>
                         </defs>
-                        <!-- Por la Calle 18, desde la Carrera 10 hasta la puerta -->
                         <path class="mapa__ruta" pathLength="100" d="M1040 793 752 658 656 613 500 540"/>
                         <g class="mapa__brillo">
                             <ellipse cx="500" cy="540" rx="130" ry="5" fill="url(#resplandor)"/>
@@ -502,10 +491,20 @@
             <img src="img/logo-nombre.svg" alt="Corte Fino" width="232" height="56" loading="lazy">
             <span class="fulgor" aria-hidden="true"></span>
             <p class="pie__lema titulo-cromo">De barrio pero elegante</p>
-            <a class="menu__redes" href="https://www.instagram.com/barberia__cortefino/" target="_blank" rel="noopener">
-                <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#instagram"/></svg>
-                @barberia__cortefino
+            <a class="menu__redes" href="https://wa.me/573024518650" target="_blank" rel="noopener">
+                <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>
+                302 451 8650
             </a>
+            <div class="redes">
+                <a class="menu__redes" href="https://www.instagram.com/barberia__cortefino/" target="_blank" rel="noopener">
+                    <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#instagram"/></svg>
+                    Instagram
+                </a>
+                <a class="menu__redes" href="https://www.tiktok.com/@barberia__cortefino" target="_blank" rel="noopener">
+                    <svg class="icono" aria-hidden="true"><use href="img/iconos.svg#tiktok"/></svg>
+                    TikTok
+                </a>
+            </div>
         </div>
         <!-- Firma del desarrollador -->
         <a class="firma" href="https://estebandev.online/" target="_blank" rel="noopener">
@@ -534,7 +533,6 @@
     <script src="js/recorrido.js"></script>
     <script src="js/relieve.js"></script>
     <script src="js/pelo.js"></script>
-    <script src="js/camiseta.js"></script>
     <script src="js/destellos.js"></script>
 </body>
 

@@ -9,11 +9,11 @@
     --hueso: #efede7;
     --carbon: #1b1c1f;
     --carbon-claro: #2b2d32;  /* Líneas y bordes sobre negro */
-    --plata: #a7abb2;         /* Textos de apoyo */
-    --azul: #0a4dff;          /* Azul eléctrico: botones y el corte */
+    --plata: #a7abb2;
+    --azul: #0a4dff;
     --azul-oscuro: #0036d1;
-    --charol-azul: linear-gradient(144deg, #2a66ff 0%, #0a4dff 46%, #0038dc 46.4%, #0a4dff 100%); /* El azul con brillo de los botones */
-    --gris-hueso: #55565b;    /* Textos de apoyo sobre hueso */
+    --charol-azul: linear-gradient(144deg, #2a66ff 0%, #0a4dff 46%, #0038dc 46.4%, #0a4dff 100%);
+    --gris-hueso: #55565b;
 
     --letra-titulo: 'Grenze Gotisch', 'Times New Roman', serif;
     --letra-texto: 'Instrument Sans', system-ui, sans-serif;
@@ -158,7 +158,7 @@ img {
     min-height: 2.75rem;
     padding: 0.6rem 1.25rem;
     border: 1px solid var(--azul);
-    border-top-color: #8fb0ff; /* El filo de luz */
+    border-top-color: #8fb0ff;
     font-weight: 600;
     line-height: 1.2;
     text-align: center;
@@ -233,6 +233,7 @@ img {
     min-height: 36rem;
     overflow: hidden;
     touch-action: pan-y; /* De lado se motila; hacia abajo se sigue bajando la página */
+    content-visibility: auto; /* Al salir de la pantalla deja de gastar */
 }
 
 .portada picture {
@@ -379,7 +380,6 @@ img {
     gap: 0.6rem;
 }
 
-/* Las mismas teclas del menú, más compactas para que quepan las dos */
 .portada .tecla {
     column-gap: 0.4rem;
     min-height: 4.75rem;
@@ -440,7 +440,8 @@ img {
     .lema,
     .lema::before,
     .lema::after,
-    .portada__pista svg {
+    .portada__pista svg,
+    .motilados__flecha {
         animation: none;
     }
 }
@@ -494,7 +495,17 @@ img {
     --tira: min(78vw, 27rem);
     padding-top: var(--aire);
     padding-bottom: 2.5rem;
-    overflow: hidden;
+    overflow: clip;
+}
+
+/* El filo de la persiana: tapa la portada al subir */
+.motilados::before {
+    content: '';
+    display: block;
+    height: 0.45rem;
+    margin-top: calc(var(--aire) * -1);
+    margin-bottom: calc(var(--aire) - 0.45rem);
+    background: linear-gradient(180deg, #f4f6f9, #8d95a2 45%, #3a3e46 52%, #a7abb2);
 }
 
 .motilados__fila {
@@ -505,6 +516,11 @@ img {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+}
+
+/* En celular las dos hileras se leen como una sola; en computador van una sobre otra */
+.motilados__hilera {
+    display: contents;
 }
 
 .motilados__fila::-webkit-scrollbar {
@@ -518,7 +534,8 @@ img {
     clip-path: polygon(var(--diagonal) 0, 100% 0, calc(100% - var(--diagonal)) 100%, 0 100%);
 }
 
-.motilado + .motilado {
+.motilado + .motilado,
+.motilados__hilera + .motilados__hilera .motilado:first-child {
     margin-left: calc(var(--diagonal) * -1);
 }
 
@@ -543,6 +560,22 @@ img {
     filter: none;
 }
 
+/* La flecha del título señala los cortes */
+.motilados__senal {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.motilados__flecha {
+    flex: none;
+    width: 0.8em;
+    fill: none;
+    stroke: var(--hueso);
+    stroke-width: 3;
+    animation: baje 1.8s ease-in-out infinite;
+}
+
 /* La segunda parte del título, en cromo como la portada */
 .titulo-cromo {
     display: block;
@@ -558,7 +591,6 @@ img {
     gap: 0.75rem;
 }
 
-/* Cada servicio es una tecla negra brillante, como las del menú */
 .precio {
     position: relative;
     display: grid;
@@ -579,7 +611,6 @@ img {
     transform: scale(0.98);
 }
 
-/* El dibujo va hundido en la tecla */
 .precio__dibujo {
     width: 4.4rem;
     height: 4.4rem;
@@ -643,12 +674,11 @@ img {
 
 /* ===== CÓMO SE SEPARA LA CITA ===== */
 .separar {
-    overflow: hidden; /* La tijera no debe ensanchar la página */
+    overflow: hidden;
     padding-block: var(--aire);
 }
 
 .recorrido {
-    --avance: 1;              /* Cuánto lleva cortado la tijera, de 0 a 1 */
     --riel: 2.75rem;          /* Espacio para el camino */
     position: relative;
     margin-block: 2.75rem 0;
@@ -674,7 +704,6 @@ img {
     width: 6px;
     border-inline: 1px solid #dfe3ea;
     background: #000000;
-    transform: scaleY(var(--avance));
     transform-origin: top;
 }
 
@@ -683,7 +712,7 @@ img {
     top: 0;
     bottom: 0;
     left: -1px;
-    transform: translateY(calc(var(--avance) * 100%));
+    transform: translateY(100%);
 }
 
 .camino__tijera svg {
@@ -762,57 +791,15 @@ img {
     }
 }
 
-/* En celular ya está el botón fijo de abajo */
+/* La regla de los cambios, clara antes de separar */
+.separar__regla {
+    margin-top: 2.5rem;
+    font-weight: 600;
+    color: var(--hueso);
+}
+
 .separar__boton {
     display: none;
-}
-
-/* ===== ROPA ===== */
-.ropa {
-    overflow: hidden;
-    padding-block: var(--aire);
-    background: #050506;
-}
-
-.ropa__cuadro {
-    display: grid;
-    justify-items: start;
-}
-
-.ropa__texto p {
-    max-width: 24rem;
-    margin-block: 1.25rem 2rem;
-    color: var(--plata);
-}
-
-/* La camiseta se sale un poco de los márgenes para que la luz no se corte */
-.camiseta {
-    position: relative;
-    justify-self: center;
-    width: min(100% + 2.5rem, 36rem);
-    aspect-ratio: 1;
-    margin-inline: -1.25rem;
-}
-
-.camiseta img {
-    width: 82%;
-    margin: 9%;
-}
-
-.camiseta__luz {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-.esta-lista img {
-    visibility: hidden;
-}
-
-.ropa__pista {
-    margin-top: 1.25rem;
-    font-size: 1rem;
 }
 
 /* ===== DÓNDE ESTAMOS ===== */
@@ -852,7 +839,6 @@ img {
     line-height: 1.35;
 }
 
-/* Hundidos, como los dibujos de los pasos: se ven, pero no se tocan */
 .horario .icono {
     position: absolute;
     top: calc(50% - 1.375rem);
@@ -998,7 +984,10 @@ img {
     justify-items: center;
 }
 
-/* La línea de luz debajo del logo */
+.pie__cuadro .redes {
+    margin-top: 0.75rem;
+}
+
 .fulgor {
     width: min(100%, 26rem);
     height: 1.5rem;
@@ -1027,7 +1016,6 @@ img {
     color: var(--plata);
 }
 
-/* La firma de quien hizo la página */
 .firma {
     display: flex;
     align-items: center;
@@ -1061,7 +1049,6 @@ img {
     width: 2rem;
 }
 
-/* La iguana parpadea de vez en cuando */
 .firma__parpado {
     opacity: 0;
     animation: parpadear 5s linear infinite;
@@ -1084,9 +1071,83 @@ img {
     }
 }
 
+/* ===== MOVIMIENTO AL BAJAR =====
+   Lo hace el navegador solo, sin JavaScript. El que no lo soporte muestra todo quieto */
+
+/* El rayón de aerosol debajo de los títulos */
+:is(.motilados, .precios, .separar, .donde) h2::after {
+    content: '';
+    display: block;
+    width: min(17rem, 72%);
+    aspect-ratio: 690 / 130;
+    margin-top: 0.35rem;
+    background: url('../img/trazo.webp') center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        /* La portada se queda atrás y la sección de los cortes la va tapando */
+        .portada {
+            view-timeline: --portada;
+        }
+
+        .portada > * {
+            animation: quedarse-atras linear both;
+            animation-timeline: --portada;
+            animation-range: exit 0% exit 100%;
+        }
+
+        :is(.motilados, .precios, .separar, .donde) h2::after {
+            animation: rayar linear both;
+            animation-timeline: view();
+            animation-range: entry 100% cover 38%;
+        }
+
+        .motilados__fila {
+            animation: entrar-de-lado linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+
+        .lista-precios > li {
+            animation: subir linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 90%;
+        }
+    }
+}
+
+@keyframes quedarse-atras {
+    to {
+        transform: translateY(34svh);
+    }
+}
+
+@keyframes rayar {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes entrar-de-lado {
+    from {
+        transform: translateX(22vw);
+    }
+}
+
+@keyframes subir {
+    from {
+        opacity: 0.25;
+        transform: translateY(3.5rem);
+    }
+}
+
 /* ===== AJUSTES POR PANTALLA ===== */
 
-/* Tablet */
 @media (min-width: 48rem) {
     :root {
         --margen: 2.5rem;
@@ -1127,26 +1188,8 @@ img {
         text-align: left;
     }
 
-    .ropa__cuadro {
-        grid-template-columns: 2fr 3fr;
-        column-gap: 2rem;
-    }
-
-    .camiseta {
-        grid-area: 1 / 2 / span 2;
-    }
-
-    .ropa__texto {
-        align-self: end;
-    }
-
-    .ropa__pista {
-        align-self: start;
-    }
-
 }
 
-/* Computador */
 @media (min-width: 64rem) {
     /* El mapa va a la derecha y el corte baja por su lado izquierdo */
     .donde {
@@ -1196,7 +1239,6 @@ img {
         grid-template-columns: 15rem 10.5rem;
     }
 
-    /* En computador los pasos van uno al lado del otro y la tijera corta hacia la derecha */
     .recorrido {
         margin-block: 4.5rem 3rem;
         padding: 3.5rem 0 0;
@@ -1216,13 +1258,12 @@ img {
         height: 6px;
         border-block: 1px solid #dfe3ea;
         border-inline: 0;
-        transform: scaleX(var(--avance));
         transform-origin: left;
     }
 
     .camino__tijera {
         inset: -1px 0 auto;
-        transform: translateX(calc(var(--avance) * 100%));
+        transform: translateX(100%);
     }
 
     .camino__tijera svg {
@@ -1258,9 +1299,9 @@ img {
 
     .separar__boton {
         display: inline-flex;
+        margin-top: 1.5rem;
     }
 
-    /* Las seis tiras caben de lado a lado y la prendida se abre */
     .motilados {
         --diagonal: 5rem;
     }
@@ -1270,11 +1311,21 @@ img {
         margin-inline: auto;
         padding: 0;
         overflow: visible;
+        flex-direction: column;
+    }
+
+    .motilados__hilera {
+        display: flex;
+        gap: 0.4rem;
+    }
+
+    .motilados__hilera + .motilados__hilera .motilado:first-child {
+        margin-left: 0;
     }
 
     .motilado {
         flex: 1 1 0;
-        height: 34rem;
+        height: 28rem;
         transition: flex-grow 600ms var(--salida);
     }
 
@@ -1282,7 +1333,46 @@ img {
         flex-grow: 2.7;
     }
 
-    /* En computador los servicios se ven como cuatro tarjetas */
+    /* Las hileras se cruzan al bajar y las tarjetas llegan una detrás de otra */
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+            .motilados__fila {
+                animation: none;
+            }
+
+            .motilados__hilera {
+                animation: cruzar linear both;
+                animation-timeline: view();
+            }
+
+            .motilados__hilera + .motilados__hilera {
+                animation-direction: reverse;
+            }
+
+            .lista-precios > li:nth-child(2) {
+                animation-range: entry 12% entry 105%;
+            }
+
+            .lista-precios > li:nth-child(3) {
+                animation-range: entry 24% entry 120%;
+            }
+
+            .lista-precios > li:nth-child(4) {
+                animation-range: entry 36% entry 135%;
+            }
+        }
+    }
+
+    @keyframes cruzar {
+        from {
+            transform: translateX(4%);
+        }
+
+        to {
+            transform: translateX(-4%);
+        }
+    }
+
     .lista-precios {
         grid-template-columns: repeat(4, 1fr);
         gap: 1.25rem;
@@ -1318,7 +1408,6 @@ img {
     }
 }
 
-/* Solo con mouse */
 @media (hover: hover) and (pointer: fine) {
     .firma:hover .firma__insignia {
         transform: rotate(-10deg) scale(1.1);

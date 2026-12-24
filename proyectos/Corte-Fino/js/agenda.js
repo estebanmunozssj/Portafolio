@@ -70,11 +70,13 @@ const Agenda = (() => {
 
 const ERRORES = {
     ocupado: 'Ese cupo se acaba de ocupar. Escoja otra hora.',
-    muchas: 'Ese celular ya tiene varias citas sin confirmar. Escríbanos por Instagram.',
+    muchas: 'Ese celular ya tiene varias citas sin confirmar. Escríbanos por WhatsApp.',
     nombre: 'Escriba el nombre.',
     celular: 'Escriba un celular de 10 números que empiece por 3.',
     permiso: 'Marque la casilla para poder guardar su cita.',
     ya_pago: 'Esa cita ya está en revisión. Escríbanos para cambiarla.',
+    sin_cambios: 'Esa cita ya se cambió una vez. Escríbanos por WhatsApp.',
+    tarde: 'Ya falta muy poco para cambiar esa cita. Escríbanos por WhatsApp.',
     no_existe: 'Esa cita ya no está en la agenda.',
     pin: 'Ese no es el PIN.',
     bloqueado: 'Demasiados intentos. Espere 10 minutos.',

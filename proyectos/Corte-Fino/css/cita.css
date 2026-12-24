@@ -348,6 +348,15 @@
     background: var(--carbon);
 }
 
+.cuenta .icono {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.cuenta .boton {
+    margin-left: auto;
+}
+
 .cuenta span {
     display: block;
     font-size: 0.9375rem;
@@ -358,6 +367,33 @@
     font-size: 1.375rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+}
+
+/* Celular angosto: la tarjeta del pago se aprieta para que quepa el botón */
+@media (max-width: 24rem) {
+    .cuenta {
+        gap: 0.65rem;
+        padding: 1rem 0.75rem;
+    }
+
+    .cuenta .icono {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+    .cuenta strong {
+        font-size: 1.1875rem;
+    }
+
+    .cuenta .boton {
+        padding-inline: 0.75rem;
+    }
+}
+
+/* Lo que hay que saber antes de transferir */
+.regla-pago {
+    margin-bottom: 1rem;
+    color: var(--hueso);
 }
 
 [data-paso="pago"] > .boton {
@@ -376,6 +412,61 @@
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 2rem;
+}
+
+/* La regla de los cambios, debajo de cómo va la cita */
+[data-paso="listo"] .listo__cambio {
+    margin-top: 0.75rem;
+    color: var(--plata);
+}
+
+/* ===== CLIENTE QUE VUELVE: sus citas y "lo mismo de siempre" ===== */
+.siempre,
+.mis-citas {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--carbon-claro);
+    background: var(--carbon);
+}
+
+.siempre h2,
+.mis-citas h2 {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+}
+
+.siempre .boton {
+    width: 100%;
+}
+
+.siempre .volver {
+    margin-top: 1rem;
+}
+
+.mis-citas ul {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.mis-citas .boton {
+    width: 100%;
+}
+
+.mis-citas .boton::first-letter {
+    text-transform: uppercase;
+}
+
+/* ===== CAMBIAR LA HORA ===== */
+.cambio {
+    margin-top: 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--azul);
+    background: #0b0d14;
+}
+
+.cambio .boton {
+    width: 100%;
+    margin-top: 1rem;
 }
 
 /* ===== EL TIQUETE =====
@@ -411,7 +502,6 @@
     line-height: 1;
 }
 
-/* El sello de caucho */
 .tiquete__sello {
     margin-left: auto;
     padding: 0.25rem 0.6rem;
@@ -481,7 +571,6 @@
 
 /* ===== AJUSTES POR PANTALLA ===== */
 
-/* Computador */
 @media (min-width: 60rem) {
     .cita {
         padding-top: 3rem;
@@ -519,7 +608,6 @@
     }
 }
 
-/* Solo con mouse */
 @media (hover: hover) and (pointer: fine) {
     .dia:hover,
     .hora:not(:disabled):hover {

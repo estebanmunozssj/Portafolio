@@ -16,7 +16,7 @@ Hago páginas web a la medida para negocios locales: menú o catálogo, ubicaci�
 | Proyecto | Estado | Qué es | Sitio |
 |---|---|---|---|
 | Piamonte Café | En construcción (cliente real) | Página para un café de Yotoco: menú, ubicación y reservas por WhatsApp. | [Ver](https://estebandev.online/proyectos/Piamonte-Cafe/) |
-| Corte Fino | En construcción (cliente real) | Página para una barbería y tienda de ropa de Buga: precios, cortes y citas en línea. | [Ver](https://estebandev.online/proyectos/Corte-Fino/) |
+| Corte Fino | En construcción (cliente real) | Página para una barbería de Buga: precios, cortes y citas en línea. | [Ver](https://estebandev.online/proyectos/Corte-Fino/) |
 | Juego de rutas por Yotoco | En construcción | Recorrido por el pueblo con códigos QR, sellos y álbum de postales. Está en su propio repositorio. | Pronto |
 
 ## Servicios

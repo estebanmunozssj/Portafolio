@@ -7,7 +7,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Separar cita | Corte Fino, Buga</title>
-    <meta name="description" content="Escoja servicio, día y hora en Corte Fino, Buga. El cupo se separa con transferencia por Nequi o banco.">
+    <meta name="description" content="Escoja servicio, día y hora en Corte Fino, Buga. El cupo se separa pagando por adelantado por Nequi.">
     <meta name="theme-color" content="#0a0a0b">
     <!-- Mientras esté en prueba, Google no la muestra. Quitar esta línea al publicar -->
     <meta name="robots" content="noindex">
@@ -37,7 +37,6 @@
         <!-- ===== DIBUJOS DE LOS SERVICIOS (los mismos de index.html) ===== -->
         <svg class="dibujos" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
-                <!-- La cara es de cromo; el pelo, la barba y la mascarilla son negros con brillo -->
                 <linearGradient id="cromo-cara" gradientUnits="userSpaceOnUse" x1="38" y1="26" x2="56" y2="80">
                     <stop offset="0" stop-color="#ffffff"/>
                     <stop offset=".5" stop-color="#ccd2db"/>
@@ -64,7 +63,6 @@
                 </linearGradient>
 
 
-                <!-- Media tijera, parada en el tornillo (0, 0). La otra mitad es la misma al revés -->
                 <g id="media-tijera">
                     <path fill="url(#acero)" d="M-4.6 5 -4 -7 .6 -43 .6 5Z"/>
                     <path fill="url(#acero-sombra)" d="M.6 -43 4 -7 4.6 5 .6 5Z"/>
@@ -80,7 +78,6 @@
                     <circle r="3.3" fill="#16171a" stroke="#ffffff" stroke-width="1.4"/>
                 </g>
 
-                <!-- Cabeza motilada: orejas, cara, degradado a los lados y copete -->
                 <g id="cabeza">
                     <path fill="#8d95a2" d="M30 45c-5-3-7 1-6 5s4 8 7 7zM66 45c5-3 7 1 6 5s-4 8-7 7z"/>
                     <path fill="url(#cromo-cara)" d="M30 26h36l1 28c0 9-4 15-9 20q-10 9-20 0C33 69 29 63 29 54z"/>
@@ -92,12 +89,10 @@
                     <path fill="none" stroke="#6b7380" stroke-width="1.5" stroke-linecap="round" d="M46.5 49l-1 7q2.5 2 5 0"/>
                     <path fill="none" stroke="#4a505b" stroke-width="2" stroke-linecap="round" d="M42.5 64.5q5.5 1.5 11 0"/>
                 </g>
-                <!-- La barba perfilada: línea limpia en la mejilla y bigote unido -->
                 <g id="barba">
                     <path fill="url(#negro-brillo)" stroke="#a9b1bd" stroke-width="1.2" stroke-linejoin="round" fill-rule="evenodd" d="M29.5 48l3 1c1 6 3 9 7 10.5q4.5-3 8.5-1 4-2 8.5 1c4-1.5 6-4.5 7-10.5l3-1c2 13 0 21-6 27q-12.5 11-25 0c-6-6-8-14-6-27zM41.5 64q6.5-3.5 13 0-6.5 4.5-13 0z"/>
                     <path fill="none" stroke="#8f98a6" stroke-width="1.2" stroke-linecap="round" d="M35 64q2 7 7 11M61 64q-2 7-7 11M48 71v7"/>
                 </g>
-                <!-- La mascarilla negra, con el reflejo de cuando está fresca -->
                 <g id="mascarilla">
                     <path fill="url(#negro-brillo)" fill-rule="evenodd" d="M36 32q12 3 24 0l3.5 10 .5 13c0 7-3 11-7 15q-9 8-18 0c-4-4-7-8-7-15l.5-13zM34 46.5q6-8 12.5-.5-5.5 6.500-12.5.5zM62 46.5q-6-8-12.5-.5 5.5 6.500 12.5.5zM40.5 64.5q7.5-5.5 15 0-7.5 6-15 0z"/>
                     <path fill="none" stroke="#e6e9ee" stroke-width="1.6" stroke-linecap="round" d="M39 36.5q5 1.3 10 1.100M49.5 48v8M36 55q.5 6 4 10"/>
@@ -118,7 +113,6 @@
                 <use href="#barba"/>
             </symbol>
 
-            <!-- El completo: todo junto, con la tijera cruzada atrás como un escudo -->
             <symbol id="icono-completo" viewBox="0 3 96 96">
                 <use class="tijera--cruzada" href="#tijera" transform="translate(48 59) scale(1.2)"/>
                 <g transform="translate(9.6 5) scale(.8)">
@@ -139,7 +133,6 @@
 
         <div class="cita__cuadro">
             <div class="cita__pasos">
-                <!-- La tijera va cortando a medida que se avanza -->
                 <div class="avance" id="avance">
                     <p id="avance-texto">Paso 1 de 4</p>
                     <div class="avance__linea" aria-hidden="true">
@@ -152,16 +145,35 @@
                 <!-- ===== PASO 1: SERVICIO ===== -->
                 <section data-paso="servicio">
                     <h1 tabindex="-1">¿Qué se va <span class="titulo-cromo">a hacer?</span></h1>
+
+                    <!-- Las citas que ya tiene en este celular, si son varias o quiere otra -->
+                    <div class="mis-citas" id="mis-citas" hidden>
+                        <h2>Sus citas</h2>
+                        <ul id="mis-citas-lista"></ul>
+                    </div>
+
+                    <!-- Para el que ya vino: un solo toque y escoge la hora -->
+                    <div class="siempre" id="siempre" hidden>
+                        <h2 id="siempre-saludo"></h2>
+                        <button class="boton boton--grande" type="button" id="siempre-boton"></button>
+                        <button class="volver" type="button" id="olvidar">No soy yo, borrar estos datos</button>
+                    </div>
+
                     <div class="opciones" id="servicios"></div>
                 </section>
 
                 <!-- ===== PASO 2: DÍA Y HORA ===== -->
                 <section data-paso="hora" hidden>
-                    <h1 tabindex="-1">¿Cuándo <span class="titulo-cromo">viene?</span></h1>
+                    <h1 tabindex="-1" id="hora-titulo">¿Cuándo <span class="titulo-cromo">viene?</span></h1>
                     <div class="dias" id="dias" role="group" aria-label="Días con cupo"></div>
                     <p class="dia-escogido" id="dia-escogido" aria-live="polite"></p>
                     <div id="horas"></div>
-                    <button class="volver" type="button" data-volver="servicio">Cambiar servicio</button>
+                    <!-- Solo cuando está cambiando la hora de una cita que ya pagó -->
+                    <div class="cambio" id="cambio" hidden>
+                        <p id="cambio-texto" aria-live="polite"></p>
+                        <button class="boton boton--grande" type="button" id="cambio-boton">Sí, cambiarla</button>
+                    </div>
+                    <button class="volver" type="button" id="hora-volver" data-volver="servicio">Cambiar servicio</button>
                 </section>
 
                 <!-- ===== PASO 3: DATOS ===== -->
@@ -181,7 +193,7 @@
                         <div class="campo">
                             <label class="permiso">
                                 <input id="acepta" name="acepta" type="checkbox" aria-describedby="error-acepta">
-                                <span>Autorizo a Corte Fino a guardar mi nombre y mi celular para manejar esta cita, según su <a href="privacidad.html" target="_blank">política de privacidad</a>.</span>
+                                <span>Autorizo a Corte Fino a guardar mi nombre y mi celular para manejar mis citas, según su <a href="privacidad.html" target="_blank">política de privacidad</a>.</span>
                             </label>
                             <p class="campo__error" id="error-acepta" hidden></p>
                         </div>
@@ -198,6 +210,7 @@
                         <div class="reloj__barra" aria-hidden="true"><span id="pago-barra"></span></div>
                     </div>
                     <ul class="cuentas" id="cuentas"></ul>
+                    <p class="regla-pago"><strong>Antes de pagar:</strong> no hay devolución. <span id="regla-cambio"></span></p>
                     <p>Tome captura del comprobante y mándela por WhatsApp. El mensaje ya va escrito, usted solo adjunta la foto.</p>
                     <a class="boton boton--grande" id="enviar-comprobante" data-whatsapp href="#" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>Mandar comprobante</a>
                     <button class="volver" type="button" id="cambiar-cita">Soltar este cupo y escoger otro</button>
@@ -207,8 +220,11 @@
                 <section data-paso="listo" hidden>
                     <h1 tabindex="-1" id="listo-titulo"></h1>
                     <p id="listo-texto" aria-live="polite"></p>
+                    <p class="listo__cambio" id="listo-cambio" hidden></p>
                     <div class="listo__botones">
-                        <a class="boton" id="listo-whatsapp" data-whatsapp href="#" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg>Mandar comprobante otra vez</a>
+                        <a class="boton" id="listo-whatsapp" data-whatsapp href="#" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#whatsapp"/></svg><span id="listo-whatsapp-texto"></span></a>
+                        <a class="boton" id="listo-calendario" href="#" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#calendario"/></svg>Guardar en el calendario</a>
+                        <button class="boton boton--borde" type="button" id="listo-cambiar"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#reloj"/></svg>Cambiar la hora</button>
                         <a class="boton" id="listo-llegar" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+18+%2311-93%2C+Buga%2C+Valle+del+Cauca" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#pin"/></svg>Cómo llegar</a>
                         <button class="boton boton--borde" type="button" id="otra-cita">Separar otra cita</button>
                     </div>
@@ -247,6 +263,7 @@
     <script src="js/datos.js"></script>
     <script src="js/reglas.js"></script>
     <script src="js/agenda.js"></script>
+    <script src="js/calendario.js"></script>
     <script src="js/cita.js"></script>
     <script src="js/relieve.js"></script>
     <script src="js/destellos.js"></script>

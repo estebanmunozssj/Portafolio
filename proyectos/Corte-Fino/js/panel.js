@@ -1,7 +1,7 @@
 'use strict';
 
 /* =========================================================
-   PANEL DEL BARBERO: ver el día, confirmar pagos, anotar y soltar horas.
+   PANEL DEL BARBERO: ver el día, confirmar pagos, recordar, mover, anotar y soltar horas.
    El PIN lo revisa Google (agenda/Codigo.gs), no esta página
    ========================================================= */
 
@@ -13,7 +13,8 @@
     let pin = '';
     let citas = [];
     let diaVisto = ahoraEnBuga().dia;
-    let horaElegida = null; // La hora que se está anotando
+    let horaElegida = null;
+    let citaMovida = null;
 
     const sesion = {
         leer() { try { return sessionStorage.getItem(SESION) || ''; } catch { return ''; } },
@@ -95,7 +96,6 @@
         pintar();
     }
 
-    // Manda el cambio y vuelve a traer la agenda. Devuelve true si se pudo
     async function cambiar(accion, datos) {
         const respuesta = await Agenda.pedir(accion, { ...datos, pin });
         await traer();
@@ -109,9 +109,36 @@
         const porRevisar = citas.filter((cita) => cita.estado === 'enviada').sort((a, b) => a.creada - b.creada);
         buscar('revisar').hidden = !porRevisar.length;
         buscar('lista-revisar').replaceChildren(...porRevisar.map((cita) => crearRenglon(cita, true)));
+        pintarRecordar();
         document.title = `${porRevisar.length ? `(${porRevisar.length}) ` : ''}Agenda | Corte Fino`;
         pintarDias();
         pintarDia();
+    }
+
+    // Las de mañana y las que faltan de hoy. No sale la que separaron el mismo día de la cita
+    function pintarRecordar() {
+        const ahora = ahoraEnBuga();
+        const manana = sumarDias(ahora.dia, 1);
+        const faltan = citas.filter((cita) => {
+            const creada = new Date(cita.creada - 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+            const yaCasi = cita.dia === manana || (cita.dia === ahora.dia && cita.inicio > ahora.minutos);
+            return cita.estado === 'confirmada' && cita.celular && !cita.recordada && yaCasi && creada !== cita.dia;
+        }).sort((a, b) => a.dia.localeCompare(b.dia) || a.inicio - b.inicio);
+
+        buscar('recordar').hidden = !faltan.length;
+        buscar('recordar-titulo').textContent = `Por recordar (${faltan.length})`;
+        buscar('lista-recordar').replaceChildren(...faltan.map((cita) => {
+            const renglon = crear('li', 'renglon');
+            const hora = crear('div', 'renglon__hora', comoHora(cita.inicio));
+            const quien = crear('div', 'renglon__quien');
+            const botones = crear('div', 'renglon__botones');
+            renglon.dataset.estado = cita.estado;
+            hora.append(crear('small', '', cita.dia === ahora.dia ? 'hoy' : 'mañana'));
+            quien.append(crear('strong', '', cita.nombre));
+            botones.append(crearRecordatorio(cita, cita.dia === ahora.dia ? 'hoy' : 'mañana'));
+            renglon.append(hora, quien, botones);
+            return renglon;
+        }));
     }
 
     function pintarDias() {
@@ -139,7 +166,6 @@
         fila.scrollLeft = corrida;
     }
 
-    // Las citas del día y, entre ellas, las horas libres
     function pintarDia() {
         const suyas = citas.filter((cita) => cita.dia === diaVisto);
         const { abre, cierra } = horarioDe(diaVisto);
@@ -153,8 +179,9 @@
         const confirmadas = suyas.filter((cita) => cita.estado === 'confirmada');
         const plata = confirmadas.reduce((suma, cita) => suma + cita.valor, 0);
         buscar('dia-escogido').textContent = comoFecha(diaVisto);
+        const porLaWeb = confirmadas.filter((cita) => cita.acepta).length; // Las que anota el barbero no traen el permiso
         buscar('cuentas-dia').textContent = confirmadas.length
-            ? `${confirmadas.length} ${confirmadas.length === 1 ? 'cita confirmada' : 'citas confirmadas'}, ${enPesos(plata)}`
+            ? `${confirmadas.length} ${confirmadas.length === 1 ? 'cita confirmada' : 'citas confirmadas'}, ${enPesos(plata)}. Por la web: ${porLaWeb}`
             : 'Sin citas confirmadas';
         buscar('horas').replaceChildren(...[...suyas, ...libres].sort((a, b) => a.inicio - b.inicio).map((cita) => crearRenglon(cita)));
     }
@@ -180,6 +207,9 @@
             quien.append(crear('strong', '', cita.nombre), crear('span', '', detalle), crear('span', '', cita.codigo));
         }
 
+        if (cita.cambios) quien.append(crear('span', '', 'El cliente cambió la hora'));
+
+        const mover = () => crearBoton('Mover', 'boton boton--borde', () => abrirMover(cita));
         if (cita.estado === 'enviada') {
             botones.append(confirmar(), liberar('No llegó', `¿Soltar la hora de ${cita.nombre}? Otra persona la podrá tomar.`));
         }
@@ -192,6 +222,7 @@
         }
         if (cita.estado === 'confirmada') {
             if (cita.celular) botones.append(crearWhatsApp(cita));
+            botones.append(mover());
             botones.append(liberar('Soltar', `¿Soltar la cita de ${cita.nombre}? Otra persona podrá tomar esa hora.`));
         }
 
@@ -214,13 +245,76 @@
 
     // Abre el chat del cliente con el aviso ya escrito
     function crearWhatsApp(cita) {
-        const enlace = crear('a', 'boton boton--borde', 'Escribirle');
-        const mensaje = `Hola, ${cita.nombre.split(' ')[0]}. Su cita en Corte Fino quedó confirmada: ${comoFecha(cita.dia)}, ${comoHora(cita.inicio)}. Lo esperamos en la Calle 18 #11-93.`;
+        const mensaje = `Hola, ${cita.nombre.split(' ')[0]}. Su cita en Corte Fino quedó confirmada: ${comoFecha(cita.dia)}, ${comoHora(cita.inicio)} Lo esperamos en la Calle 18 #11-93.`;
+        return crearChat(cita, 'Escribirle', 'boton boton--borde', mensaje);
+    }
+
+    // Al tocarlo se abre el chat y la cita sale de la lista de "Por recordar"
+    function crearRecordatorio(cita, cuando) {
+        const mensaje = `Hola, ${cita.nombre.split(' ')[0]}. Le recordamos su cita en Corte Fino ${cuando} a las ${comoHora(cita.inicio)}, en la Calle 18 #11-93. ${cita.acepta ? 'Ya está paga, lo esperamos.' : 'Lo esperamos.'}`; // La que anotó él puede no estar paga
+        const enlace = crearChat(cita, 'Recordarle', 'boton', mensaje);
+        // Se espera un momento para que el enlace alcance a abrirse antes de pintar otra vez
+        enlace.addEventListener('click', () => { setTimeout(() => cambiar('recordar', { codigo: cita.codigo }), 300); });
+        return enlace;
+    }
+
+    function crearChat(cita, texto, clase, mensaje) {
+        const enlace = crear('a', clase, texto);
         enlace.href = `https://wa.me/57${cita.celular}?text=${encodeURIComponent(mensaje)}`;
         enlace.target = '_blank';
         enlace.rel = 'noopener';
         return enlace;
     }
+
+    /* ===== PASAR UNA CITA A OTRA HORA ===== */
+
+    function abrirMover(cita) {
+        const hoy = ahoraEnBuga().dia;
+        const dias = Array.from({ length: DIAS_VISIBLES }, (nada, i) => sumarDias(hoy, i)).filter(horarioDe);
+        citaMovida = cita;
+        buscar('mover-titulo').textContent = `Mover a ${cita.nombre}`;
+        buscar('mover-actual').textContent = `Ahora está el ${comoFecha(cita.dia)}, ${comoHora(cita.inicio)}`;
+        buscar('error-mover').textContent = '';
+        buscar('mover-dia').replaceChildren(...dias.map((dia) => new Option(dia === hoy ? 'hoy' : comoFecha(dia), dia, false, dia === cita.dia)));
+        pintarHorasMover();
+        buscar('ventana-mover').showModal();
+    }
+
+    // Solo las horas libres del día escogido, y sin la que ya tiene
+    function pintarHorasMover() {
+        const dia = buscar('mover-dia').value;
+        const { abre, cierra } = horarioDe(dia);
+        const ahora = ahoraEnBuga();
+        const horas = [];
+        for (let inicio = abre * 60; inicio + citaMovida.minutos <= cierra * 60; inicio += MINUTOS_ENTRE_CITAS) {
+            const yaPaso = dia === ahora.dia && inicio <= ahora.minutos;
+            const esLaMisma = dia === citaMovida.dia && inicio === citaMovida.inicio;
+            if (!yaPaso && !esLaMisma && !Reglas.estaOcupado(citas, dia, inicio, citaMovida.minutos, citaMovida.codigo)) {
+                horas.push(new Option(comoHora(inicio), inicio));
+            }
+        }
+        buscar('mover-hora').replaceChildren(...(horas.length ? horas : [new Option('No hay horas libres', '')]));
+        buscar('mover-boton').disabled = !horas.length;
+    }
+
+    buscar('mover-dia').addEventListener('change', pintarHorasMover);
+    buscar('cerrar-mover').addEventListener('click', () => buscar('ventana-mover').close());
+    buscar('formulario-mover').addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        const boton = buscar('mover-boton');
+        const dia = buscar('mover-dia').value;
+        boton.disabled = true;
+        const respuesta = await Agenda.pedir('mover', { codigo: citaMovida.codigo, dia, inicio: Number(buscar('mover-hora').value), pin });
+        boton.disabled = false;
+        if (!respuesta.ok) {
+            buscar('error-mover').textContent = respuesta.error === 'ocupado' ? 'Esa hora ya la tiene otra persona.' : mensajeDe(respuesta.error);
+            return;
+        }
+        buscar('ventana-mover').close();
+        diaVisto = dia; // Se va al día nuevo, para verla y escribirle
+        await traer();
+        if (citaMovida.celular) avisar(`Cita movida. Toque "Escribirle" para avisarle a ${citaMovida.nombre.split(' ')[0]}.`);
+    });
 
     /* ===== ANOTAR O BLOQUEAR UNA HORA ===== */
 

@@ -1,19 +1,11 @@
 'use strict';
 
 /* =========================================================
-   PELO DE LA PORTADA
-   Miles de pelos dibujados con la tarjeta gráfica (WebGL 2).
-   - Al abrir, el logo sale motilado en el pelo, de izquierda a derecha
-   - En computador se motila con el mouse. En celular, al deslizar la página
-     hacia abajo o pasando el dedo de lado. El pelo cae, se ve el forro negro con las CF
-     en plata y vuelve a crecer
-   - El logo es de cromo: refleja una luz que pasa sola y que también sigue el mouse o el deslizado
-     (la forma del metal la calcula js/relieve.js)
-   - Una sola pieza va engastada en diamantes, y las puntas sueltan un destello cuando les pasa la luz
-   - Hacia abajo el pelo se degrada hasta la piel, donde van el texto y los botones
-
-   El lugar y el tamaño del logo los manda el CSS (.portada__logo): aquí solo se copian.
-   Si el navegador no puede con WebGL, queda la imagen normal del logo.
+   PELO DE LA PORTADA (WebGL 2)
+   El logo sale motilado en el pelo. En computador se motila con el mouse;
+   en celular, al bajar la página o pasando el dedo de lado.
+   El logo se mueve desde el CSS (.portada__logo): aquí solo se copia el puesto.
+   Si el navegador no puede con WebGL, queda la imagen normal
    ========================================================= */
 
 (() => {
@@ -219,7 +211,6 @@
             }
             p += normal * ancho * lado;
 
-            // Brillo del pelo: es más fuerte donde la fibra queda de través a la luz
             vec3 fibra = normalize(vec3(dir + normal * rizo * 2.0 * t, 0.95 - 1.7 * t));
             float a = 0.35 * sin(uTiempo * 0.25) + (uDedo.x / uTam.x - 0.5) * 0.9 * uLuz;
             vec3 luz = normalize(vec3(a + (raiz.x / uTam.x - 0.5) * 0.7, -0.55, 0.8));
@@ -231,7 +222,6 @@
             vec3 c = vec3(0.022, 0.023, 0.028) + vec3(0.05, 0.053, 0.065) * suave * (0.4 + aPelo.w);
             c += vec3(0.62, 0.66, 0.74) * brillo * (0.2 + 0.8 * aPelo.w * aPelo.w);
 
-            // Luz fría alrededor del dedo
             vec2 d = raiz - uDedo;
             float cerca = exp(-dot(d, d) / 26000.0) * uLuz;
             c += PLATA * cerca * (0.05 + 0.9 * brillo);
@@ -313,7 +303,7 @@
     let ancho = 0;
     let alto = 0;
     let dpr = 1;
-    let velocidad = 1;     // Pixeles por segundo a los que se motila el logo
+    let velocidad = 1;
     let inicioLogo = 0;
     let programaPiel;
     let programaPelo;
@@ -338,10 +328,9 @@
 
     /* ===== PREPARAR: se repite si cambia el tamaño de la pantalla ===== */
 
-    // Pinta el logo en blanco, en el mismo sitio donde lo puso el CSS
     function pintarMascara() {
         const puesto = logo.getBoundingClientRect();
-        const marco = portada.getBoundingClientRect();
+        const marco = lienzo.getBoundingClientRect();
         const escala = dpr;
         const papel = document.createElement('canvas');
         papel.width = Math.round(ancho * escala);
@@ -368,7 +357,6 @@
         return { hayLetra, x, y, ancho: caja.ancho };
     }
 
-    // El relieve se calcula solo en el pedazo del logo
     function tallarLogo() {
         const w = Math.round(caja.ancho * dpr);
         const h = Math.round(caja.alto * dpr);
@@ -489,7 +477,7 @@
 
         // El degradado termina justo donde empieza el texto
         const texto = document.querySelector('.portada__texto').getBoundingClientRect();
-        const hasta = (texto.top - portada.getBoundingClientRect().top) / alto;
+        const hasta = (texto.top - lienzo.getBoundingClientRect().top) / alto;
         const fade = { desde: hasta - 0.3, hasta: hasta + 0.02 };
 
         const letras = pintarMascara();
@@ -547,7 +535,7 @@
     }
 
     portada.addEventListener('pointermove', (evento) => {
-        const marco = portada.getBoundingClientRect();
+        const marco = lienzo.getBoundingClientRect();
         const x = evento.clientX - marco.left;
         const y = evento.clientY - marco.top;
         if (listo && dedo.encendido) motilar(dedo.x, dedo.y, x, y);
@@ -566,7 +554,7 @@
     // En celular un toque también corta, sin tener que arrastrar
     portada.addEventListener('pointerdown', (evento) => {
         if (!listo || evento.pointerType === 'mouse') return;
-        const marco = portada.getBoundingClientRect();
+        const marco = lienzo.getBoundingClientRect();
         dedo.x = evento.clientX - marco.left;
         dedo.y = evento.clientY - marco.top;
         dedo.encendido = true;
@@ -742,7 +730,7 @@
         medir(ahora, segundos);
         pasarMuestra();
         const creciendo = crecer(segundos);
-        dibujar();
+        if (!document.documentElement.classList.contains('menu-abierto')) dibujar(); // El menú lo tapa
 
         // Con "reducir movimiento" solo se mueve mientras la persona está motilando
         if (quieto && !creciendo && dedo.luz < 0.01) {
@@ -782,7 +770,7 @@
         new IntersectionObserver(([entrada]) => {
             aLaVista = listo && entrada.isIntersecting;
             despertar();
-        }).observe(portada);
+        }, { rootMargin: '-12% 0px 0px 0px' }).observe(portada);
 
         // En celular la barra del navegador cambia el alto a cada rato: solo se rehace si cambia el ancho
         let espera;

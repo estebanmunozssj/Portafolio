@@ -227,7 +227,6 @@
     transition: transform 140ms var(--salida);
 }
 
-/* En el menú esperan abajo hasta que se abre */
 .menu .tecla {
     opacity: 0;
     transform: translateY(1.25rem);
@@ -260,7 +259,6 @@
     stroke-width: 2.25;
 }
 
-/* Al abrir suben una detrás de otra y la flecha hace el gesto de "por aquí" */
 .menu-abierto .tecla {
     opacity: 1;
     transform: none;
@@ -289,7 +287,6 @@
     --turno: 400ms;
 }
 
-/* Al tocarla se hunde, se prende en hueso y la palabra se parte */
 .menu .tecla:active,
 .portada .tecla:active,
 .menu .tecla.esta-tocada {
@@ -403,7 +400,6 @@
     transition: opacity 400ms ease 550ms;
 }
 
-/* El letrero de abierto o cerrado, al lado de Instagram */
 .menu__fila {
     display: flex;
     align-items: center;
@@ -479,6 +475,17 @@
     transition: transform 140ms var(--salida);
 }
 
+.redes {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.menu__redes--solo {
+    justify-content: center;
+    width: 3rem;
+    padding-inline: 0;
+}
+
 .menu__redes svg {
     width: 1.4rem;
     fill: none;
@@ -493,7 +500,6 @@
     transform: scale(0.97);
 }
 
-/* La tecla principal: el mismo charol, en azul eléctrico */
 .tecla--cita {
     --turno: 480ms;
     border-color: #2f69ff;
@@ -527,7 +533,6 @@
 
 /* ===== AJUSTES POR PANTALLA ===== */
 
-/* Tablet: las teclas más grandes */
 @media (min-width: 48rem) {
     .tecla {
         min-height: 7rem;
@@ -557,7 +562,6 @@
     }
 }
 
-/* Computador: los enlaces van en la barra y el menú no hace falta */
 @media (min-width: 64rem) {
     .menu,
     .boton-menu {
@@ -622,7 +626,6 @@
     }
 }
 
-/* Solo con mouse: la cuchilla parte la palabra al pasar */
 @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
     .nav a:hover .corte {
         color: transparent;

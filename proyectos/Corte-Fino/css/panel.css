@@ -54,6 +54,25 @@
     color: var(--plata);
 }
 
+/* ===== POR RECORDAR: se abre al tocarlo ===== */
+.recordar {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--carbon-claro);
+    background: var(--carbon);
+}
+
+.recordar summary {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 2;
+    cursor: pointer;
+}
+
+.recordar > p {
+    color: var(--plata);
+}
+
 /* ===== RENGLONES: una hora por renglón ===== */
 .renglones {
     margin-top: 1rem;

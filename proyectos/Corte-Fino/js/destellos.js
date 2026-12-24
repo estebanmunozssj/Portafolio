@@ -1,11 +1,9 @@
 'use strict';
 
 /* =========================================================
-   DESTELLOS DE DIAMANTE EN BOTONES Y TÍTULOS
-   - Nunca brillan dos cosas a la vez: la luz va pasando de una pieza a otra
-   - En los títulos sale justo en la punta de una letra (la busca js/relieve.js)
-   - En los botones sale en el filo de arriba o en una letra, y también al pasar el mouse
-   - Al llegar a un título, la luz lo recorre una sola vez de izquierda a derecha
+   DESTELLOS EN BOTONES Y TÍTULOS
+   Nunca brillan dos cosas a la vez. En los títulos sale en la punta de una letra
+   (la busca js/relieve.js) y en los botones en el filo de arriba
    ========================================================= */
 
 (() => {
@@ -44,7 +42,6 @@
         return puntas;
     }
 
-    // Todas las puntas de un título, en pixeles de la pantalla
     function puntasDeTexto(elemento) {
         const estilo = getComputedStyle(elemento);
         const textos = document.createTreeWalker(elemento, NodeFilter.SHOW_TEXT);
@@ -66,7 +63,6 @@
         const esBoton = pieza.matches('.tecla, .precio, .boton');
         const nombre = pieza.querySelector('.tecla__nombre, .precio__nombre');
         if (esBoton && (!nombre || Math.random() < 0.55)) {
-            // En el filo de luz del borde de arriba, cerca de una esquina
             const caja = pieza.getBoundingClientRect();
             return { x: caja.left + caja.width * azar([0, 0.08, 0.9, 1]), y: caja.top };
         }
@@ -119,7 +115,6 @@
         prender(pieza, puntoDe(pieza), 2.2 + Math.random() * 1.1);
     }
 
-    // La primera vez que se llega a un título, la luz lo recorre
     const llegadas = new IntersectionObserver((entradas) => {
         entradas.forEach(({ isIntersecting, target }) => {
             if (!isIntersecting) return;

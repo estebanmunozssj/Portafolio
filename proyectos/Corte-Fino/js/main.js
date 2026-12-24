@@ -38,7 +38,6 @@
         return renglon;
     }));
 
-    // Al llegar a la lista, las tijeras dan un tijeretazo
     const llegada = new IntersectionObserver(([entrada]) => {
         if (!entrada.isIntersecting) return;
         lista.classList.add('llego');
@@ -52,8 +51,8 @@
    ========================================================= */
 
 (() => {
-    const letreros = document.querySelectorAll('[data-estado]'); // En "Dónde estamos"
-    const letrero = document.getElementById('letrero'); // El del menú, con su luz
+    const letreros = document.querySelectorAll('[data-estado]');
+    const letrero = document.getElementById('letrero');
     if (!letreros.length && !letrero) return;
 
     function escribir(abierto, detalle) {
@@ -80,7 +79,6 @@
             return;
         }
 
-        // Busca el próximo día que abre
         let proximo = sumarDias(dia, 1);
         while (!horarioDe(proximo)) proximo = sumarDias(proximo, 1);
         const cuando = proximo === sumarDias(dia, 1) ? 'mañana' : `el ${comoFecha(proximo)}`;

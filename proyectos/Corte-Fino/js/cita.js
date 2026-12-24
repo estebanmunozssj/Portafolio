@@ -3,7 +3,8 @@
 /* =========================================================
    SEPARAR CITA: servicio → día y hora → datos → pago → listo
    Usa los datos de datos.js y pide los cupos a agenda.js.
-   El celular recuerda su cita: si vuelve a abrir la página, ve cómo va
+   El celular recuerda sus citas (para ver cómo van o cambiar la hora) y sus datos
+   (para que la próxima vez solo escoja la hora)
    ========================================================= */
 
 (() => {
@@ -15,23 +16,38 @@
     const formulario = buscar('formulario');
     const aviso = buscar('aviso');
 
-    // Lo que el cliente va escogiendo
     const pedido = { servicio: null, dia: null, inicio: null };
     let cita = null;    // La cita ya apartada
-    let reloj = null;   // El contador del pago
+    let reloj = null;
     let agenda = [];    // Los días y sus horas, como los mandó la agenda
     let pasoActual = 'servicio';
+    let cambiando = false; // Está escogiendo otra hora para una cita que ya pagó
+    let misCitas = [];     // Las citas vivas de este celular
 
     const CADA_CUANTO = 30 * 1000; // Cada cuánto se vuelve a preguntar si algo cambió
     const SVG = 'http://www.w3.org/2000/svg';
 
-    // La cita de este celular: su código y su llave
-    const MI_CITA = 'corte-fino-mi-cita';
+    // Lo que se guarda en este celular. En modo privado no deja, y no pasa nada
+    function leerGuardado(nombre) {
+        try { return JSON.parse(localStorage.getItem(nombre)); } catch { return null; }
+    }
+    function guardar(nombre, valor) {
+        try { localStorage.setItem(nombre, JSON.stringify(valor)); } catch { /* modo privado */ }
+    }
+
+    // Las citas de este celular: el código y la llave de cada una
+    const MIS_CITAS = 'corte-fino-mi-cita';
     const recuerdo = {
-        leer() { try { return JSON.parse(localStorage.getItem(MI_CITA)); } catch { return null; } },
-        guardar({ codigo, llave }) { try { localStorage.setItem(MI_CITA, JSON.stringify({ codigo, llave })); } catch { /* modo privado */ } },
-        borrar() { try { localStorage.removeItem(MI_CITA); } catch { /* modo privado */ } }
+        leer() {
+            const guardado = leerGuardado(MIS_CITAS);
+            return Array.isArray(guardado) ? guardado : [guardado].filter(Boolean);
+        },
+        guardar({ codigo, llave }) { guardar(MIS_CITAS, [...this.leer().filter((una) => una.codigo !== codigo), { codigo, llave }]); },
+        borrar(codigo) { guardar(MIS_CITAS, this.leer().filter((una) => una.codigo !== codigo)); }
     };
+
+    // Los datos del cliente, para no escribirlos otra vez: { nombre, celular, servicio }
+    const MIS_DATOS = 'corte-fino-mis-datos';
 
     const servicioDe = (id) => SERVICIOS.find((servicio) => servicio.id === id) || null;
 
@@ -42,8 +58,11 @@
         pasos.forEach((paso) => { paso.hidden = paso.dataset.paso !== nombre; });
 
         const numero = orden.indexOf(nombre) + 1;
-        buscar('avance-texto').textContent = nombre === 'listo' ? (cita.estado === 'libre' ? 'Cupo anulado' : 'Cupo separado') : `Paso ${numero} de 4`;
-        avance.style.setProperty('--avance', (numero - 0.5) / 4.5);
+        let texto = `Paso ${numero} de 4`;
+        if (nombre === 'listo') texto = cita.estado === 'libre' ? 'Cupo anulado' : 'Cupo separado';
+        if (cambiando) texto = 'Cambio de hora';
+        buscar('avance-texto').textContent = texto;
+        avance.style.setProperty('--avance', cambiando ? 1 : (numero - 0.5) / 4.5);
         pintarResumen();
 
         if (enfocar) {
@@ -63,11 +82,12 @@
 
     function pintarResumen() {
         const estado = cita ? cita.estado : '';
-        buscar('tiquete').classList.toggle('esta-vacio', !pedido.servicio); // En celular no estorba mientras no diga nada
+        buscar('tiquete').classList.toggle('esta-vacio', !pedido.servicio);
         buscar('tiquete').dataset.estado = estado;
         buscar('resumen-servicio').textContent = pedido.servicio ? pedido.servicio.nombre : 'Por escoger';
-        buscar('resumen-hora').textContent = pedido.inicio !== null
-            ? `${comoFecha(pedido.dia)}, ${comoHora(pedido.inicio)}`
+        const cuando = cambiando ? cita : pedido; // El tiquete no cambia hasta que confirme la hora nueva
+        buscar('resumen-hora').textContent = cuando.inicio !== null
+            ? `${comoFecha(cuando.dia)}, ${comoHora(cuando.inicio)}`
             : 'Por escoger';
         buscar('resumen-valor').textContent = pedido.servicio ? enPesos(pedido.servicio.precio) : '';
         buscar('tiquete-codigo').textContent = cita ? cita.codigo : '';
@@ -77,9 +97,52 @@
 
     /* ===== PASO 1: SERVICIO ===== */
 
+    function pintarInicio() {
+        buscar('mis-citas').hidden = !misCitas.length;
+        buscar('mis-citas-lista').replaceChildren(...misCitas.map((una) => {
+            const renglon = document.createElement('li');
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.className = 'boton boton--borde';
+            boton.textContent = `${comoFecha(una.dia)}, ${comoHora(una.inicio)}`;
+            boton.addEventListener('click', () => abrirCita(una));
+            renglon.append(boton);
+            return renglon;
+        }));
+
+        const datos = leerGuardado(MIS_DATOS);
+        const servicio = datos && servicioDe(datos.servicio);
+        buscar('siempre').hidden = !servicio;
+        if (!servicio) return;
+        buscar('siempre-saludo').textContent = `${datos.nombre.split(' ')[0]}, ¿lo mismo de siempre?`;
+        buscar('siempre-boton').textContent = `${servicio.nombre}, ${enPesos(servicio.precio)}`;
+    }
+
+    buscar('siempre-boton').addEventListener('click', () => {
+        pedido.servicio = servicioDe(leerGuardado(MIS_DATOS).servicio);
+        pedido.inicio = null;
+        pintarServicios();
+        abrirHoras();
+    });
+
+    buscar('olvidar').addEventListener('click', () => {
+        guardar(MIS_DATOS, null);
+        formulario.reset();
+        pintarInicio();
+        document.querySelector('[data-paso="servicio"] h1').focus({ preventScroll: true });
+    });
+
+    // Deja escritos los datos de la última vez. La casilla ya la había marcado
+    function llenarDatos() {
+        const datos = leerGuardado(MIS_DATOS);
+        if (!datos || formulario.nombre.value) return;
+        formulario.nombre.value = datos.nombre;
+        formulario.celular.value = datos.celular;
+        formulario.acepta.checked = true;
+    }
+
     function pintarServicios() {
         buscar('servicios').replaceChildren(...SERVICIOS.map((servicio) => {
-            // La misma tecla de la lista de precios
             const boton = document.createElement('button');
             const nombre = document.createElement('span');
             const precio = document.createElement('span');
@@ -112,12 +175,14 @@
 
     /* ===== PASO 2: DÍA Y HORA ===== */
 
-    // Pide los cupos y muestra el paso. Mientras llegan, dice que está buscando
     async function abrirHoras(opciones) {
         avisar('');
         agenda = [];
         buscar('dias').replaceChildren();
         buscar('horas').replaceChildren();
+        buscar('cambio').hidden = true;
+        ponerTitulo('hora-titulo', cambiando ? ['¿Para cuándo', 'la pasamos?'] : ['¿Cuándo', 'viene?']);
+        buscar('hora-volver').textContent = cambiando ? 'Dejarla como está' : 'Cambiar servicio';
         buscar('dia-escogido').textContent = 'Buscando cupos…';
         irA('hora', opciones);
         await traerCupos();
@@ -136,6 +201,11 @@
         agenda = respuesta.dias.filter(({ cupos }) => cupos.length); // Los días cerrados no salen
         const conCupo = agenda.filter(({ cupos }) => cupos.some((cupo) => cupo.libre));
         if (!conCupo.some(({ dia }) => dia === pedido.dia)) pedido.dia = conCupo.length ? conCupo[0].dia : null;
+        const suDia = agenda.find(({ dia }) => dia === pedido.dia);
+        if (cambiando && !(suDia && suDia.cupos.some((cupo) => cupo.libre && cupo.inicio === pedido.inicio))) {
+            pedido.inicio = null; // La que había escogido se acaba de ocupar
+            buscar('cambio').hidden = true;
+        }
         pintarDias();
         pintarHoras();
     }
@@ -167,6 +237,10 @@
 
             boton.addEventListener('click', () => {
                 pedido.dia = dia;
+                if (cambiando) {
+                    pedido.inicio = null;
+                    buscar('cambio').hidden = true;
+                }
                 fila.querySelectorAll('.dia').forEach((otro) => {
                     otro.setAttribute('aria-pressed', String(otro === boton));
                 });
@@ -180,7 +254,7 @@
     function pintarHoras() {
         const suDia = agenda.find(({ dia }) => dia === pedido.dia);
         const cupos = suDia ? suDia.cupos : [];
-        buscar('dia-escogido').textContent = suDia ? comoFecha(suDia.dia) : 'No hay cupos por ahora. Escríbanos por Instagram.';
+        buscar('dia-escogido').textContent = suDia ? comoFecha(suDia.dia) : 'No hay cupos por ahora. Escríbanos por WhatsApp.';
 
         const jornadas = [
             { nombre: 'Mañana', desde: 0, hasta: 12 * 60 },
@@ -214,6 +288,11 @@
         boton.setAttribute('aria-pressed', String(inicio === pedido.inicio));
         boton.addEventListener('click', () => {
             pedido.inicio = inicio;
+            if (cambiando) {
+                preguntarCambio();
+                return;
+            }
+            llenarDatos();
             irA('datos');
         });
         return boton;
@@ -288,10 +367,10 @@
         }
         cita = respuesta.cita;
         recuerdo.guardar(cita);
+        guardar(MIS_DATOS, { nombre: cita.nombre, celular: cita.celular, servicio: cita.servicio });
         abrirPago();
     });
 
-    // Si ya había un error, se quita apenas lo corrige
     formulario.nombre.addEventListener('input', () => {
         if (formulario.nombre.getAttribute('aria-invalid') === 'true') revisarNombre();
     });
@@ -312,7 +391,7 @@
     }
 
     function pintarCuentas() {
-        buscar('cuentas').replaceChildren(...PAGOS.map((cuenta) => {
+        buscar('cuentas').replaceChildren(...PAGOS.filter((cuenta) => cuenta.numero).map((cuenta) => {
             const renglon = document.createElement('li');
             const textos = document.createElement('div');
             const nombre = document.createElement('span');
@@ -320,8 +399,9 @@
 
             renglon.className = 'cuenta';
             nombre.textContent = cuenta.titular ? `${cuenta.nombre}, a nombre de ${cuenta.titular}` : cuenta.nombre;
-            numero.textContent = cuenta.numero || 'Número pendiente';
+            numero.textContent = cuenta.numero;
             textos.append(nombre, numero);
+            renglon.insertAdjacentHTML('afterbegin', `<svg class="icono" aria-hidden="true"><use href="img/iconos.svg#${cuenta.icono}"/></svg>`);
             renglon.append(textos);
 
             if (cuenta.numero) {
@@ -345,7 +425,6 @@
         }));
     }
 
-    // Deja escrito el mensaje; el cliente solo adjunta la foto del comprobante
     function prepararWhatsApp() {
         const mensaje = [
             'Hola, separé una cita en la página.',
@@ -383,10 +462,9 @@
         avisar('Se acabó el tiempo y el cupo quedó libre. Si ya transfirió, no pague otra vez: mande el comprobante por WhatsApp y le buscamos hora.');
     }
 
-    // Olvida la cita de este celular
     function empezarDeNuevo() {
         clearInterval(reloj);
-        recuerdo.borrar();
+        recuerdo.borrar(cita.codigo);
         cita = null;
         pedido.inicio = null;
     }
@@ -420,7 +498,7 @@
         },
         confirmada: {
             titulo: ['Todo listo,', 'lo esperamos'],
-            texto: 'Ya vimos su pago. Si algo se le complica, escríbanos con tiempo.'
+            texto: 'Ya vimos su pago. Guarde la cita en el calendario para que no se le pase.'
         },
         libre: {
             titulo: ['Esta cita', 'quedó anulada'],
@@ -431,26 +509,109 @@
     function abrirListo(opciones) {
         avisar('');
         pintarListo();
-        prepararWhatsApp();
         irA('listo', opciones);
     }
 
     function pintarListo() {
+        prepararWhatsApp(); // El mensaje del comprobante; más abajo cambia si ya está paga
         const final = FINALES[cita.estado];
-        const cromo = document.createElement('span');
-        cromo.className = 'titulo-cromo';
-        cromo.textContent = final.titulo[1];
-        buscar('listo-titulo').replaceChildren(`${final.titulo[0]} `, cromo);
+        ponerTitulo('listo-titulo', final.titulo);
         buscar('listo-texto').textContent = final.texto;
-        buscar('listo-whatsapp').hidden = cita.estado === 'confirmada';
         buscar('listo-llegar').hidden = cita.estado !== 'confirmada';
+
+        // Mientras se revisa el pago, WhatsApp es para el comprobante. Después, para hablar de la cita
+        buscar('listo-whatsapp-texto').textContent = cita.estado === 'enviada' ? 'Mandar comprobante otra vez' : 'Escribirnos';
+        if (cita.estado !== 'enviada') {
+            const mensaje = `Hola, le escribo por mi cita ${cita.codigo}: ${comoFecha(cita.dia)}, ${comoHora(cita.inicio)}`;
+            buscar('listo-whatsapp').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+        }
+
+        const viva = cita.estado !== 'libre';
+        buscar('listo-calendario').hidden = !viva;
+        if (viva) Calendario.preparar(buscar('listo-calendario'), cita, pedido.servicio);
+
+        const pero = Reglas.peroCambiar(cita);
+        buscar('listo-cambiar').hidden = Boolean(pero);
+        buscar('listo-cambio').hidden = !viva;
+        buscar('listo-cambio').textContent = {
+            sin_cambios: 'La hora de esta cita ya se cambió. Si se le complica otra vez, escríbanos.',
+            tarde: 'Ya falta muy poco para cambiar la hora. Si no alcanza a llegar, escríbanos.'
+        }[pero] || reglaDeCambio();
     }
 
+    function ponerTitulo(id, [primera, segunda]) {
+        const cromo = document.createElement('span');
+        cromo.className = 'titulo-cromo';
+        cromo.textContent = segunda;
+        buscar(id).replaceChildren(`${primera} `, cromo);
+    }
+
+    function reglaDeCambio() {
+        const veces = MAXIMO_CAMBIOS === 1 ? 'una vez' : `${MAXIMO_CAMBIOS} veces`;
+        return `Si no puede venir, cambie la hora aquí mismo: ${veces} y mínimo ${HORAS_PARA_CAMBIAR} horas antes.`;
+    }
+
+    /* ===== CAMBIAR LA HORA DE UNA CITA PAGADA ===== */
+
+    buscar('listo-cambiar').addEventListener('click', () => {
+        cambiando = true;
+        pedido.inicio = null;
+        abrirHoras();
+    });
+
+    // Antes de cambiarla muestra a qué hora queda: no hay muchas oportunidades
+    function preguntarCambio() {
+        buscar('horas').querySelectorAll('.hora').forEach((boton) => {
+            boton.setAttribute('aria-pressed', String(boton.textContent === comoHora(pedido.inicio)));
+        });
+        const ultima = cita.cambios + 1 >= MAXIMO_CAMBIOS ? ' Después no la puede cambiar otra vez.' : '';
+        buscar('cambio-texto').textContent = `Su cita queda para el ${comoFecha(pedido.dia)}, ${comoHora(pedido.inicio)}${ultima}`;
+        buscar('cambio').hidden = false;
+        buscar('cambio').scrollIntoView({ block: 'center' });
+    }
+
+    function terminarCambio() {
+        cambiando = false;
+        pedido.dia = cita.dia;
+        pedido.inicio = cita.inicio;
+        abrirListo();
+    }
+
+    buscar('cambio-boton').addEventListener('click', async () => {
+        const boton = buscar('cambio-boton');
+        boton.disabled = true;
+        const respuesta = await Agenda.pedir('cambiar', { codigo: cita.codigo, llave: cita.llave, dia: pedido.dia, inicio: pedido.inicio });
+        boton.disabled = false;
+        if (respuesta.error === 'ocupado') {
+            pedido.inicio = null;
+            await abrirHoras();
+            avisar(ERRORES.ocupado);
+            return;
+        }
+        if (respuesta.ok) cita = respuesta.cita;
+        if (respuesta.error === 'conexion') { // Se queda aquí, para que intente otra vez
+            avisar(mensajeDe('conexion'));
+            aviso.scrollIntoView({ block: 'center' });
+            return;
+        }
+        terminarCambio();
+        avisar(respuesta.ok ? 'Listo, la hora quedó cambiada. Si la tenía en el calendario, guárdela otra vez y borre la vieja.' : mensajeDe(respuesta.error));
+    });
+
+    // La que ya tiene sigue guardada en el celular y sale arriba, en "Sus citas"
     buscar('otra-cita').addEventListener('click', () => {
-        empezarDeNuevo();
+        const actual = cita;
+        misCitas = misCitas.filter((una) => una.codigo !== actual.codigo);
+        if (actual.estado === 'libre') recuerdo.borrar(actual.codigo);
+        else misCitas = [...misCitas, actual].sort(porFecha);
+        cita = null;
         pedido.servicio = null;
         pedido.dia = null;
+        pedido.inicio = null;
+        formulario.reset();
+        avisar('');
         pintarServicios();
+        pintarInicio();
         irA('servicio');
     });
 
@@ -462,8 +623,12 @@
             await traerCupos();
         } else if (pasoActual === 'listo' && cita.estado !== 'libre') {
             const respuesta = await Agenda.pedir('mia', cita);
-            if (!respuesta.ok || pasoActual !== 'listo' || respuesta.cita.estado === cita.estado) return;
+            if (!respuesta.ok || pasoActual !== 'listo' || respuesta.cita.codigo !== cita.codigo) return;
+            const igual = ['estado', 'dia', 'inicio'].every((dato) => respuesta.cita[dato] === cita[dato]);
+            if (igual) return;
             cita = respuesta.cita;
+            pedido.dia = cita.dia; // El barbero la pudo mover desde el panel
+            pedido.inicio = cita.inicio;
             pintarListo();
             irA('listo', { enfocar: false });
         }
@@ -478,6 +643,10 @@
     document.querySelectorAll('[data-volver]').forEach((boton) => {
         boton.addEventListener('click', () => {
             avisar('');
+            if (cambiando) {
+                terminarCambio();
+                return;
+            }
             if (boton.dataset.volver === 'hora') abrirHoras();
             else irA(boton.dataset.volver);
         });
@@ -487,36 +656,54 @@
 
     async function empezar() {
         // Cinta de prueba: sale mientras falte un número o la agenda no esté conectada
-        const faltaAlgo = MODO_PRUEBA || !WHATSAPP || PAGOS.some((cuenta) => !cuenta.numero);
+        const faltaAlgo = MODO_PRUEBA || !WHATSAPP || !PAGOS.some((cuenta) => cuenta.numero);
         buscar('cinta-prueba').hidden = !faltaAlgo;
+        buscar('regla-cambio').textContent = reglaDeCambio();
 
         // ¿Viene de la lista de precios con el servicio escogido?
         pedido.servicio = servicioDe(new URLSearchParams(location.search).get('servicio'));
         pintarServicios();
+        pintarInicio();
         irA('servicio', { enfocar: false });
         if (await retomar()) return;
         if (pedido.servicio) abrirHoras({ enfocar: false });
     }
 
-    // Si este celular ya tiene una cita viva, vuelve derecho a ella
+    const porFecha = (una, otra) => una.dia.localeCompare(otra.dia) || una.inicio - otra.inicio;
+
+    // ¿Todavía sirve? Las que ya pasaron, se vencieron o se borraron no
+    function estaViva(una) {
+        const ahora = ahoraEnBuga();
+        const yaPaso = una.dia < ahora.dia || (una.dia === ahora.dia && una.inicio + una.minutos <= ahora.minutos);
+        return Boolean(servicioDe(una.servicio)) && !yaPaso && una.estado !== 'vencida';
+    }
+
+    // Busca las citas de este celular. Si tiene una sola, vuelve derecho a ella;
+    // si tiene varias, las muestra para que escoja
     async function retomar() {
-        const guardada = recuerdo.leer();
-        if (!guardada) return false;
-        const respuesta = await Agenda.pedir('mia', guardada);
-        if (respuesta.error === 'conexion') return false;
-        const suya = respuesta.cita;
-        const viva = suya && servicioDe(suya.servicio) && suya.dia >= ahoraEnBuga().dia && suya.estado !== 'vencida';
-        if (!viva) {
-            recuerdo.borrar();
-            return false;
-        }
-        cita = suya;
+        const guardadas = recuerdo.leer();
+        if (!guardadas.length) return false;
+        const respuestas = await Promise.all(guardadas.map((una) => Agenda.pedir('mia', una)));
+        const vivas = [];
+        respuestas.forEach((respuesta, i) => {
+            if (respuesta.ok && estaViva(respuesta.cita)) vivas.push(respuesta.cita);
+            else if (respuesta.ok || respuesta.error === 'no_existe') recuerdo.borrar(guardadas[i].codigo);
+        });
+        if (pasoActual !== 'servicio') return true; // Ya empezó a separar otra mientras cargaba
+        misCitas = vivas.sort(porFecha);
+        pintarInicio();
+        if (!vivas.length) return false;
+        if (vivas.length === 1) abrirCita(vivas[0], { enfocar: false });
+        return true;
+    }
+
+    function abrirCita(una, opciones) {
+        cita = una;
         pedido.servicio = servicioDe(cita.servicio);
         pedido.dia = cita.dia;
         pedido.inicio = cita.inicio;
-        if (cita.estado === 'apartada') abrirPago({ enfocar: false });
-        else abrirListo({ enfocar: false });
-        return true;
+        if (cita.estado === 'apartada') abrirPago(opciones);
+        else abrirListo(opciones);
     }
 
     empezar();
