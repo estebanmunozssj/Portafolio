@@ -4,66 +4,122 @@
 <head>
     <meta charset="UTF-8">
     <!-- SEGURIDAD (CSP): sitios desde donde la página puede cargar cosas; lo demás se bloquea.
-         La agenda solo se usa en cita.html y panel.html -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+         Los de script.google son la agenda: de ahí sale si la silla está libre -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Corte Fino | Barbería en Buga</title>
-    <meta name="description" content="Barbería en Buga, Calle 18 #11-93. Corte desde $20.000, barba y mascarilla. Separe su cita en la página, de lunes a domingo.">
+    <title>Barbería en Buga con cita | Corte Fino, Calle 18</title>
+    <meta name="description" content="Barbería en Buga, Calle 18 #11-93. Cortes con degradado, barba y mascarilla desde $20.000. Abierto de lunes a domingo. Mire los cortes y separe su cita.">
     <meta name="theme-color" content="#0a0a0b">
-    <!-- Mientras esté en prueba, Google no la muestra. Quitar esta línea al publicar -->
-    <meta name="robots" content="noindex">
+    <!-- Permiso para que Google la muestre con fotos grandes, y cuál es la dirección oficial de la página -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://cortefino.art/">
 
     <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <!-- El grafiti de la entrada baja de primero (css/entrada.css). Uno parado y otro acostado -->
+    <link rel="preload" as="image" href="img/pintada-movil.webp" type="image/webp" media="(prefers-reduced-motion: no-preference) and (orientation: portrait)">
+    <link rel="preload" as="image" href="img/pintada-compu.webp" type="image/webp" media="(prefers-reduced-motion: no-preference) and (orientation: landscape)">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Instrument+Sans:wght@400;600&display=swap">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/menu.css">
     <link rel="stylesheet" href="css/destellos.css">
+    <link rel="stylesheet" href="css/cintas.css">
     <link rel="stylesheet" href="css/entrada.css">
     <script src="js/entrada.js"></script>
 
-    <!-- Lo que se ve al mandar el enlace por WhatsApp o Instagram.
-         PENDIENTE: cambiar las dos direcciones cuando la barbería tenga su dominio -->
+    <!-- Lo que se ve al mandar el enlace por WhatsApp o Instagram -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CO">
     <meta property="og:site_name" content="Corte Fino">
     <meta property="og:title" content="Corte Fino, de barrio pero elegante">
     <meta property="og:description" content="Barbería en Buga. Mire los cortes, los precios y separe su cita.">
-    <meta property="og:url" content="https://estebandev.online/proyectos/Corte-Fino/">
-    <meta property="og:image" content="https://estebandev.online/proyectos/Corte-Fino/img/compartir.jpg">
+    <meta property="og:url" content="https://cortefino.art/">
+    <meta property="og:image" content="https://cortefino.art/img/compartir.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Persiana de Corte Fino con el logo pintado en grafiti">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Datos para Google: dirección y horario -->
+    <!-- Datos para Google: qué es, dirección, horario y precios.
+         Si cambia un precio o el horario en js/datos.js, cámbielo también aquí -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "BarberShop",
-        "name": "Corte Fino",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Calle 18 #11-93",
-            "addressLocality": "Buga",
-            "addressRegion": "Valle del Cauca",
-            "addressCountry": "CO"
-        },
-        "openingHoursSpecification": [{
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "09:00",
-            "closes": "21:00"
+        "@graph": [{
+            "@type": "WebSite",
+            "@id": "https://cortefino.art/#pagina",
+            "url": "https://cortefino.art/",
+            "name": "Corte Fino",
+            "alternateName": "Barbería Corte Fino",
+            "inLanguage": "es-CO",
+            "publisher": { "@id": "https://cortefino.art/#barberia" }
         }, {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Sunday",
-            "opens": "09:00",
-            "closes": "14:00"
-        }],
-        "telephone": "+573024518650",
-        "paymentAccepted": "Nequi",
-        "sameAs": ["https://www.instagram.com/barberia__cortefino/", "https://www.tiktok.com/@barberia__cortefino"]
+            "@type": "HairSalon",
+            "@id": "https://cortefino.art/#barberia",
+            "name": "Corte Fino",
+            "alternateName": "Barbería Corte Fino",
+            "description": "Barbería en Buga, Valle del Cauca. Cortes con degradado, barba y mascarilla, con cita.",
+            "slogan": "De barrio pero elegante",
+            "url": "https://cortefino.art/",
+            "logo": "https://cortefino.art/img/icono.svg",
+            "image": [
+                "https://cortefino.art/img/compartir.jpg",
+                "https://cortefino.art/img/cortes/foto-1.webp",
+                "https://cortefino.art/img/cortes/foto-3.webp"
+            ],
+            "telephone": "+573024518650",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Calle 18 #11-93",
+                "addressLocality": "Guadalajara de Buga",
+                "addressRegion": "Valle del Cauca",
+                "addressCountry": "CO"
+            },
+            "areaServed": { "@type": "City", "name": "Guadalajara de Buga" },
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=Calle+18+%2311-93%2C+Buga%2C+Valle+del+Cauca",
+            "openingHoursSpecification": [{
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "09:00",
+                "closes": "21:00"
+            }, {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Sunday",
+                "opens": "09:00",
+                "closes": "14:00"
+            }],
+            "priceRange": "$20.000 a $27.000",
+            "currenciesAccepted": "COP",
+            "paymentAccepted": "Nequi, Bre-B, efectivo",
+            "makesOffer": [
+                {
+                    "@type": "Offer",
+                    "price": "20000",
+                    "priceCurrency": "COP",
+                    "itemOffered": { "@type": "Service", "name": "Corte" }
+                },
+                {
+                    "@type": "Offer",
+                    "price": "23000",
+                    "priceCurrency": "COP",
+                    "itemOffered": { "@type": "Service", "name": "Corte y mascarilla" }
+                },
+                {
+                    "@type": "Offer",
+                    "price": "25000",
+                    "priceCurrency": "COP",
+                    "itemOffered": { "@type": "Service", "name": "Corte y barba" }
+                },
+                {
+                    "@type": "Offer",
+                    "price": "27000",
+                    "priceCurrency": "COP",
+                    "itemOffered": { "@type": "Service", "name": "Corte, barba y mascarilla" }
+                }
+            ],
+            "sameAs": ["https://www.instagram.com/barberia__cortefino/", "https://www.tiktok.com/@barberia__cortefino"]
+        }]
     }
     </script>
 </head>
@@ -176,7 +232,7 @@
 
             <div class="menu__pie">
                 <div class="menu__fila">
-                    <!-- El letrero: la luz se prende cuando la barbería está abierta (js/main.js) -->
+                    <!-- El letrero: la luz se prende cuando la barbería está abierta (js/silla.js) -->
                     <p class="letrero" id="letrero"><strong></strong> <span></span></p>
                     <div class="redes">
                         <a class="menu__redes menu__redes--solo" href="https://wa.me/573024518650" target="_blank" rel="noopener" aria-label="Escribir a Corte Fino por WhatsApp">
@@ -211,8 +267,17 @@
 
             <div class="portada__texto">
                 <div>
-                    <h1><span class="corte lema" data-texto="De barrio">De barrio</span> <span class="corte lema lema--cromo" data-texto="pero elegante">pero elegante</span></h1>
-                    <p>Barbería en Buga</p>
+                    <!-- La hora de Buga y si la silla está libre (js/silla.js) -->
+                    <div class="tablero" id="tablero">
+                        <p class="solo-lectores">Hora en Buga y estado de la silla</p>
+                        <div class="tablero__hora">
+                            <span id="reloj-hora">0:00</span>
+                            <small class="tablero__segundos" id="reloj-segundos" aria-hidden="true">00</small>
+                            <small id="reloj-jornada"></small>
+                        </div>
+                        <p class="tablero__silla"><strong id="silla-estado">Con cita</strong> <span id="silla-detalle">De lunes a domingo</span></p>
+                    </div>
+                    <h1><span class="corte lema" data-texto="De barrio">De barrio</span> <span class="corte lema lema--cromo" data-texto="pero elegante">pero elegante</span> <span class="portada__oficio">Barbería en Buga</span></h1>
                 </div>
                 <div class="portada__botones">
                     <a class="tecla tecla--cita" href="cita.html">
@@ -233,24 +298,45 @@
         <!-- ===== CORTES HECHOS EN LA BARBERÍA: fotos y videos del cliente (js/cortes.js prende uno a la vez) ===== -->
         <section class="motilados" id="cortes">
             <h2 class="ancho">Sí motilamos. <span class="motilados__senal"><span class="titulo-cromo">Hábleme de eso</span> <svg class="motilados__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V21M4 13l8 8 8-8"/></svg></span></h2>
+            <p class="ancho motilados__nota">Degradados, rapados, flequillos y barbas, hechos en la barbería, aquí en Buga.</p>
             <div class="motilados__fila" id="motilados" tabindex="0" role="group" aria-label="Cortes hechos en Corte Fino">
                 <ul class="motilados__hilera">
-                    <li class="motilado motilado--corte-4"><video data-src="video/corte-4.mp4" data-poster="img/cortes/corte-4.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte bien bajo con los lados rapados y largo atrás"></video></li>
-                    <li class="motilado motilado--corte-1"><video data-src="video/corte-1.mp4" data-poster="img/cortes/corte-1.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte rizado con degradado alto, visto de lado a lado"></video></li>
-                    <li class="motilado motilado--barbero"><video data-src="video/barbero.mp4" data-poster="img/cortes/barbero.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="El barbero motilando con navaja a un cliente"></video></li>
-                    <li class="motilado motilado--corte-7"><video data-src="video/corte-7.mp4" data-poster="img/cortes/corte-7.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte con la frente cuadrada, degradado a los lados y largo atrás"></video></li>
+                    <li class="motilado motilado--corte-4"><img src="img/cortes/corte-4.webp" alt="Corte bien bajo con los lados rapados y largo atrás" width="720" height="900" loading="lazy"><video data-src="video/corte-4.mp4" width="720" height="900" muted playsinline preload="none" aria-hidden="true"></video></li>
+                    <li class="motilado motilado--corte-1"><img src="img/cortes/corte-1.webp" alt="Corte rizado con degradado alto, visto de lado a lado" width="720" height="900" loading="lazy"><video data-src="video/corte-1.mp4" width="720" height="900" muted playsinline preload="none" aria-hidden="true"></video></li>
+                    <li class="motilado motilado--barbero"><img src="img/cortes/barbero.webp" alt="El barbero motilando con navaja a un cliente" width="720" height="900" loading="lazy"><video data-src="video/barbero.mp4" width="720" height="900" muted playsinline preload="none" aria-hidden="true"></video></li>
+                    <li class="motilado motilado--corte-7"><img src="img/cortes/corte-7.webp" alt="Corte con la frente cuadrada, degradado a los lados y largo atrás" width="720" height="900" loading="lazy"><video data-src="video/corte-7.mp4" width="720" height="900" muted playsinline preload="none" aria-hidden="true"></video></li>
                     <li class="motilado motilado--foto-1"><img src="img/cortes/foto-1.webp" alt="Corte largo atrás con los lados rapados, y mascarilla negra en la nariz" width="880" height="1100" loading="lazy"></li>
-                    <li class="motilado motilado--corte-6"><video data-src="video/corte-6.mp4" data-poster="img/cortes/corte-6.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Cabeza rapada y barba perfilada"></video></li>
+                    <li class="motilado motilado--corte-6"><img src="img/cortes/corte-6.webp" alt="Cabeza rapada y barba perfilada" width="720" height="900" loading="lazy"><video data-src="video/corte-6.mp4" width="720" height="900" muted playsinline preload="none" aria-hidden="true"></video></li>
                 </ul>
                 <ul class="motilados__hilera">
                     <li class="motilado motilado--foto-3"><img src="img/cortes/foto-3.webp" alt="Corte bajo con degradado y línea recta en la frente" width="880" height="1100" loading="lazy"></li>
-                    <li class="motilado motilado--corte-5"><video data-src="video/corte-5.mp4" data-poster="img/cortes/corte-5.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte con flequillo corto, degradado a los lados y largo atrás"></video></li>
-                    <li class="motilado motilado--corte-2"><video data-src="video/corte-2.mp4" data-poster="img/cortes/corte-2.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte corto arriba con degradado a los lados, visto de lado a lado"></video></li>
-                    <li class="motilado motilado--corte-3"><video data-src="video/corte-3.mp4" data-poster="img/cortes/corte-3.webp" width="720" height="900" muted playsinline preload="none" role="img" aria-label="Corte bajo con la frente marcada y degradado a los lados"></video></li>
+                    <li class="motilado motilado--corte-5"><img src="img/cortes/corte-5.webp" alt="Corte con flequillo corto, degradado a los lados y largo atrás" width="720" height="900" loading="lazy"><video data-src="video/corte-5.mp4" width="720" height="900" muted playsinline preload="none" aria-hidden="true"></video></li>
+                    <li class="motilado motilado--corte-2"><img src="img/cortes/corte-2.webp" alt="Corte corto arriba con degradado a los lados, visto de lado a lado" width="720" height="900" loading="lazy"><video data-src="video/corte-2.mp4" width="720" height="900" muted playsinline preload="none" aria-hidden="true"></video></li>
+                    <li class="motilado motilado--corte-3"><img src="img/cortes/corte-3.webp" alt="Corte bajo con la frente marcada y degradado a los lados" width="720" height="900" loading="lazy"><video data-src="video/corte-3.mp4" width="720" height="900" muted playsinline preload="none" aria-hidden="true"></video></li>
                     <li class="motilado motilado--foto-2"><img src="img/cortes/foto-2.webp" alt="Corte con flequillo, degradado a los lados y largo atrás" width="880" height="1100" loading="lazy"></li>
                 </ul>
             </div>
         </section>
+
+        <!-- ===== CINTAS CRUZADAS: cada mensaje se escribe una vez, js/cintas.js los repite ===== -->
+        <div class="cruce">
+            <div class="cinta cinta--azul cinta--al-reves">
+                <ul class="cinta__tira">
+                    <li>Separe antes de que se la ganen</li>
+                    <li>Con cita no hay fila</li>
+                    <li>Usted llega y se sienta</li>
+                    <li>El espejo no dice mentiras</li>
+                </ul>
+            </div>
+            <div class="cinta cinta--hueso">
+                <ul class="cinta__tira">
+                    <li>Sí motilamos</li>
+                    <li>De barrio pero elegante</li>
+                    <li>45 minutos para usted solo</li>
+                    <li>Llegue peludo, salga elegante</li>
+                </ul>
+            </div>
+        </div>
 
         <!-- ===== DIBUJOS DE LOS SERVICIOS (cada renglón de la lista usa el suyo: icono- más el id del servicio) ===== -->
         <svg class="dibujos" width="0" height="0" aria-hidden="true" focusable="false">
@@ -392,7 +478,7 @@
             <div class="ancho precios__cuadro">
                 <div class="precios__intro">
                     <h2>¿Cuánto vale <span class="titulo-cromo">la motilada?</span></h2>
-                    <p>Toque el servicio que quiere y escoja la hora. Se atiende con cita y se demora de 30 a 40 minutos.</p>
+                    <p>Toque el servicio que quiere y escoja la hora. Se atiende con cita y cada una dura 45 minutos.</p>
                 </div>
                 <ul class="lista-precios" id="lista-precios"></ul>
             </div>
@@ -415,7 +501,7 @@
                         </li>
                         <li class="paso">
                             <h3>Haga la transferencia</h3>
-                            <p>Se paga por adelantado, por Nequi. Le guardamos el cupo 30 minutos mientras paga.</p>
+                            <p>Se paga por adelantado, por Nequi o con llave <span class="junto">Bre-B</span>. Le guardamos el cupo 30 minutos mientras paga.</p>
                             <svg class="paso__dibujo" viewBox="0 0 96 96" aria-hidden="true"><use href="#icono-transferencia"/></svg>
                         </li>
                         <li class="paso">
@@ -430,11 +516,24 @@
             </div>
         </section>
 
+        <!-- ===== CINTA DE LOS DATOS (el primero lo cambia js/silla.js según la hora) ===== -->
+        <div class="cinta cinta--datos">
+            <ul class="cinta__tira">
+                <li><span data-estado>Se atiende con cita</span></li>
+                <li>Corte desde $20.000</li>
+                <li>Calle 18 #11-93, Buga</li>
+                <li>Lunes a sábado hasta las 9:00 p. m.</li>
+                <li>Domingos hasta las 2:00 p. m.</li>
+                <li>Pague por Nequi o Bre-B y asegure su cupo</li>
+            </ul>
+        </div>
+
         <!-- ===== DÓNDE ESTAMOS ===== -->
         <section class="donde" id="donde">
             <div class="ancho donde__cuadro">
                 <div class="donde__texto">
                     <h2>Calle 18 #11-93, <span class="titulo-cromo">Buga</span></h2>
+                    <p class="donde__nota">Barbería en Guadalajara de Buga, Valle del Cauca. Se atiende con cita, todos los días de la semana.</p>
                     <p class="donde__estado" data-estado></p>
                     <a class="boton boton--grande" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+18+%2311-93%2C+Buga%2C+Valle+del+Cauca" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#pin"/></svg>Cómo llegar</a>
                 </div>
@@ -449,7 +548,7 @@
                     </div>
                     <div>
                         <dt><svg class="icono" aria-hidden="true"><use href="img/iconos.svg#nequi"/></svg>Pagos</dt>
-                        <dd>Por adelantado, por Nequi</dd>
+                        <dd>Por adelantado, por Nequi o <span class="junto">Bre-B</span>. Efectivo, por WhatsApp</dd>
                     </div>
                 </dl>
             </div>
@@ -526,13 +625,19 @@
         <a class="pie__legal" href="privacidad.html">Política de privacidad</a>
     </footer>
 
+    <!-- La portada va de primera: la persiana la está esperando -->
+    <script src="js/alto.js"></script>
+    <script src="js/relieve.js"></script>
+    <script src="js/pelo.js"></script>
     <script src="js/datos.js"></script>
+    <script src="js/reglas.js"></script>
+    <script src="js/agenda.js"></script>
+    <script src="js/silla.js"></script>
+    <script src="js/cintas.js"></script>
     <script src="js/main.js"></script>
     <script src="js/cortes.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/recorrido.js"></script>
-    <script src="js/relieve.js"></script>
-    <script src="js/pelo.js"></script>
     <script src="js/destellos.js"></script>
 </body>
 

@@ -10,13 +10,13 @@ Hago páginas web a la medida para negocios locales: menú o catálogo, ubicaci�
 |---|---|---|
 | S. B. Privé | Perfumería de Cali. Catálogo de 178 perfumes de 56 marcas con filtros por tipo, género y tamaño, página por perfume y lista de pedido que llega armada en un solo mensaje de WhatsApp. Sin pasarela de pagos. También le hice 2 reels y un carrusel para Instagram. | [sbprive.com](https://sbprive.com) |
 | Mundos en Lienzos | Artista de Yotoco que pinta a mano mascotas, familias y lugares a partir de una foto. Página que se recorre como una exposición: galería de 57 trabajos por tipo con filtros y visor, simulador de tamaños con precio a escala y cotización por WhatsApp. También le hice sus reels animados para Instagram. | [mundosenlienzos.online](https://mundosenlienzos.online) |
+| Corte Fino | Barbería de Buga. Marca y página con precios, cortes reales y citas en línea: el cliente escoge el servicio y la hora, y el barbero confirma desde su propio panel. | [cortefino.art](https://cortefino.art) |
 
 ## Otros proyectos
 
 | Proyecto | Estado | Qué es | Sitio |
 |---|---|---|---|
 | Piamonte Café | En construcción (cliente real) | Página para un café de Yotoco: menú, ubicación y reservas por WhatsApp. | [Ver](https://estebandev.online/proyectos/Piamonte-Cafe/) |
-| Corte Fino | En construcción (cliente real) | Página para una barbería de Buga: precios, cortes y citas en línea. | [Ver](https://estebandev.online/proyectos/Corte-Fino/) |
 | Juego de rutas por Yotoco | En construcción | Recorrido por el pueblo con códigos QR, sellos y álbum de postales. Está en su propio repositorio. | Pronto |
 
 ## Servicios

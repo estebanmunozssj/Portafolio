@@ -1,6 +1,8 @@
 /* =========================================
    CORTE FINO - La persiana de la entrada
-   Prende el farol, se ve el grafiti y la persiana sube
+   Prende el farol, se pinta el grafiti y la persiana sube.
+   Con buena señal dura unos cuatro segundos; con un toque sube de una vez.
+   Los tiempos de espera están en js/entrada.js
    ========================================= */
 
 .persiana {
@@ -26,20 +28,41 @@
     position: absolute;
     inset: 0;
     background: repeating-linear-gradient(180deg, #6a707b 0, #474b54 0.2rem, #33363d 0.6rem, #22242a 1.7rem, #050506 1.85rem, #050506 var(--lama));
-    animation: subir-persiana 1050ms 1350ms both;
 }
 
-/* El grafiti. Hay uno parado para celular y otro acostado para computador */
+/* El grafiti. Hay uno parado para celular y otro acostado para computador.
+   Está tapado hasta que baja la imagen */
 .persiana__pintada {
     position: absolute;
     inset: 0;
+    opacity: 0;
+}
+
+/* Se pinta de lado a lado, con la inclinación del tajo del logo */
+.con-pintada .persiana__pintada {
+    opacity: 1;
+    -webkit-mask: linear-gradient(126deg, #000 40%, transparent 60%) 0 0 / 300% 300% no-repeat;
+    mask: linear-gradient(126deg, #000 40%, transparent 60%) 0 0 / 300% 300% no-repeat;
+    animation: pintar 1000ms 350ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+
+@keyframes pintar {
+    from {
+        -webkit-mask-position: 100% 100%;
+        mask-position: 100% 100%;
+    }
+
+    to {
+        -webkit-mask-position: 0 0;
+        mask-position: 0 0;
+    }
 }
 
 .con-persiana .persiana__pintada {
     background: url('../img/pintada-movil.webp') center / cover no-repeat;
 }
 
-@media (min-aspect-ratio: 1 / 1) {
+@media (orientation: landscape) {
     .con-persiana .persiana__pintada {
         background-image: url('../img/pintada-compu.webp');
     }
@@ -99,10 +122,9 @@
     }
 }
 
-/* Mientras baja la imagen del grafiti (js/entrada.js) */
-.espera-pintada .persiana__lata,
-.espera-pintada .persiana__noche {
-    animation-play-state: paused;
+/* js/entrada.js pone persiana-sube cuando la portada ya está lista */
+.persiana-sube .persiana__lata {
+    animation: subir-persiana 1400ms both;
 }
 
 /* ===== EL FAROL: titila dos veces y se queda prendido ===== */
@@ -111,12 +133,12 @@
     inset: 0;
     z-index: 3;
     background: #050506;
-    animation: prender-farol 750ms 120ms linear both;
+    animation: prender-farol 700ms linear both;
 }
 
 @keyframes prender-farol {
     0%,
-    12% {
+    8% {
         opacity: 1;
     }
 

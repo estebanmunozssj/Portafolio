@@ -47,7 +47,7 @@
             <p class="aviso" id="aviso" role="alert" hidden></p>
             <section class="revisar" id="revisar" hidden>
                 <h1>Por revisar</h1>
-                <p>Mire en Nequi que sí haya llegado la plata antes de confirmar.</p>
+                <p>Mire en Nequi o en su banco que sí haya llegado la plata antes de confirmar.</p>
                 <ul class="renglones" id="lista-revisar"></ul>
             </section>
             <!-- Las citas de hoy y mañana a las que no se les ha escrito -->
@@ -81,6 +81,10 @@
                 <label for="anotar-servicio">Servicio</label>
                 <select id="anotar-servicio"></select>
             </div>
+            <label class="permiso">
+                <input id="anotar-efectivo" type="checkbox" checked>
+                <span>Falta cobrarle</span>
+            </label>
             <p class="campo__error" id="error-anotar" role="alert"></p>
             <button class="boton boton--grande" type="submit">Anotar cita</button>
             <button class="boton boton--borde" type="button" id="bloquear">No voy a atender a esta hora</button>

@@ -8,8 +8,8 @@
    (la página de citas y el panel sí se ven entre ellos). PIN de prueba: 123456
    ========================================================= */
 
-const URL_AGENDA = '';        // PENDIENTE: la dirección de Google que termina en /exec (agenda/INSTALAR.md)
-const DOMINIOS_REALES = [];   // PENDIENTE: el dominio de la barbería. Ej: ['cortefino.com', 'www.cortefino.com']
+const URL_AGENDA = 'https://script.google.com/macros/s/AKfycbzrNVPsACyuDqgF-I6VzH4d8CNylZHl8e2KVBqIBixLvvG9lhbAfak_4DF0ECUwnPO5Sw/exec'; // Google Apps Script (agenda/INSTALAR.md)
+const DOMINIOS_REALES = ['cortefino.art', 'www.cortefino.art'];
 
 const MODO_PRUEBA = !URL_AGENDA || !DOMINIOS_REALES.includes(location.hostname);
 

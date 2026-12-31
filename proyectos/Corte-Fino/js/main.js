@@ -47,49 +47,6 @@
 })();
 
 /* =========================================================
-   ABIERTO O CERRADO: compara la hora de Buga con el horario
-   ========================================================= */
-
-(() => {
-    const letreros = document.querySelectorAll('[data-estado]');
-    const letrero = document.getElementById('letrero');
-    if (!letreros.length && !letrero) return;
-
-    function escribir(abierto, detalle) {
-        const estado = abierto ? 'Abierto' : 'Cerrado';
-        letreros.forEach((texto) => { texto.textContent = abierto ? `${estado} ${detalle}` : `${estado}. ${mayuscula(detalle)}`; });
-        if (!letrero) return;
-        letrero.classList.toggle('esta-prendido', abierto);
-        letrero.querySelector('strong').textContent = estado;
-        letrero.querySelector('span').textContent = mayuscula(detalle.replace(/ \d+ de \p{L}+/u, '')); // Solo el día: "Abre el viernes a las…"
-    }
-
-    const mayuscula = (texto) => texto[0].toUpperCase() + texto.slice(1);
-
-    function revisar() {
-        const { dia, minutos } = ahoraEnBuga();
-        const hoy = horarioDe(dia);
-
-        if (hoy && minutos >= hoy.abre * 60 && minutos < hoy.cierra * 60) {
-            escribir(true, `hasta las ${comoHora(hoy.cierra * 60)}`);
-            return;
-        }
-        if (hoy && minutos < hoy.abre * 60) {
-            escribir(false, `abre hoy a las ${comoHora(hoy.abre * 60)}`);
-            return;
-        }
-
-        let proximo = sumarDias(dia, 1);
-        while (!horarioDe(proximo)) proximo = sumarDias(proximo, 1);
-        const cuando = proximo === sumarDias(dia, 1) ? 'mañana' : `el ${comoFecha(proximo)}`;
-        escribir(false, `abre ${cuando} a las ${comoHora(horarioDe(proximo).abre * 60)}`);
-    }
-
-    revisar();
-    setInterval(revisar, 60 * 1000);
-})();
-
-/* =========================================================
    EL MAPA: la primera vez que se llega, la luz recorre la calle y cae el pin
    ========================================================= */
 

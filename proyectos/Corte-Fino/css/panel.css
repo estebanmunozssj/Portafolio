@@ -127,6 +127,16 @@
     gap: 0.5rem;
 }
 
+/* Todavía debe: se le cobra cuando llegue */
+.renglon__quien .renglon__cobrar {
+    width: fit-content;
+    margin-top: 0.35rem;
+    padding: 0.15rem 0.6rem;
+    font-weight: 600;
+    color: var(--negro);
+    background: var(--hueso);
+}
+
 /* La marca de la izquierda dice de un vistazo cómo está la hora */
 .renglon[data-estado="confirmada"] .renglon__hora,
 .renglon[data-estado="enviada"] .renglon__hora {

@@ -179,9 +179,10 @@
         const confirmadas = suyas.filter((cita) => cita.estado === 'confirmada');
         const plata = confirmadas.reduce((suma, cita) => suma + cita.valor, 0);
         buscar('dia-escogido').textContent = comoFecha(diaVisto);
+        const debe = confirmadas.filter((cita) => cita.efectivo).reduce((suma, cita) => suma + cita.valor, 0);
         const porLaWeb = confirmadas.filter((cita) => cita.acepta).length; // Las que anota el barbero no traen el permiso
         buscar('cuentas-dia').textContent = confirmadas.length
-            ? `${confirmadas.length} ${confirmadas.length === 1 ? 'cita confirmada' : 'citas confirmadas'}, ${enPesos(plata)}. Por la web: ${porLaWeb}`
+            ? `${confirmadas.length} ${confirmadas.length === 1 ? 'cita confirmada' : 'citas confirmadas'}, ${enPesos(plata)}. Por la web: ${porLaWeb}${debe ? `. Por cobrar: ${enPesos(debe)}` : ''}`
             : 'Sin citas confirmadas';
         buscar('horas').replaceChildren(...[...suyas, ...libres].sort((a, b) => a.inicio - b.inicio).map((cita) => crearRenglon(cita)));
     }
@@ -215,12 +216,18 @@
         }
         if (cita.estado === 'apartada') {
             quien.append(crear('span', '', `Está pagando. Se libera sola en ${Math.max(1, Math.ceil((cita.vence - Date.now()) / 60000))} min`));
+            botones.append(crearBoton('Guardar: paga en efectivo', 'boton boton--borde', () => cambiar('confirmar', { codigo: cita.codigo, efectivo: true }),
+                `¿Guardarle la hora a ${cita.nombre} sin que haya pagado? Queda marcada para cobrarle ${enPesos(cita.valor || 0)} cuando venga.`));
         }
         if (cita.estado === 'vencida') {
             quien.append(crear('span', '', 'No pagó a tiempo'));
             if (!Reglas.estaOcupado(citas, cita.dia, cita.inicio, cita.minutos, cita.codigo)) botones.append(confirmar());
         }
         if (cita.estado === 'confirmada') {
+            if (cita.efectivo) {
+                quien.append(crear('span', 'renglon__cobrar', `Cobrar ${enPesos(cita.valor || 0)}`));
+                botones.append(crearBoton('Ya pagó', 'boton', () => cambiar('confirmar', { codigo: cita.codigo })));
+            }
             if (cita.celular) botones.append(crearWhatsApp(cita));
             botones.append(mover());
             botones.append(liberar('Soltar', `¿Soltar la cita de ${cita.nombre}? Otra persona podrá tomar esa hora.`));
@@ -251,7 +258,7 @@
 
     // Al tocarlo se abre el chat y la cita sale de la lista de "Por recordar"
     function crearRecordatorio(cita, cuando) {
-        const mensaje = `Hola, ${cita.nombre.split(' ')[0]}. Le recordamos su cita en Corte Fino ${cuando} a las ${comoHora(cita.inicio)}, en la Calle 18 #11-93. ${cita.acepta ? 'Ya está paga, lo esperamos.' : 'Lo esperamos.'}`; // La que anotó él puede no estar paga
+        const mensaje = `Hola, ${cita.nombre.split(' ')[0]}. Le recordamos su cita en Corte Fino ${cuando} a las ${comoHora(cita.inicio)}, en la Calle 18 #11-93. Lo esperamos.`; // No dice que está paga: puede ser en efectivo
         const enlace = crearChat(cita, 'Recordarle', 'boton', mensaje);
         // Se espera un momento para que el enlace alcance a abrirse antes de pintar otra vez
         enlace.addEventListener('click', () => { setTimeout(() => cambiar('recordar', { codigo: cita.codigo }), 300); });
@@ -345,7 +352,8 @@
         anotar({
             nombre: buscar('anotar-nombre').value,
             celular: buscar('anotar-celular').value,
-            servicio: buscar('anotar-servicio').value
+            servicio: buscar('anotar-servicio').value,
+            efectivo: buscar('anotar-efectivo').checked
         }, evento.submitter || evento.target.querySelector('[type="submit"]'));
     });
     buscar('bloquear').addEventListener('click', (evento) => anotar({ bloquear: true }, evento.currentTarget));

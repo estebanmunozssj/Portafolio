@@ -580,6 +580,7 @@ main section h2 {
 }
 .carrusel::-webkit-scrollbar { display: none; }
 .carrusel > li { flex: 0 0 84%; scroll-snap-align: start; display: flex; }
+.carrusel > li:only-child { flex-basis: 100%; } /* Si hay un solo proyecto, ocupa todo el ancho */
 
 .proyectos article {
   position: relative;
@@ -669,6 +670,11 @@ main section h2 {
   /* Caso con reseña: la reseña llena el espacio bajo la foto en vez de alargar la columna de texto */
   .caso--resena .marco { grid-row: 1 / span 4; }
   .caso--resena > .resena { grid-column: 1; grid-row: 5 / span 3; align-self: start; margin-top: 1.25rem; }
+  /* Caso sin reseña: la lista pasa abajo, en dos columnas, para no dejar un hueco bajo la foto */
+  .caso--sin-resena .marco { grid-row: 1 / span 5; }
+  .caso--sin-resena > .logros { margin: 1.25rem 0; }
+  .caso--sin-resena > .acciones-caso { grid-column: 2; grid-row: 5; }
+  .caso--sin-resena > .hechos { grid-column: 1 / -1; grid-row: 6; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 2rem; margin: 1.25rem 0 .25rem; }
 }
 
 /* 6. Pie de página */

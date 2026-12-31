@@ -78,7 +78,7 @@
 
     /* ===== EL TIQUETE: lo que lleva escogido ===== */
 
-    const SELLOS = { enviada: 'Por revisar', confirmada: 'Pagada', libre: 'Anulada' };
+    const SELLOS = { enviada: 'Por revisar', confirmada: 'Confirmada', libre: 'Anulada' };
 
     function pintarResumen() {
         const estado = cita ? cita.estado : '';
@@ -409,7 +409,7 @@
                 copiar.type = 'button';
                 copiar.className = 'boton boton--borde';
                 copiar.textContent = 'Copiar';
-                copiar.setAttribute('aria-label', `Copiar el número de ${cuenta.nombre}`);
+                copiar.setAttribute('aria-label', `Copiar ${cuenta.nombre}: ${cuenta.numero}`);
                 copiar.addEventListener('click', async () => {
                     try {
                         await navigator.clipboard.writeText(cuenta.numero);
@@ -440,6 +440,15 @@
         document.querySelectorAll('[data-whatsapp]').forEach((enlace) => {
             enlace.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
         });
+
+        const efectivo = [
+            'Hola, aparté una cita en la página y quiero pagar en efectivo. ¿Me guardan el cupo?',
+            `Código: ${cita.codigo}`,
+            `Nombre: ${cita.nombre}`,
+            `Servicio: ${pedido.servicio.nombre} (${enPesos(pedido.servicio.precio)})`,
+            `Cita: ${comoFecha(cita.dia)}, ${comoHora(cita.inicio)}`
+        ].join('\n');
+        buscar('pago-efectivo').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(efectivo)}`;
     }
 
     function arrancarReloj() {
@@ -456,7 +465,23 @@
         actualizar();
     }
 
+    // El barbero la pudo confirmar mientras tanto: así pasa con los que pagan en efectivo
+    async function yaLaConfirmaron() {
+        const suya = cita;
+        const respuesta = await Agenda.pedir('mia', suya);
+        if (cita !== suya || pasoActual !== 'pago') return true; // Ya está en otra cosa
+        if (!respuesta.ok || respuesta.cita.estado !== 'confirmada') return false;
+        clearInterval(reloj);
+        cita = respuesta.cita;
+        pedido.dia = cita.dia;
+        pedido.inicio = cita.inicio;
+        abrirListo();
+        return true;
+    }
+
     async function seAcaboElTiempo() {
+        clearInterval(reloj);
+        if (await yaLaConfirmaron()) return;
         empezarDeNuevo();
         await abrirHoras();
         avisar('Se acabó el tiempo y el cupo quedó libre. Si ya transfirió, no pague otra vez: mande el comprobante por WhatsApp y le buscamos hora.');
@@ -494,11 +519,11 @@
     const FINALES = {
         enviada: {
             titulo: ['Falta que', 'revisemos el pago'],
-            texto: 'Su cupo está guardado y nadie más lo puede tomar. Apenas veamos la plata, esta página cambia a pagada. Puede cerrarla y volver a abrirla cuando quiera.'
+            texto: 'Su cupo está guardado y nadie más lo puede tomar. Apenas veamos la plata, esta página cambia a confirmada. Puede cerrarla y volver a abrirla cuando quiera.'
         },
         confirmada: {
             titulo: ['Todo listo,', 'lo esperamos'],
-            texto: 'Ya vimos su pago. Guarde la cita en el calendario para que no se le pase.'
+            texto: 'Su cita está confirmada. Guárdela en el calendario para que no se le pase.'
         },
         libre: {
             titulo: ['Esta cita', 'quedó anulada'],
@@ -621,6 +646,8 @@
         if (document.hidden) return;
         if (pasoActual === 'hora') {
             await traerCupos();
+        } else if (pasoActual === 'pago') {
+            await yaLaConfirmaron();
         } else if (pasoActual === 'listo' && cita.estado !== 'libre') {
             const respuesta = await Agenda.pedir('mia', cita);
             if (!respuesta.ok || pasoActual !== 'listo' || respuesta.cita.codigo !== cita.codigo) return;

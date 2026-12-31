@@ -10,7 +10,7 @@
    Estados de una cita:
    apartada   → el cliente tiene unos minutos para pagar. Si se acaban, el cupo vuelve a quedar libre
    enviada    → dijo que ya pagó. El cupo sigue ocupado hasta que el barbero revise
-   confirmada → el barbero vio la plata
+   confirmada → el barbero vio la plata, o la guardó para cobrarla en efectivo (efectivo: 'sí')
    bloqueada  → el barbero cerró esa hora (almuerzo, permiso, alguien que llegó sin cita)
    libre      → se soltó
    ========================================================= */
@@ -105,6 +105,21 @@ const Reglas = (() => {
             return bien({ dias });
         },
 
+        // Para el tablero de la portada: los ratos ocupados de hoy y el próximo cupo. Tampoco salen nombres
+        estado(citas) {
+            const hoy = ahoraEnBuga().dia;
+            const ocupados = citas.filter((cita) => cita.dia === hoy && ocupa(cita))
+                .map((cita) => [cita.inicio, cita.inicio + cita.minutos])
+                .sort((una, otra) => una[0] - otra[0]);
+            let proximo = null;
+            for (let i = 0; i < DIAS_VISIBLES && !proximo; i += 1) {
+                const dia = sumarDias(hoy, i);
+                const cupo = cuposDe(citas, dia, SERVICIOS[0].minutos).find((uno) => uno.libre);
+                if (cupo) proximo = { dia, inicio: cupo.inicio };
+            }
+            return bien({ dia: hoy, ocupados, proximo });
+        },
+
         apartar(citas, datos, llave) {
             const servicio = servicioDe(datos.servicio);
             const nombre = limpiarNombre(datos.nombre);
@@ -137,7 +152,8 @@ const Reglas = (() => {
                 llave,
                 acepta: 'sí', // Constancia del permiso para guardar sus datos
                 cambios: 0,
-                recordada: ''
+                recordada: '',
+                efectivo: ''
             };
             return bien({ cita }, cita);
         },
@@ -193,12 +209,13 @@ const Reglas = (() => {
             return bien({ citas: citas.filter((cita) => cita.dia >= hoy && cita.estado !== 'libre').map(sinLlave) });
         },
 
-        // Ya vio la plata. Sirve también si el cliente pagó tarde y la hora sigue libre
-        confirmar(citas, { codigo }) {
+        // Ya vio la plata. Sirve también si el cliente pagó tarde y la hora sigue libre.
+        // Con efectivo: true la guarda sin pago y queda por cobrar. Al cobrarla se confirma otra vez, sin eso
+        confirmar(citas, { codigo, efectivo }) {
             const cita = citas.find((una) => una.codigo === codigo);
             if (!cita || cita.estado === 'libre' || cita.estado === 'bloqueada') return mal('no_existe');
             if (estaOcupado(citas, cita.dia, cita.inicio, cita.minutos, codigo)) return mal('ocupado');
-            const nueva = { ...cita, estado: 'confirmada' };
+            const nueva = { ...cita, estado: 'confirmada', efectivo: efectivo === true ? 'sí' : '' };
             return bien({ cita: sinLlave(nueva) }, nueva);
         },
 
@@ -228,7 +245,7 @@ const Reglas = (() => {
         },
 
         // El que llama o llega sin cita, o una hora que no va a atender (bloquear: true)
-        anotar(citas, { dia, inicio, servicio, nombre, celular, bloquear }) {
+        anotar(citas, { dia, inicio, servicio, nombre, celular, bloquear, efectivo }) {
             const horario = horarioDe(String(dia));
             const elegido = servicioDe(servicio);
             const limpio = limpiarNombre(nombre);
@@ -255,7 +272,8 @@ const Reglas = (() => {
                 llave: '',
                 acepta: '', // Vacío: la anotó el barbero, no entró por la página
                 cambios: 0,
-                recordada: ''
+                recordada: '',
+                efectivo: !bloquear && efectivo === true ? 'sí' : ''
             };
             return bien({ cita: sinLlave(cita) }, cita);
         }

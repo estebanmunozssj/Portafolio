@@ -3,7 +3,8 @@
 /* =========================================================
    CORTES HECHOS EN LA BARBERÍA: prende uno a la vez.
    En celular, el que quede en el centro. En computador, el que toque el mouse.
-   Los videos se descargan solo cuando les llega el turno, y pasan una vez
+   Cada video va encima de su foto y solo se ve cuando ya tiene imagen: mientras carga queda la foto.
+   Se descargan el que está prendido y el que sigue, y pasan una vez
    ========================================================= */
 
 (() => {
@@ -15,18 +16,38 @@
     let prendida = null;
     let aLaVista = false;
 
+    function descargar(pieza) {
+        const video = pieza && pieza.querySelector('video');
+        if (!video || video.src) return;
+        video.preload = 'auto';
+        video.src = video.dataset.src;
+    }
+
+    // Destapa el video cuando ya hay un cuadro pintado. Antes de eso el iPhone muestra negro
+    function mostrarConImagen(pieza, video) {
+        const mostrar = () => {
+            if (pieza === prendida && !video.paused) pieza.classList.add('con-video');
+        };
+        if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(mostrar);
+        else video.addEventListener('timeupdate', mostrar, { once: true });
+    }
+
     function reproducir() {
         const video = prendida && prendida.querySelector('video');
-        if (!video || !aLaVista || quieto) return;
-        if (!video.src) video.src = video.dataset.src;
+        if (!aLaVista || quieto) return;
+        descargar(prendida);
+        const ahorraDatos = navigator.connection && navigator.connection.saveData;
+        if (!ahorraDatos) descargar(piezas[piezas.indexOf(prendida) + 1]);
+        if (!video) return;
         video.currentTime = 0;
+        mostrarConImagen(prendida, video);
         video.play().catch(() => { /* El celular ahorra batería: se queda la foto */ });
     }
 
     function prender(pieza) {
         if (!pieza || pieza === prendida) return;
         if (prendida) {
-            prendida.classList.remove('esta-prendido');
+            prendida.classList.remove('esta-prendido', 'con-video');
             const video = prendida.querySelector('video');
             if (video) video.pause();
         }
@@ -62,9 +83,9 @@
         prender(piezas[piezas.indexOf(prendida) + paso]);
     });
 
-    // Las fotos de los videos bajan de últimas, para que la portada abra rápido
+    // Las fotos bajan todas apenas abre la página, antes de que las pasen con el dedo, y de últimas para que la portada abra rápido
     window.addEventListener('load', () => {
-        fila.querySelectorAll('video').forEach((video) => { video.poster = video.dataset.poster; });
+        fila.querySelectorAll('img').forEach((foto) => { foto.loading = 'eager'; });
     });
 
     prender(piezas[1]);

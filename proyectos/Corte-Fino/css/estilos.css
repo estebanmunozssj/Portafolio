@@ -229,7 +229,8 @@ img {
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 100svh; /* El pelo llega hasta arriba, por debajo de la barra */
+    height: 100svh; /* El pelo llega hasta arriba, por debajo de la barra. En celular lo fija js/alto.js */
+    container: portada / size; /* Lo de adentro se mide con ella (cqh), no con la pantalla */
     min-height: 36rem;
     overflow: hidden;
     touch-action: pan-y; /* De lado se motila; hacia abajo se sigue bajando la página */
@@ -245,13 +246,23 @@ img {
 }
 
 .portada__logo {
-    width: min(74vw, 42svh);
+    width: min(70vw, 38cqh);
 }
 
-/* Celulares bajitos: el logo se achica para no tocar el título */
-@media (max-height: 40rem) and (max-width: 47.99rem) {
+/* Celulares bajitos: el logo se achica para no tocar el tablero de la hora */
+@container portada (max-height: 46rem) and (max-width: 47.99rem) {
+    .portada picture {
+        padding-block: 3.5rem 0.75rem;
+    }
+
     .portada__logo {
-        width: min(74vw, 33svh);
+        width: min(70vw, 22cqh);
+    }
+}
+
+@container portada (max-height: 40rem) and (max-width: 47.99rem) {
+    .portada__logo {
+        width: min(70vw, 15cqh);
     }
 }
 
@@ -288,7 +299,7 @@ img {
     display: grid;
     justify-items: start;
     /* "pero elegante" mide 5.3 veces su letra: así llena el ancho del celular */
-    font-size: min((100vw - var(--margen) * 2) / 5.4, 8.6svh);
+    font-size: min((100vw - var(--margen) * 2) / 5.4, 8.6cqh);
 }
 
 .portada .lema {
@@ -371,6 +382,18 @@ img {
 
 .portada__texto p {
     margin-top: 0.5rem;
+    color: var(--plata);
+}
+
+/* Va dentro del título para que Google sepa qué es el negocio, pero se ve como texto normal */
+.portada__oficio {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--letra-texto);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
     color: var(--plata);
 }
 
@@ -481,7 +504,8 @@ img {
     gap: 2.25rem;
 }
 
-.precios__intro p {
+.precios__intro p,
+.donde__nota {
     max-width: 24rem;
     margin-top: 1.25rem;
     color: var(--plata);
@@ -496,6 +520,12 @@ img {
     padding-top: var(--aire);
     padding-bottom: 2.5rem;
     overflow: clip;
+}
+
+/* El renglón debajo del título */
+.motilados .motilados__nota {
+    margin-top: 1.25rem;
+    color: var(--plata);
 }
 
 /* El filo de la persiana: tapa la portada al subir */
@@ -528,6 +558,7 @@ img {
 }
 
 .motilado {
+    display: grid; /* La foto y el video van uno encima del otro */
     flex: 0 0 var(--tira);
     height: calc(var(--tira) * 1.25);
     scroll-snap-align: center;
@@ -542,12 +573,25 @@ img {
 .motilado img,
 .motilado video {
     display: block;
+    grid-area: 1 / 1;
     width: 100%;
     height: 100%;
+    min-width: 0;
+    min-height: 0;
     object-fit: cover;
     object-position: var(--cara, 50%) 50%;
     filter: grayscale(1) contrast(1.1) brightness(0.6);
     transition: filter 450ms ease;
+}
+
+/* El video espera invisible encima de su foto hasta tener imagen: así nunca se ve negro */
+.motilado video {
+    opacity: 0;
+    transition: filter 450ms ease, opacity 200ms ease;
+}
+
+.motilado.con-video video {
+    opacity: 1;
 }
 
 /* Hacia dónde se encuadra cuando la tira está angosta */
@@ -1119,7 +1163,7 @@ img {
 
 @keyframes quedarse-atras {
     to {
-        transform: translateY(34svh);
+        transform: translateY(34cqh);
     }
 }
 
@@ -1155,7 +1199,7 @@ img {
     }
 
     .portada__logo {
-        width: min(80vw, 76rem, 190svh);
+        width: min(80vw, 76rem, 190cqh);
     }
 
     .portada__texto {
@@ -1468,4 +1512,9 @@ img {
     .firma__parpado {
         animation: none;
     }
+}
+
+/* Para que un nombre con guion, como Bre-B, no se parta en dos renglones */
+.junto {
+    white-space: nowrap;
 }

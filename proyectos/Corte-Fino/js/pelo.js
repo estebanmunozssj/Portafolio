@@ -27,7 +27,10 @@
     if (!portada || !lienzo || !logo) return;
 
     const gl = lienzo.getContext('webgl2', { alpha: false, antialias: true });
-    if (!gl) return;
+    if (!gl) {
+        document.dispatchEvent(new Event('portada-lista')); // La persiana no tiene nada que esperar
+        return;
+    }
 
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -752,19 +755,25 @@
 
     /* ===== ARRANCAR ===== */
 
+    // Le avisa a la persiana (js/entrada.js) que ya puede subir
+    const avisar = () => document.dispatchEvent(new Event('portada-lista'));
+
     async function empezar() {
         try {
             await logo.decode();
             await pintarForro();
             await document.fonts.ready; // El texto ya con su letra: de él depende dónde termina el pelo
+            portada.classList.add('con-pelo'); // Antes de medir: hace salir la pista, y esa corre el logo
             preparar();
         } catch (error) {
             console.warn(error); // Queda la imagen normal del logo
+            portada.classList.remove('con-pelo');
+            avisar();
             return;
         }
         listo = true;
-        portada.classList.add('con-pelo');
         despertar();
+        requestAnimationFrame(() => requestAnimationFrame(avisar)); // Cuando ya hay un cuadro dibujado
 
         // Fuera de la pantalla no gasta batería
         new IntersectionObserver(([entrada]) => {
