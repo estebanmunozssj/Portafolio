@@ -2,6 +2,11 @@
 @font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage-grotesque-800-latin.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
 
+/* Letras de la portada, una por escena (también OFL) */
+@font-face { font-family: "Big Shoulders"; src: url("../fonts/big-shoulders-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-italic.woff") format("woff"); font-style: italic; font-display: swap; }
+@font-face { font-family: "VT323"; src: url("../fonts/vt323.woff") format("woff"); font-display: swap; }
+
 /*1. Variables: cambia un color aqui y cambia en toda la pagina*/
 :root {
   /* Paleta "Afterparty": fondo oscuro con detalles neón */
@@ -229,19 +234,85 @@ main section h2 {
     margin: 0 0 2rem;
 }
 
-/*hero: móvil primero (una columna); desde 48rem, texto a la izquierda e iguana a la derecha*/
+/* ===== PORTADA: LA IGUANA CUENTA LA HISTORIA =====
+   Son 4 escenas. En cada una la iguana cruza la pantalla dando un giro, el texto se pasa al otro lado,
+   cambia el color (--tono) y al lado de ella salen fichas que muestran lo que dice la frase.
+   js/ganchos.js pone en #inicio cuál escena va (data-escena) y de qué lado queda la iguana (iguana-izquierda).
+   Móvil primero: la iguana arriba y el texto abajo. Desde 48rem, uno al lado del otro. */
 #inicio {
+  --tono: var(--lima);
+  --viaje: 1.3s;                           /* lo que dura el cambio de escena */
+  --curva: cubic-bezier(.65, 0, .15, 1);   /* arranca y frena suave */
+  --lado: 1;                               /* hacia dónde se mueve el texto: 1 derecha, -1 izquierda */
   border-top: 0;
-  padding: 2.5rem 0 4rem;
+  padding: 1rem 0 4rem;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
+#inicio[data-escena="2"] { --tono: var(--cian); }
+#inicio[data-escena="3"] { --tono: var(--flamingo); }
+
+/* Fondos: ocupan todo el ancho, van detrás del menú y de la portada, y se deshacen hacia abajo */
+.fondos {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 60rem;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 62%, transparent);
+  mask: linear-gradient(#000 62%, transparent);
+}
+.fondo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+.fondo.esta-activo { opacity: 1; }
+/* 1. Cuadrícula verde */
+.fondo:nth-child(1) {
+  background:
+    radial-gradient(45rem 30rem at 78% 38%, rgba(180, 255, 0, .2), transparent 70%),
+    radial-gradient(40rem 26rem at 5% 0, rgba(0, 245, 255, .12), transparent 70%),
+    linear-gradient(rgba(180, 255, 0, .07) 1px, transparent 1px) 0 0 / 100% 3.5rem,
+    linear-gradient(90deg, rgba(180, 255, 0, .07) 1px, transparent 1px) 50% 0 / 3.5rem 100%,
+    #0A1208;
+}
+/* 2. Cuadros de QR */
+.fondo:nth-child(2) {
+  background:
+    radial-gradient(45rem 32rem at 22% 38%, rgba(0, 245, 255, .26), transparent 70%),
+    radial-gradient(36rem 26rem at 100% 0, rgba(0, 90, 255, .3), transparent 70%),
+    conic-gradient(rgba(0, 245, 255, .05) 25%, transparent 0 50%, rgba(0, 245, 255, .05) 0 75%, transparent 0) 50% 0 / 5rem 5rem,
+    #031420;
+}
+/* 3. Atardecer de red social */
+.fondo:nth-child(3) {
+  background:
+    radial-gradient(45rem 32rem at 80% 42%, rgba(255, 46, 209, .38), transparent 70%),
+    radial-gradient(34rem 24rem at 100% 100%, rgba(255, 140, 40, .24), transparent 70%),
+    radial-gradient(40rem 28rem at 0 0, rgba(138, 43, 255, .4), transparent 70%),
+    repeating-linear-gradient(-55deg, rgba(255, 46, 209, .05) 0 1.5rem, transparent 1.5rem 3rem),
+    #1A0620;
+}
+/* 4. Violeta con puntos de fiesta */
+.fondo:nth-child(4) {
+  background:
+    radial-gradient(45rem 32rem at 22% 42%, rgba(180, 255, 0, .16), transparent 70%),
+    radial-gradient(48rem 34rem at 95% 15%, rgba(138, 43, 255, .55), transparent 70%),
+    radial-gradient(3px 3px at 30% 40%, rgba(180, 255, 0, .7), transparent) 0 0 / 9rem 9rem,
+    radial-gradient(3px 3px at 75% 75%, rgba(255, 46, 209, .8), transparent) 0 0 / 12rem 10rem,
+    #140830;
+}
+.inicio-texto { display: contents; } /* en celular la iguana se mete entre la etiqueta y el título */
+.inicio-texto > * { order: 3; }
+#inicio .disponible { order: 1; }
+.escenario { order: 2; }
 
 /* Etiqueta "Agenda abierta" con un punto lima que late */
 .disponible {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: .5rem;
-  margin: 0 0 1.5rem;
+  margin: 0 0 .75rem;
   padding: .35rem .9rem;
   border: 1px solid var(--borde);
   border-radius: 999px;
@@ -258,60 +329,177 @@ main section h2 {
 }
 @keyframes late { 50% { opacity: .35; } }
 
-#inicio h1 {
-  font-size: clamp(2.2rem, 9vw, 4rem);
+/* --- Los textos: todos en la misma casilla, así nada de abajo salta al cambiar --- */
+.ganchos, .beneficios { position: relative; z-index: 1; display: grid; }
+#inicio .gancho {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  --letra: clamp(1.9rem, 9.7vw, 4rem);
+  font-size: var(--letra);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  margin: 0 0 1.25rem;
 }
-
-/* Cada línea esconde lo que se sale: así el texto "sube" desde abajo */
-#inicio .linea { display: block; overflow: hidden; padding-bottom: .06em; }
-#inicio .linea > span {
-  display: block;
-  animation: subir 0.7s cubic-bezier(.2, .8, .2, 1) both;
-}
+/* Cada escena tiene su letra. El número ajusta el tamaño: unas letras son más angostas que otras */
+#inicio .gancho:nth-child(2) { align-self: end; font-family: "Big Shoulders", var(--fuente-titulo); font-weight: 900; font-size: calc(var(--letra) * var(--ajuste-qr, 1.28)); line-height: .86; letter-spacing: -.01em; text-transform: uppercase; }
+#inicio .gancho:nth-child(3) { align-self: end; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; font-size: calc(var(--letra) * 1.18); line-height: .92; letter-spacing: -.02em; }
+#inicio .gancho:nth-child(4) { align-self: end; font-family: "VT323", ui-monospace, monospace; font-weight: 400; font-size: calc(var(--letra) * var(--ajuste, 1.3)); line-height: .76; letter-spacing: -.02em; }
+#inicio .linea { display: block; padding-bottom: .06em; }
 #inicio .linea-lima { margin-top: .12em; }
+
+/* Los renglones blancos llegan de lado, uno detrás del otro */
+#inicio .renglon { display: block; opacity: 0; transform: translateX(calc(var(--lado) * -3.5rem)); }
+/* La caja de color se pinta como un marcador */
 #inicio .linea-lima > span {
   display: inline-block;
   padding: 0 .2em;
   border-radius: .2em;
-  background: var(--lima);
   color: var(--fondo);
-  animation-delay: 0.12s;
+  background: var(--lima);
+  clip-path: inset(0 100% 0 0);
 }
-@keyframes subir { from { transform: translateY(110%); } }
+#inicio .gancho:nth-child(2) .linea-lima > span { background: var(--cian); }
+/* 3: aviso de neón, sin relleno */
+#inicio .gancho:nth-child(3) .linea-lima > span {
+  padding: .02em .28em .12em;
+  border: 2px solid var(--flamingo);
+  border-radius: .35em;
+  background: rgba(255, 46, 209, .1);
+  color: #FFE3F9;
+  text-shadow: 0 0 .12em var(--flamingo), 0 0 .45em var(--flamingo);
+  box-shadow: 0 0 1.2rem rgba(255, 46, 209, .5), inset 0 0 1.2rem rgba(255, 46, 209, .2);
+}
+/* 4: tiquete de caja, con mordiscos a los lados */
+#inicio .gancho:nth-child(4) .linea-lima > span {
+  padding: .1em .35em .14em;
+  border-radius: 0;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent .16em, #000 .17em) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .16em, #000 .17em) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent .16em, #000 .17em) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .16em, #000 .17em) 100% 0 / 51% 100% no-repeat;
+}
+.va-izquierda .linea-lima > span { clip-path: inset(0 0 0 100%); }
 
-/* Los textos pequeños aparecen con un desvanecido, después del título */
-#inicio .beneficio,
-#inicio .quien,
-#inicio .acciones { animation: aparecer 0.7s cubic-bezier(.2, .8, .2, 1) 0.35s both; }
-@keyframes aparecer { from { opacity: 0; } }
+/* Entra */
+#inicio .gancho.esta-activo .renglon { opacity: 1; transform: none; transition: opacity .6s ease .45s, transform .9s var(--ease-out) .45s; }
+#inicio .gancho.esta-activo .renglon + .renglon { transition-delay: .55s; }
+#inicio .gancho.esta-activo .linea-lima > span { clip-path: inset(-2rem); transition: clip-path .9s var(--curva) .6s; }
+/* Se va */
+#inicio .gancho.se-va .renglon { transform: translateX(calc(var(--lado) * 3.5rem)); transition: opacity .35s ease, transform .5s ease-in; }
+#inicio .gancho.se-va .linea-lima > span { clip-path: inset(0 0 0 100%); transition: clip-path .5s var(--curva); }
+#inicio.va-izquierda .gancho.se-va .linea-lima > span { clip-path: inset(0 100% 0 0); }
 
-#inicio .beneficio { font-size: 1.15rem; color: var(--texto); max-width: 32rem; margin: 0 0 .5rem; }
-#inicio .quien { color: var(--suave); font-size: .95rem; max-width: 32rem; margin: 0 0 2rem; }
-/* Frase pequeña bajo los botones: quita el miedo a escribir */
-#inicio .nota-cta { margin: .75rem 0 0; font-size: .85rem; color: var(--suave); animation: aparecer 0.7s cubic-bezier(.2, .8, .2, 1) 0.35s both; }
+/* El párrafo de cada escena */
+#inicio .beneficio {
+  grid-area: 1 / 1;
+  max-width: 32rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--texto);
+  opacity: 0;
+  transform: translateY(.75rem);
+  transition: opacity .3s ease;
+}
+#inicio .beneficio.esta-activo { opacity: 1; transform: none; transition: opacity .7s ease .75s, transform .9s var(--ease-out) .75s; }
+
+/* La barra: un caminito de puntos por escena. La iguanita lo recorre y lo deja pintado. Se puede tocar */
+.ganchos-control { --dura: 8s; position: relative; z-index: 1; display: flex; align-items: center; gap: .4rem; max-width: 24rem; margin: .5rem 0 .5rem; }
+.ganchos-control[hidden] { display: none; }
+.ganchos-control button { height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.gancho-ir { position: relative; flex: 1; min-width: 0; }
+.gancho-ir span { display: block; height: 6px; border-radius: 6px; background: radial-gradient(circle, rgba(245, 240, 255, .38) 1.6px, transparent 2px) 0 50% / 9px 6px repeat-x; }
+.gancho-ir span::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--tono); box-shadow: 0 0 12px var(--tono); transform: scaleX(0); transform-origin: left; }
+.gancho-ir.esta-activo span::before { animation: llenar var(--dura) linear forwards; }
+.gancho-ir.recorrida span::before { transform: none; opacity: .75; }
+@keyframes llenar { to { transform: scaleX(1); } }
+.caminante { position: absolute; inset: 0; pointer-events: none; animation: caminar var(--dura) linear forwards; }
+@keyframes caminar { to { transform: translateX(100%); } }
+/* El dibujo mira hacia abajo: se acuesta para que camine a la derecha */
+.caminante svg { position: absolute; left: -11px; top: 50%; width: 22px; height: 44px; margin-top: -22px; transform: rotate(-90deg); overflow: visible; filter: drop-shadow(0 0 5px rgba(180, 255, 0, .6)); }
+.caminante path:not([fill]) { stroke: #B4FF00; stroke-width: 2.4; stroke-linecap: round; }
+.caminante .pata-a { animation: paso 200ms ease-in-out infinite alternate; }
+.caminante .pata-b { animation: paso 200ms ease-in-out infinite alternate-reverse; }
+.en-pausa .gancho-ir *, .en-pausa .gancho-ir span::before,
+.leyendo .gancho-ir *, .leyendo .gancho-ir span::before,
+.fuera-de-vista .gancho-ir *, .fuera-de-vista .gancho-ir span::before { animation-play-state: paused !important; }
+/* Botón de pausa: dos barritas; en pausa, un triángulo */
+.gancho-pausa { width: 44px; display: grid; place-items: center; }
+.gancho-pausa span { box-sizing: border-box; width: .65rem; height: .7rem; border-inline: 3px solid var(--suave); }
+.en-pausa .gancho-pausa span { width: 0; height: 0; border-block: .4rem solid transparent; border-left: .65rem solid var(--suave); border-right: 0; }
 
 /* En móvil los botones van uno debajo del otro, a lo ancho: se tocan fácil */
-#inicio .acciones { display: grid; }
+#inicio .acciones { display: grid; position: relative; z-index: 1; }
+/* Frase pequeña bajo los botones: quita el miedo a escribir */
+#inicio .nota-cta { margin: .75rem 0 0; font-size: .85rem; color: var(--suave); }
+#inicio .nota-cta strong { color: var(--texto); font-weight: 500; }
+#inicio .ya-en-linea { display: flex; align-items: center; min-height: 44px; margin-top: .75rem; color: var(--suave); font-size: .9rem; line-height: 1.35; text-decoration: none; }
+.ya-en-linea img { flex: none; width: 32px; height: 32px; border: 2px solid var(--fondo); border-radius: 50%; }
+.ya-en-linea img + img { margin-left: -10px; }
+.ya-en-linea span { margin-left: .6rem; }
+.ya-en-linea strong { color: var(--texto); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .ya-en-linea:hover strong { text-decoration: underline; text-underline-offset: .2em; } }
+#inicio .quien { color: var(--suave); font-size: .9rem; max-width: 32rem; margin: 1.25rem 0 0; }
 
-/* Iguana en móvil: se asoma por la esquina de arriba a la derecha (como en el diseño D) */
+/* --- El escenario: la iguana y sus fichas --- */
+.escenario { position: relative; container-type: inline-size; height: 10.75rem; margin-bottom: 1.1rem; pointer-events: none; }
+
+/* Resplandor detrás de la iguana, del color de la escena */
+.iguana::before {
+  content: "";
+  position: absolute;
+  inset: -30% -8%; /* sin pasarse del borde: ahí se corta */
+  background: var(--tono);
+  opacity: .2;
+  -webkit-mask: radial-gradient(closest-side, #000, transparent);
+  mask: radial-gradient(closest-side, #000, transparent);
+  transition: background-color var(--viaje) ease;
+}
+/* Tres capas, cada una hace una sola cosa: .iguana viaja, .iguana-salto trota, .iguana-giro da la vuelta.
+   Primero corre hacia donde mira y al llegar se voltea para mirar el texto */
 .iguana {
   position: absolute;
-  top: 3.4rem; /* debajo de la etiqueta "Agenda abierta" */
-  right: -4rem;
-  width: 170px;
-  transform: rotate(-8deg);
-  filter: drop-shadow(0 0 18px rgba(180, 255, 0, .25));
-  pointer-events: none;
+  z-index: 2;
+  bottom: .5rem;
+  left: 0;
+  width: 12.5rem;
+  transform: translateX(calc(100cqw - 10.75rem)); /* la punta de la cola se sale por el borde */
+  transition: transform var(--viaje) var(--curva);
 }
-/* Espacio para que la iguana no tape el título */
-#inicio .disponible { position: relative; z-index: 1; margin-bottom: 6.5rem; }
-#inicio h1 { position: relative; z-index: 1; }
-/* Navegadores viejos sin overflow: clip: la iguana no se sale del borde */
-@supports not (overflow: clip) { .iguana { right: 0; } }
-.iguana svg { display: block; width: 100%; height: auto; overflow: visible; }
+.iguana-izquierda .iguana { transform: translateX(-1.75rem); }
+.iguana-salto { position: relative; }
+.iguana-giro { transform: perspective(60rem) rotateY(var(--giro, 0deg)); transition: transform .75s var(--curva) calc(var(--viaje) * .72); }
+.iguana svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+/* Piso de luz debajo de las patas */
+.iguana-salto::after {
+  content: "";
+  position: absolute;
+  inset: auto 4% -4%;
+  height: 11%;
+  background: radial-gradient(closest-side, var(--tono), transparent);
+  opacity: .45;
+}
+/* Dos trotes iguales con distinto nombre: al alternarlos, el navegador vuelve a empezar la animación */
+[data-salto="a"] .iguana-giro svg { animation: trote-a calc(var(--viaje) / 5) ease-in-out 5; }
+[data-salto="b"] .iguana-giro svg { animation: trote-b calc(var(--viaje) / 5) ease-in-out 5; }
+@keyframes trote-a { 50% { transform: translateY(-5%) rotate(-1.5deg); } }
+@keyframes trote-b { 50% { transform: translateY(-5%) rotate(-1.5deg); } }
+.ig-pata, .ig-cresta, .ig-papada { transform-box: fill-box; }
+.ig-pata { transform-origin: 50% 8%; }
+[data-salto="a"] .ig-pata-a { animation: zancada-a calc(var(--viaje) / 5) ease-in-out 5; }
+[data-salto="a"] .ig-pata-b { animation: zancada-a calc(var(--viaje) / 5) ease-in-out 5 reverse; }
+[data-salto="b"] .ig-pata-a { animation: zancada-b calc(var(--viaje) / 5) ease-in-out 5; }
+[data-salto="b"] .ig-pata-b { animation: zancada-b calc(var(--viaje) / 5) ease-in-out 5 reverse; }
+@keyframes zancada-a { 25% { transform: rotate(24deg); } 75% { transform: rotate(-24deg); } }
+@keyframes zancada-b { 25% { transform: rotate(24deg); } 75% { transform: rotate(-24deg); } }
+.en-espera .escenario *, .en-espera .punto { animation-play-state: paused !important; }
+/* La cola siempre se menea */
+.ig-cola { transform-origin: 384px 200px; animation: colear 2.8s ease-in-out infinite; }
+@keyframes colear { 50% { transform: rotate(-7deg); } }
+.ig-cresta { fill: var(--cian); transform-origin: 50% 100%; transition: fill var(--viaje) ease, transform .5s var(--ease-out); }
+[data-escena="2"] .ig-cresta, [data-escena="4"] .ig-cresta { fill: var(--flamingo); }
+.ig-cuerpo, .ig-cabeza { transition: transform .8s var(--curva); }
+.ig-cabeza { transform-origin: 200px 175px; }
 
 /* Párpado: cerrado no se ve; parpadea cada 4 segundos */
 #par {
@@ -325,19 +513,209 @@ main section h2 {
   96% { transform: scaleY(1); }
 }
 #pup { transition: transform 120ms linear; }
+/* La iguana prueba lo que hago: saca la lengua, lo toca y sale el resultado */
+#ceja { transform-box: fill-box; transform-origin: right; }
+.lengua { --angulo: 6deg; --largo: 1; transform-origin: 58px 169px; transform: rotate(var(--angulo)) scaleX(0); }
+/* Dos nombres para lo mismo: al cambiar de escena la animación vuelve a empezar (como el trote) */
+.lengua { animation: lamer-b .55s ease-out 2.4s, lamer-b .55s ease-out 5.2s; }
+[data-salto="a"] .lengua { animation-name: lamer-a, lamer-a; }
+@keyframes lamer-a { 35%, 60% { transform: rotate(var(--angulo)) scaleX(var(--largo)); } }
+@keyframes lamer-b { 35%, 60% { transform: rotate(var(--angulo)) scaleX(var(--largo)); } }
+/* Levanta la cresta cuando sale el resultado */
+.ig-cresta { animation: cresta-b .6s ease-out 2.7s; }
+[data-salto="a"] .ig-cresta { animation-name: cresta-a; }
+@keyframes cresta-a { 40% { transform: scaleY(1.4); } }
+@keyframes cresta-b { 40% { transform: scaleY(1.4); } }
+/* 4: contenta, mueve la papada */
+[data-escena="4"] .ig-papada { animation: papada .5s ease-in-out 1.8s 6 alternate; }
+.ig-papada { transform-origin: 50% 0; }
+@keyframes papada { to { transform: scaleY(1.3); } }
 
+/* --- Lo que toca la iguana (.objeto) y lo que sale (.ficha) --- */
+.fichas { position: absolute; z-index: 1; inset: 0; visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility .25s; }
+.fichas.esta-activo { visibility: visible; opacity: 1; }
+.objeto {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 8.25rem;
+  height: 100%;
+  overflow: hidden;
+  border: 1.5px solid var(--tono);
+  border-radius: .9rem;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font-size: .68rem;
+  line-height: 1.3;
+}
+.fichas:nth-of-type(even) .objeto { left: auto; right: 0; }
+.objeto img { display: block; object-fit: cover; }
+/* Llega cuando la iguana ya cruzó y da un saltico con cada lengüetazo */
+.esta-activo > .objeto { animation: llegar .6s var(--ease-out) .9s backwards, tocado .4s ease-out 2.6s, tocado .4s ease-out 5.4s; }
+@keyframes llegar { from { opacity: 0; transform: translateY(1rem) scale(.9); } }
+@keyframes tocado { 40% { transform: scale(.94) rotate(-2deg); } }
+
+/* 1. Página web */
+.objeto-web { display: flex; flex-direction: column; padding: .35rem; }
+.web-barra { display: flex; align-items: center; gap: .3rem; padding: .2rem .45rem; border-radius: 999px; background: var(--fondo); white-space: nowrap; }
+.web-barra svg { flex: none; width: 1em; height: 1em; fill: none; stroke: var(--lima); stroke-width: 2.5; stroke-linecap: round; }
+.objeto-web img { flex: 1; width: 100%; min-height: 0; margin: .3rem 0; border-radius: .5rem; }
+.objeto-web strong { font-family: var(--fuente-titulo); font-size: 1.25em; line-height: 1.15; }
+.web-dato { color: var(--suave); }
+.web-boton { margin-top: .3rem; padding: .35em 0; border-radius: 999px; background: #25D366; color: #06251D; font-weight: 500; text-align: center; white-space: nowrap; }
+.esta-activo .web-boton { animation: brillar .5s ease-out 2.6s, brillar .5s ease-out 5.4s; }
+@keyframes brillar { 40% { background: #fff; } }
+.esta-activo .tecleo { animation: teclear 1s steps(17) 1.3s backwards; }
+@keyframes teclear { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* 2. Código QR: siempre negro sobre blanco para que cualquier celular lo lea */
+.objeto-qr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; padding: .4rem; background: #fff; color: #0A0A12; text-decoration: none; pointer-events: auto; }
+.qr-marco { position: relative; display: block; width: 100%; max-height: calc(100% - 1.3rem); aspect-ratio: 1; overflow: hidden; }
+.qr-marco svg { display: block; width: 100%; height: 100%; }
+.qr-texto { font-weight: 500; white-space: nowrap; }
+.qr-escanea { display: none; }
+/* La luz del lector pasa y se va: no tapa el código */
+.qr-marco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgba(0, 200, 215, .55)); border-bottom: 2px solid #00AEBB; opacity: 0; }
+.esta-activo .qr-marco::after { animation: leer .9s ease-in-out 1.6s; }
+@keyframes leer { from { opacity: 1; transform: translateY(-100%); } 90% { opacity: 1; } to { opacity: 0; transform: none; } }
+
+/* 3. Reel */
+.objeto-reel > img { width: 100%; height: 100%; }
+.reel-play { position: absolute; inset: 0; margin: auto; width: 2.2em; height: 2.6em; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); opacity: .9; }
+.reel-corazon, .reel-vuelan { position: absolute; right: .5rem; bottom: .5rem; width: 1.9rem; height: 1.9rem; }
+.fichas:nth-of-type(odd) .reel-corazon svg { fill: var(--flamingo); stroke: #fff; stroke-width: 1.5; }
+.esta-activo .reel-corazon svg { animation: latir .5s ease-out 2.6s, latir .5s ease-out 5.4s; }
+@keyframes latir { from { fill: transparent; } 40% { transform: scale(1.5); } }
+.reel-corazon svg { width: 100%; height: 100%; transform-origin: center; }
+.reel-vuelan svg { position: absolute; inset: 0; width: 80%; height: 80%; fill: var(--flamingo); opacity: 0; }
+.esta-activo .reel-vuelan svg { animation: volar 1.4s ease-out 2.7s 2; }
+.esta-activo .reel-vuelan svg:nth-child(2) { --x: -2.6rem; animation-delay: 2.9s; }
+.esta-activo .reel-vuelan svg:nth-child(3) { --x: -1.4rem; animation-delay: 3.15s; }
+@keyframes volar { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x, -.3rem), -7rem) scale(.6); } }
+
+/* 4. Recibo con sello */
+.objeto-recibo { display: flex; flex-direction: column; gap: .35em; padding: .8rem .6rem; border: 0; border-radius: .25rem; background: #F5F0FF; color: #1A1030; font-family: "VT323", ui-monospace, monospace; font-size: 1rem; line-height: 1.1; }
+.objeto-recibo b { padding-bottom: .4em; border-bottom: 1px dashed #8D80AD; font-weight: 400; text-align: center; }
+.objeto-recibo span { display: flex; justify-content: space-between; }
+.objeto-recibo i { font-style: normal; }
+.objeto-recibo em { margin: auto 0; padding: .3em .2em; border: 2px solid #C2009A; border-radius: .3rem; color: #A80085; font-style: normal; text-align: center; transform: rotate(-5deg); }
+.esta-activo .objeto-recibo em { animation: sellar .35s ease-in 2.5s backwards; }
+@keyframes sellar { from { opacity: 0; transform: scale(2.2) rotate(-16deg); } }
+
+/* El resultado sale encima del lomo de la iguana */
+.ficha {
+  position: absolute;
+  top: 0;
+  left: 8.75rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: .45rem .65rem;
+  border: 1px solid var(--tono);
+  border-radius: .9rem;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font-size: .75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.fichas:nth-of-type(even) .ficha { left: auto; right: 8.75rem; }
+.esta-activo > .ficha { animation: salir .6s cubic-bezier(.3, 1.5, .5, 1) 2.75s backwards; }
+@keyframes salir { from { opacity: 0; transform: translateY(1.5rem) scale(.6); } }
+.ficha strong { display: block; font-weight: 500; }
+.ficha small { display: block; color: var(--suave); font-size: .92em; }
+.ficha-icono { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--tono); color: var(--fondo); }
+.ficha-icono svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Aviso de pedido: como la notificación que le llega al dueño */
+.ficha-chat { border-color: #25D366; background: #0B3B31; }
+.ficha-chat small { color: #D5F5EA; }
+.ficha-chat .ficha-icono { background: #25D366; color: #06251D; }
+.esta-activo .ficha-chat .ficha-icono { animation: timbre .5s ease-in-out 3.2s 3; }
+@keyframes timbre { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+.menu-fotos { display: flex; flex: none; }
+@media (max-width: 23.4rem), (min-width: 48rem) and (max-width: 79.99rem) { .menu-fotos img:nth-child(3) { display: none; } } /* sin espacio: dos fotos */
+.menu-fotos img { width: 1.9rem; height: 1.9rem; border: 2px solid var(--tarjeta); border-radius: 50%; }
+.menu-fotos img + img { margin-left: -.8rem; }
+/* Dos mitades del pago */
+.ficha-partes { gap: 0; padding: 0; overflow: hidden; }
+.ficha-partes span { padding: .5rem .6rem; }
+.ficha-partes span:first-child { background: var(--lima); color: var(--fondo); }
+
+/* Celulares angostos */
+@media (max-width: 23.4rem) {
+  .ficha-partes { font-size: .68rem; }
+  .ficha-partes span { padding: .5rem .4rem; }
+}
+/* Celulares muy pequeños: la iguana se encoge */
+@media (max-width: 22rem) {
+  .iguana { width: 9.5rem; transform: translateX(calc(100cqw - 8.25rem)); }
+  .objeto { width: 7.75rem; font-size: .62rem; }
+  .objeto-recibo { font-size: .95rem; }
+  .ficha { left: 8rem; font-size: .68rem; padding: .4rem .5rem; gap: .35rem; }
+  .fichas:nth-of-type(even) .ficha { right: 8rem; }
+  .ficha-icono, .menu-fotos img { width: 1.5rem; height: 1.5rem; }
+  .ficha-partes { padding: 0; font-size: .62rem; }
+  .ficha-partes span { padding: .45rem .3rem; }
+}
+/* Celular: cuando la iguana está a la izquierda, el título se recuesta a la derecha */
+@media (max-width: 47.99rem) {
+  #inicio .gancho:nth-child(even), #inicio .beneficio:nth-of-type(even) { text-align: right; }
+  #inicio .linea-lima > span { text-align: left; }
+  /* Menos aire arriba para que el botón principal se vea sin bajar */
+  #inicio { padding-top: 0; }
+  #inicio .ganchos-control { margin: .1rem 0; }
+}
+
+/* Desde 48rem: dos columnas que cambian de lado */
 @media (min-width: 48rem) {
   #inicio {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 2rem;
     align-items: center;
-    padding: 4rem 0 5rem;
+    padding: 2.5rem 0 4rem;
   }
-  #inicio .acciones { display: flex; }
+  /* 71.43 % = 1 / 1.4: lo que mide la columna de la iguana */
+  .inicio-texto { display: block; transition: transform var(--viaje) var(--curva); }
+  .iguana-izquierda .inicio-texto { transform: translateX(calc(71.4286% + 2rem)); }
   #inicio .disponible { margin-bottom: 1.5rem; }
-  /* En computador vuelve a su columna, derecha y completa */
-  .iguana { position: static; transform: none; max-width: 380px; width: 100%; margin: 0 0 0 auto; }
+  #inicio .acciones { display: flex; }
+
+  .escenario { height: 30rem; margin: 0; transition: transform var(--viaje) var(--curva); }
+  .iguana-izquierda .escenario { transform: translateX(calc(-140% - 2rem)); }
+  /* La iguana abajo y el objeto arriba, del lado de la cara: la lengua sube a tocarlo */
+  .iguana, .iguana-izquierda .iguana { bottom: 1.5rem; width: 88cqw; transform: none; }
+  .iguana { left: 18cqw; }
+  .iguana-izquierda .iguana { left: -6cqw; }
+  .lengua { --angulo: 52deg; --largo: 1.5; }
+  .objeto { top: 0; bottom: auto; width: 46cqw; height: calc(100% - 43cqw - 2rem); font-size: .9rem; border-radius: 1.2rem; box-shadow: 0 1.5rem 3rem -1.5rem var(--tono); }
+  .objeto-web { padding: .6rem; }
+  .objeto-qr { padding: .7rem; }
+  .qr-escanea { display: inline; }
+  .qr-toca { display: none; }
+  .objeto-recibo { padding: 1.4rem 1rem; border-radius: .3rem; font-size: 1.45rem; }
+  .ficha, .fichas:nth-of-type(even) .ficha { top: 27%; font-size: .85rem; padding: .7rem .85rem; }
+  .ficha { left: 50cqw; }
+  .fichas:nth-of-type(even) .ficha { right: 50cqw; }
+  .fichas .ficha.ficha-partes { padding: 0; }
+  .ficha-partes span { padding: .8rem .75rem; }
+}
+/* Pantallas medianas: "desde el celular" tiene que caber en un renglón */
+@media (min-width: 48rem) and (max-width: 79.99rem) { #inicio .gancho { --ajuste-qr: 1.08; } }
+/* Tableta: el título comparte la fila con la iguana, va un poco más pequeño para no partir renglones */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  #inicio .gancho { --letra: calc(6.25vw - 2px); --ajuste: 1.18; }
+  .escenario { height: 24rem; }
+  .objeto { width: 52cqw; font-size: .72rem; }
+  .objeto-recibo { font-size: 1.1rem; }
+  /* Al lado queda poco espacio: el resultado va sin dibujo y los dos pagos uno sobre otro */
+  .ficha, .fichas:nth-of-type(even) .ficha { font-size: .7rem; padding: .45rem .55rem; }
+  .ficha { left: 54cqw; }
+  .fichas:nth-of-type(even) .ficha { right: 54cqw; }
+  .ficha-icono, .menu-fotos { display: none; }
+  .ficha-partes { flex-direction: column; align-items: stretch; }
+  .ficha-partes span { padding: .5rem .7rem; }
 }
 
 /* Botones: .btn es la acción principal (relleno);
@@ -972,7 +1350,7 @@ footer ul {
   border-radius: 50%;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
   z-index: 1000;
-  transition: transform 200ms var(--ease-out);
+  transition: transform 200ms var(--ease-out), opacity 200ms ease, visibility 200ms;
   text-decoration: none;
 }
 
@@ -981,6 +1359,7 @@ footer ul {
 }
 
 .whatsapp-flotante:active { transform: scale(0.95); }
+.whatsapp-flotante.escondido { visibility: hidden; opacity: 0; transform: scale(.8); pointer-events: none; }
 
 /* ===== Páginas sencillas: privacidad y 404 ===== */
 /* Cabecera con solo el logo y un enlace para volver */
@@ -1032,10 +1411,15 @@ footer ul {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  /* Hero: el título y los textos aparecen ya en su sitio; la iguana no parpadea */
-  #inicio .linea > span,
-  #inicio .beneficio, #inicio .quien, #inicio .acciones, #inicio .nota-cta,
-  .disponible .punto, #par { animation: none; }
+  /* Portada: las escenas no se cambian solas, solo al tocar una rayita, y aparecen sin viaje ni giro */
+  #inicio .inicio-texto, #inicio .escenario, #inicio .iguana, #inicio .iguana-giro,
+  #inicio .gancho .renglon, #inicio .gancho .linea-lima > span,
+  #inicio .beneficio { transition: none !important; }
+  #inicio .iguana *, #inicio .fichas *, .caminante, .caminante *, .disponible .punto { animation: none !important; transition: none !important; }
+  .fondo { transition: none; }
+  .gancho-ir.esta-activo span { background: var(--tono); }
+  .gancho-ir.esta-activo span::before { animation: none; }
+  .ganchos-control .gancho-pausa { display: none; }
   .menu, .raya, .preguntas summary::after { transition: none; }
   /* La iguanita sigue mostrando el avance, pero sin mover patas ni girar */
   .recorrido.caminando .pata-a, .recorrido.caminando .pata-b,
@@ -1238,8 +1622,7 @@ footer ul.pie-lista { display: grid; gap: 0; list-style: none; margin: 0; paddin
 .presupuesto {
   margin-top: 1.25rem;
   display: grid;
-  gap: 1.25rem;
-  align-items: center;
+  gap: 1.5rem;
   padding: 1.5rem 1.25rem;
   border: 1px solid var(--lima);
   border-radius: 1.4rem;
@@ -1247,7 +1630,33 @@ footer ul.pie-lista { display: grid; gap: 0; list-style: none; margin: 0; paddin
 }
 .presupuesto h3 { font-size: 1.4rem; margin: 0 0 .5rem; color: var(--lima); }
 .presupuesto p { margin: 0; max-width: 38rem; color: var(--suave); }
-@media (min-width: 48rem) { .presupuesto { grid-template-columns: 1fr auto; gap: 2rem; padding: 1.75rem; } }
+.cotizar [hidden] { display: none; }
+.cotizar-opciones { display: grid; gap: 1.25rem; min-width: 0; }
+.cotizar fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.cotizar legend { margin-bottom: .6rem; padding: 0; font-weight: 500; }
+.opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opciones label { position: relative; cursor: pointer; }
+/* La casilla real sigue ahí para el teclado y los lectores de pantalla; lo que se ve es el botón */
+.opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opciones span { display: flex; align-items: center; min-height: 44px; padding: .4rem 1rem; border: 1px solid var(--borde-fuerte); border-radius: 999px; background: var(--fondo); transition: transform 160ms var(--ease-out); }
+.opciones input:checked + span { border-color: var(--lima); background: var(--lima); color: var(--fondo); font-weight: 500; }
+.opciones input:focus-visible + span { outline: 3px solid var(--cian); outline-offset: 2px; }
+.opciones label:active span { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .opciones label:hover span { border-color: var(--lima); } }
+/* Celular: botones más compactos para que las tres preguntas no se vuelvan eternas */
+@media (max-width: 47.99rem) {
+  .cotizar-opciones { gap: 1rem; }
+  .opciones { gap: .4rem; }
+  .opciones span { padding: .4rem .75rem; font-size: .88rem; }
+}
+.cotizar-envio { display: grid; gap: .75rem; align-content: start; }
+.cotizar-envio .btn { justify-self: stretch; text-align: center; }
+.cotizar-titulo, .cotizar-envio .nota-cta { font-size: .85rem; }
+.presupuesto .cotizar-mensaje { padding: .9rem 1rem; border-radius: 1rem 1rem .25rem 1rem; background: #0B5C4B; color: var(--texto); white-space: pre-line; overflow-wrap: anywhere; }
+@media (min-width: 48rem) {
+  .presupuesto { grid-template-columns: 1.5fr 1fr; gap: 1.5rem 2.5rem; padding: 2rem; }
+  .cotizar-intro { grid-column: 1 / -1; }
+}
 
 /* ===== Contra las otras opciones: resumen + reel (en computador, uno al lado del otro) ===== */
 .comparar { margin-top: 3rem; display: grid; gap: 1.5rem; align-items: center; }

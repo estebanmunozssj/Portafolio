@@ -88,7 +88,7 @@
     <link rel="icon" href="icon/favicon.svg?v=3" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
     <meta name="theme-color" content="#0A0A12">
-    <link rel="stylesheet" href="css/estilos.css?v=41">
+    <link rel="stylesheet" href="css/estilos.css?v=46">
 
 </head>
 
@@ -101,6 +101,8 @@
         <symbol id="i-gmail" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol>
     </svg>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <!-- Fondos de la portada: uno por escena, se funden al cambiar (js/ganchos.js) -->
+    <div class="fondos" aria-hidden="true"><span class="fondo esta-activo"></span><span class="fondo"></span><span class="fondo"></span><span class="fondo"></span></div>
     <!--Encabezado + Navegacion-->
     <header>
         <!-- Logo: iguana pequeña + nombre. La iguana es decorativa (aria-hidden) -->
@@ -136,36 +138,130 @@
     </header>
     <!--Contenido principal: Solo un Main por pagina-->
     <main id="contenido">
-        <section id="inicio" aria-labelledby="titulo-inicio">
+        <section id="inicio" data-escena="1" aria-labelledby="titulo-inicio">
             <div class="inicio-texto">
                 <p class="disponible"><span class="punto" aria-hidden="true"></span>Agenda abierta · Valle del Cauca</p>
-                <!-- Cada línea va en su propio span para animarla por separado -->
-                <h1 id="titulo-inicio">
-                    <span class="linea"><span>Que te encuentren en Google</span></span>
-                    <span class="linea linea-lima"><span>y te pidan por WhatsApp</span></span>
-                </h1>
-                <p class="beneficio">Hago páginas web a la medida para negocios locales: tu menú o catálogo, dónde estás y un botón para que te pidan por WhatsApp. Todo en una sola página.</p>
-                <p class="quien">Esteban DEV es mi estudio de presencia digital. Soy Esteban Muñoz y escribo cada sitio a mano, sin plantillas.</p>
+                <!-- 4 escenas que se cambian solas (js/ganchos.js): frase, párrafo y fichas van en el mismo orden.
+                     El h1 es el que lee Google; las otras son visuales y los lectores de pantalla las saltan.
+                     Máximo 16 letras por renglón -->
+                <div class="ganchos">
+                    <h1 id="titulo-inicio" class="gancho esta-activo">
+                        <span class="linea"><span class="renglon">Que te encuentren </span><span class="renglon">en Google</span></span>
+                        <span class="linea linea-lima"><span>y te pidan <br>por WhatsApp</span></span>
+                    </h1>
+                    <p class="gancho" aria-hidden="true">
+                        <span class="linea"><span class="renglon">Un QR en </span><span class="renglon">cada mesa</span></span>
+                        <span class="linea linea-lima"><span>y te piden <br>desde el celular</span></span>
+                    </p>
+                    <p class="gancho" aria-hidden="true">
+                        <span class="linea"><span class="renglon">Reels para </span><span class="renglon">tu Instagram</span></span>
+                        <span class="linea linea-lima"><span>sin tener <br>que grabarte</span></span>
+                    </p>
+                    <p class="gancho" aria-hidden="true">
+                        <span class="linea"><span class="renglon">Tu página web </span><span class="renglon">la pagas</span></span>
+                        <span class="linea linea-lima"><span>una sola vez, <br>sin mensualidad</span></span>
+                    </p>
+                </div>
+                <div class="ganchos-control" role="group" aria-label="Frases de la portada" hidden>
+                    <button class="gancho-ir esta-activo" type="button" aria-label="Ver la frase 1 de 4" aria-current="true"><span></span><i class="caminante" aria-hidden="true"><svg viewBox="0 0 24 48" focusable="false"><g class="pata-a"><path d="M8 31 L3 35"/><path d="M16 21 L21 17"/></g><g class="pata-b"><path d="M16 31 L21 35"/><path d="M8 21 L3 17"/></g><path d="M12 4 Q10.5 12 9.5 18 L14.5 18 Q13.5 12 12 4 Z" fill="#7FB800"/><ellipse cx="12" cy="26" rx="5" ry="9" fill="#B4FF00"/><path d="M12 19 V33" stroke="#7FB800" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1.5 1.8"/><ellipse cx="12" cy="38" rx="4" ry="5" fill="#B4FF00"/><circle cx="10.2" cy="39.5" r="1" fill="#00F5FF"/><circle cx="13.8" cy="39.5" r="1" fill="#00F5FF"/></svg></i></button>
+                    <button class="gancho-ir" type="button" aria-label="Ver la frase 2 de 4"><span></span></button>
+                    <button class="gancho-ir" type="button" aria-label="Ver la frase 3 de 4"><span></span></button>
+                    <button class="gancho-ir" type="button" aria-label="Ver la frase 4 de 4"><span></span></button>
+                    <button class="gancho-pausa" type="button" aria-label="Pausar las frases"><span aria-hidden="true"></span></button>
+                </div>
+                <div class="beneficios">
+                    <!-- Cada escena trae sus dos botones: js/ganchos.js los cambia con estos datos -->
+                    <p class="beneficio esta-activo" data-boton="Quiero mi página" data-mensaje="Hola Esteban, quiero una cotización para la página de mi negocio" data-segundo="Ver páginas reales" data-enlace="#clientes" data-remate="Ves el diseño antes de pagar.">Hago páginas web a la medida para negocios locales: tu menú o catálogo, dónde estás y un botón de WhatsApp.</p>
+                    <p class="beneficio" aria-hidden="true" data-boton="Quiero mi menú QR" data-mensaje="Hola Esteban, quiero un menú digital para mi negocio" data-segundo="Ver cómo funciona" data-enlace="#menus" data-remate="Hay un ejemplo real aquí mismo.">Hago tu menú digital con fotos y precios. Tu cliente lo escanea, escoge y te escribe por WhatsApp.</p>
+                    <p class="beneficio" aria-hidden="true" data-boton="Quiero mis reels" data-mensaje="Hola Esteban, quiero contenido para las redes de mi negocio" data-segundo="Ver los planes" data-enlace="#redes" data-remate="Paquete de prueba desde $50.000.">Hago reels, publicaciones e historias con tu logo y tus colores. Tú solo publicas. Desde $120.000 al mes.</p>
+                    <p class="beneficio" aria-hidden="true" data-boton="Cotizar mi página" data-mensaje="Hola Esteban, quiero una cotización para la página de mi negocio" data-segundo="Ver qué incluye" data-enlace="#servicios" data-remate="Ves el diseño antes de pagar.">Desde $500.000, en dos partes. La primera la pagas cuando apruebas el diseño.</p>
+                </div>
                 <div class="acciones">
                     <a href="https://wa.me/573147772991?text=Hola%20Esteban%2C%20quiero%20una%20cotizaci%C3%B3n%20para%20la%20p%C3%A1gina%20de%20mi%20negocio" class="btn" target="_blank" rel="noopener noreferrer">Quiero mi página</a>
-                    <a href="#proyectos" class="btn btn-borde">Ver trabajos</a>
+                    <a href="#clientes" class="btn btn-borde">Ver páginas reales</a>
                 </div>
-                <p class="nota-cta">Cotización gratis, sin compromiso y ajustada a tu presupuesto.</p>
+                <p class="nota-cta">Cotización gratis y ajustada a tu presupuesto. <strong>Ves el diseño antes de pagar.</strong></p>
+                <!-- Prueba real junto al botón: clientes con la página en línea -->
+                <a class="ya-en-linea" href="#clientes">
+                    <img src="img/logo-sb-prive.avif" alt="" width="32" height="32" decoding="async"><img src="img/logo-mundos-en-lienzos.avif" alt="" width="32" height="32" decoding="async">
+                    <span>Ya en línea: <strong>S. B. Privé, Mundos en Lienzos y Corte Fino</strong></span>
+                </a>
+                <p class="quien">Esteban DEV es mi estudio de presencia digital. Soy Esteban Muñoz y escribo cada sitio a mano, sin plantillas.</p>
             </div>
-            <!-- Iguana: mi logo. El ojo sigue el dedo o el ratón (js/iguana.js) -->
-            <div class="iguana">
-                <svg viewBox="40 50 310 230" id="sv" role="img" aria-label="Iguana interactiva">
-                    <g id="cab">
+            <!-- El escenario: la iguana (mi logo) viaja, brinca y gira. El ojo sigue el dedo o el ratón (js/iguana.js) -->
+            <div class="escenario">
+                <!-- Lo que hago, una cosa por escena. La iguana la toca con la lengua (.lengua) y sale el resultado -->
+                <div class="fichas esta-activo" aria-hidden="true">
+                    <div class="objeto objeto-web">
+                        <span class="web-barra"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15 L21 21"/></svg><span class="tecleo">cafetería en Buga</span></span>
+                        <img src="img/portada-capuchino.jpg" alt="" width="320" height="168" decoding="async">
+                        <strong>Tu negocio</strong>
+                        <span class="web-dato">Abierto · Cómo llegar</span>
+                        <span class="web-boton">Pedir por WhatsApp</span>
+                    </div>
+                    <p class="ficha ficha-chat"><i class="ficha-icono"><svg viewBox="0 0 24 24"><path d="M4 20 L5.3 15.8 A8 8 0 1 1 8.5 18.9 Z"/></svg></i><span><strong>Pedido nuevo</strong><small>Quiero 2 capuchinos</small></span></p>
+                </div>
+                <!-- QR de verdad: abre el menú de Piamonte Café. Desde el computador se escanea; desde el celular se toca -->
+                <div class="fichas">
+                    <a class="objeto objeto-qr" href="proyectos/Piamonte-Cafe/menu.html" aria-label="Abrir el menú digital de Piamonte Café, un ejemplo real">
+                        <span class="qr-marco"><svg viewBox="0 0 35 35" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h7v1h-7zM10 1h1v1h-1zM13 1h3v1h-3zM17 1h1v1h-1zM19 1h2v1h-2zM24 1h1v1h-1zM27 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM12 2h8v1h-8zM23 2h2v1h-2zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h6v1h-6zM18 3h1v1h-1zM21 3h1v1h-1zM23 3h3v1h-3zM27 3h1v1h-1zM29 3h3v1h-3zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM10 4h3v1h-3zM14 4h2v1h-2zM20 4h2v1h-2zM23 4h3v1h-3zM27 4h1v1h-1zM29 4h3v1h-3zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM14 5h6v1h-6zM22 5h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM29 5h3v1h-3zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h2v1h-2zM12 6h1v1h-1zM14 6h4v1h-4zM19 6h3v1h-3zM23 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h7v1h-7zM9 8h2v1h-2zM13 8h1v1h-1zM15 8h2v1h-2zM18 8h5v1h-5zM25 8h1v1h-1zM1 9h2v1h-2zM4 9h1v1h-1zM7 9h2v1h-2zM11 9h1v1h-1zM16 9h3v1h-3zM20 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM27 9h3v1h-3zM31 9h2v1h-2zM3 10h1v1h-1zM5 10h2v1h-2zM8 10h1v1h-1zM11 10h2v1h-2zM15 10h1v1h-1zM17 10h2v1h-2zM21 10h1v1h-1zM23 10h1v1h-1zM26 10h2v1h-2zM30 10h1v1h-1zM33 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM6 11h2v1h-2zM9 11h3v1h-3zM18 11h3v1h-3zM27 11h1v1h-1zM29 11h2v1h-2zM33 11h1v1h-1zM1 12h5v1h-5zM8 12h2v1h-2zM15 12h3v1h-3zM19 12h1v1h-1zM22 12h2v1h-2zM25 12h3v1h-3zM29 12h1v1h-1zM32 12h2v1h-2zM3 13h2v1h-2zM6 13h2v1h-2zM9 13h1v1h-1zM13 13h1v1h-1zM18 13h1v1h-1zM20 13h3v1h-3zM25 13h3v1h-3zM30 13h1v1h-1zM33 13h1v1h-1zM3 14h2v1h-2zM8 14h2v1h-2zM11 14h3v1h-3zM18 14h1v1h-1zM20 14h4v1h-4zM25 14h1v1h-1zM27 14h1v1h-1zM29 14h5v1h-5zM1 15h1v1h-1zM4 15h4v1h-4zM9 15h1v1h-1zM13 15h1v1h-1zM17 15h3v1h-3zM21 15h1v1h-1zM24 15h3v1h-3zM28 15h3v1h-3zM32 15h1v1h-1zM2 16h1v1h-1zM6 16h1v1h-1zM8 16h3v1h-3zM13 16h4v1h-4zM18 16h6v1h-6zM25 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM1 17h1v1h-1zM4 17h2v1h-2zM7 17h2v1h-2zM10 17h3v1h-3zM14 17h3v1h-3zM18 17h1v1h-1zM21 17h5v1h-5zM27 17h1v1h-1zM29 17h1v1h-1zM33 17h1v1h-1zM1 18h2v1h-2zM8 18h2v1h-2zM17 18h1v1h-1zM22 18h1v1h-1zM24 18h2v1h-2zM30 18h2v1h-2zM5 19h3v1h-3zM9 19h3v1h-3zM14 19h1v1h-1zM17 19h2v1h-2zM22 19h2v1h-2zM26 19h2v1h-2zM30 19h1v1h-1zM32 19h2v1h-2zM2 20h1v1h-1zM4 20h1v1h-1zM8 20h2v1h-2zM12 20h1v1h-1zM14 20h1v1h-1zM18 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM27 20h4v1h-4zM3 21h3v1h-3zM7 21h1v1h-1zM12 21h2v1h-2zM15 21h3v1h-3zM22 21h1v1h-1zM25 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM8 22h3v1h-3zM12 22h3v1h-3zM18 22h1v1h-1zM21 22h3v1h-3zM25 22h3v1h-3zM31 22h1v1h-1zM33 22h1v1h-1zM1 23h5v1h-5zM7 23h3v1h-3zM12 23h4v1h-4zM17 23h1v1h-1zM20 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM33 23h1v1h-1zM2 24h2v1h-2zM5 24h2v1h-2zM8 24h3v1h-3zM12 24h3v1h-3zM16 24h2v1h-2zM19 24h4v1h-4zM25 24h2v1h-2zM30 24h1v1h-1zM32 24h2v1h-2zM1 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM18 25h5v1h-5zM24 25h6v1h-6zM9 26h2v1h-2zM12 26h1v1h-1zM14 26h2v1h-2zM20 26h2v1h-2zM23 26h3v1h-3zM29 26h1v1h-1zM33 26h1v1h-1zM1 27h7v1h-7zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h2v1h-2zM17 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM31 27h2v1h-2zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM17 28h4v1h-4zM22 28h2v1h-2zM25 28h1v1h-1zM29 28h1v1h-1zM33 28h1v1h-1zM1 29h1v1h-1zM3 29h3v1h-3zM7 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h2v1h-2zM25 29h6v1h-6zM32 29h1v1h-1zM1 30h1v1h-1zM3 30h3v1h-3zM7 30h1v1h-1zM9 30h1v1h-1zM11 30h1v1h-1zM13 30h3v1h-3zM17 30h2v1h-2zM20 30h1v1h-1zM22 30h2v1h-2zM25 30h1v1h-1zM27 30h3v1h-3zM1 31h1v1h-1zM3 31h3v1h-3zM7 31h1v1h-1zM11 31h3v1h-3zM15 31h1v1h-1zM22 31h3v1h-3zM28 31h3v1h-3zM33 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h2v1h-2zM13 32h1v1h-1zM15 32h2v1h-2zM18 32h5v1h-5zM24 32h6v1h-6zM1 33h7v1h-7zM9 33h1v1h-1zM11 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM22 33h2v1h-2zM25 33h5v1h-5zM32 33h1v1h-1z"/></svg></span>
+                        <span class="qr-texto"><span class="qr-escanea">Escanéalo, funciona</span><span class="qr-toca">Tócalo, funciona</span></span>
+                    </a>
+                    <p class="ficha ficha-menu" aria-hidden="true"><span class="menu-fotos"><img src="img/mini-capuchino.jpg" alt="" width="72" height="72" decoding="async"><img src="img/mini-torta.jpg" alt="" width="72" height="72" decoding="async"><img src="img/mini-waffles.jpg" alt="" width="72" height="72" decoding="async"></span><span><strong>Se abre tu menú</strong><small>Con fotos y precios</small></span></p>
+                </div>
+                <div class="fichas" aria-hidden="true">
+                    <div class="objeto objeto-reel">
+                        <img src="img/reel-lienzos-rocky-gano-otra-vez.avif" alt="" width="540" height="960" decoding="async">
+                        <span class="reel-play"></span>
+                        <span class="reel-corazon"><svg viewBox="0 0 24 24"><path d="M12 20 C5 15 3 12 3 8.8 A4.6 4.6 0 0 1 12 7 A4.6 4.6 0 0 1 21 8.8 C21 12 19 15 12 20 Z"/></svg></span>
+                        <span class="reel-vuelan"><svg viewBox="0 0 24 24"><path d="M12 20 C5 15 3 12 3 8.8 A4.6 4.6 0 0 1 12 7 A4.6 4.6 0 0 1 21 8.8 C21 12 19 15 12 20 Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 20 C5 15 3 12 3 8.8 A4.6 4.6 0 0 1 12 7 A4.6 4.6 0 0 1 21 8.8 C21 12 19 15 12 20 Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 20 C5 15 3 12 3 8.8 A4.6 4.6 0 0 1 12 7 A4.6 4.6 0 0 1 21 8.8 C21 12 19 15 12 20 Z"/></svg></span>
+                    </div>
+                    <p class="ficha ficha-fuerte"><i class="ficha-icono"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7"/></svg></i><span><strong>Tu mes listo</strong><small>Reels, posts e historias</small></span></p>
+                </div>
+                <div class="fichas" aria-hidden="true">
+                    <div class="objeto objeto-recibo">
+                        <b>TU PÁGINA WEB</b>
+                        <span>Desde <i>$500.000</i></span>
+                        <span>Mensualidad <i>$0</i></span>
+                        <span>A la medida <i>sí</i></span>
+                        <em>Lista en una semana</em>
+                    </div>
+                    <p class="ficha ficha-partes"><span>50 % diseño</span><span>50 % entrega</span></p>
+                </div>
+                <div class="iguana"><div class="iguana-salto"><div class="iguana-giro">
+                <!-- Iguana de cuerpo entero. Cada parte va en su grupo para moverla sola: patas, cola, cresta y cabeza -->
+                <svg viewBox="34 88 446 212" id="sv" role="img" aria-label="Iguana interactiva">
+                    <g class="ig-patas" fill="#5E8C00">
+                        <path class="ig-pata ig-pata-b" d="M224 208 L264 206 L259 248 L245 266 L251 289 L214 291 L208 284 L231 279 L228 254 Z" transform="translate(-24 -5)"/>
+                        <path class="ig-pata ig-pata-a" d="M318 200 L388 200 L382 244 L357 262 L368 289 L329 291 L322 284 L346 279 L334 254 Z" transform="translate(-36 -5)"/>
+                    </g>
+                    <g class="ig-cuerpo">
+                        <g class="ig-cola">
+                            <path d="M376 172 L420 190 L444 178 L452 150 L440 124 L412 108 L444 108 L468 138 L471 182 L448 216 L412 228 L380 226 Z" fill="#B4FF00"/>
+                            <path d="M380 226 L412 228 L448 216 L471 182 L468 138 L460 160 L456 184 L438 204 L408 212 L384 204 Z" fill="#7FB800"/>
+                            <path d="M410 188 L406 208 M432 185 L442 203 M448 164 L465 166 M446 134 L461 128" stroke="#7FB800" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        </g>
+                        <path class="ig-cresta" d="M204 152 L212 126 L228 150 L240 114 L258 146 L274 106 L292 143 L308 110 L324 148 L340 122 L354 158 L368 142 L380 176 Z"/>
+                        <path d="M190 148 L236 149 L290 137 L345 149 L388 176 L402 206 L320 224 L240 220 L186 206 Z" fill="#B4FF00"/>
+                        <path d="M186 206 L240 220 L320 224 L402 206 L386 234 L330 251 L268 253 L218 238 Z" fill="#7FB800"/>
+                        <path d="M262 168 L280 178 M296 160 L316 172 M286 196 L306 190 M334 180 L352 172 M340 202 L358 198" stroke="#7FB800" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    </g>
+                    <g class="ig-patas" fill="#9BDD00">
+                        <path class="ig-pata ig-pata-a" d="M224 208 L264 206 L259 248 L245 266 L251 289 L214 291 L208 284 L231 279 L228 254 Z"/>
+                        <path class="ig-pata ig-pata-b" d="M318 200 L388 200 L382 244 L357 262 L368 289 L329 291 L322 284 L346 279 L334 254 Z"/>
+                    </g>
+                    <g class="ig-cabeza"><g class="lengua"><path d="M58 169 H-40" stroke="#FF2ED1" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="-42" cy="169" r="8" fill="#FF7BE3"/></g><g transform="translate(8 70) scale(.62)">
                         <path d="M70 150 L112 126 L152 110 L192 102 L214 70 L232 104 L256 78 L268 118 L296 94 L304 134 L330 120 L322 170 L296 214 L240 232 L180 214 L128 192 L78 168 Z" fill="#B4FF00"/>
                         <path d="M78 168 L128 192 L180 214 L240 232 L296 214 L322 170 L280 190 L200 186 L130 172 Z" fill="#7FB800"/>
-                        <path d="M138 196 L176 208 L152 262 Z" fill="#FF2ED1"/>
+                        <path class="ig-papada" d="M138 196 L176 208 L152 262 Z" fill="#FF2ED1"/>
                         <path d="M230 150 L252 162 M252 138 L276 152 M274 172 L296 160" stroke="#7FB800" stroke-width="2.5" stroke-linecap="round" fill="none"/>
                         <path d="M134 142 L153 131 L172 142 L153 150 Z" fill="#00F5FF"/>
                         <g id="pup"><rect x="151.5" y="132" width="3.5" height="17" rx="1.2" fill="#0A0A12"/></g>
                         <path id="par" d="M134 142 L153 131 L172 142 L153 150 Z" fill="#B4FF00" stroke="#0A0A12" stroke-width="1.5"/>
-                        <path d="M120 130 L176 114" stroke="#0A0A12" stroke-width="4" stroke-linecap="round" fill="none"/>
-                    </g>
+                        <path id="ceja" d="M120 130 L176 114" stroke="#0A0A12" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </g></g>
                 </svg>
+                </div></div></div>
             </div>
             <!--CV oculto hasta tener el PDF: <a href="cv-esteban-munoz.pdf" class="btn btn-borde" download>Descargar CV</a>-->
         </section>
@@ -333,7 +429,7 @@
                     <h3>Página web</h3>
                     <p class="desde">desde <strong>$500.000</strong> <small>sin mensualidad</small></p>
                     <p class="por-dia">menos de $1.400 al día durante un año</p>
-                    <p class="en-dos-partes">La pagas una sola vez, en dos partes: la mitad para empezar y la otra mitad al terminar.</p>
+                    <p class="en-dos-partes">La pagas una sola vez, en dos partes: la mitad cuando apruebas el diseño y la otra mitad cuando está lista.</p>
                     <ul class="lista-check">
                         <li>Botón de WhatsApp para pedir o reservar</li>
                         <li>Se ve perfecta en celular, tablet y computador</li>
@@ -363,13 +459,51 @@
             </div>
 
             <!-- Para quien ve el precio y duda: se ajusta lo que lleva la página, no se promete un descuento -->
-            <div class="presupuesto">
-                <div>
+            <!-- El botón arma el mensaje de WhatsApp con lo que se toque (js/cotizar.js) -->
+            <form class="presupuesto cotizar">
+                <div class="cotizar-intro">
                     <h3>Me ajusto a tu presupuesto</h3>
-                    <p>Dime cuánto tienes pensado invertir y te digo qué alcanza. Empezamos con lo que más le sirve a tu negocio y lo demás lo agregas cuando quieras.</p>
+                    <p>Dime qué tienes y cuánto quieres invertir, y te digo qué alcanza. Empezamos con lo que más le sirve a tu negocio y lo demás lo agregas cuando quieras.</p>
                 </div>
-                <a href="https://wa.me/573147772991?text=Hola%20Esteban%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio%20y%20tengo%20este%20presupuesto%3A%20" class="btn btn-borde" target="_blank" rel="noopener noreferrer">Contarte mi presupuesto</a>
-            </div>
+                <div class="cotizar-opciones" hidden>
+                    <fieldset>
+                        <legend>1. ¿Qué negocio tienes?</legend>
+                        <div class="opciones">
+                            <label><input type="radio" name="negocio" value="Comida o café"><span>Comida o café</span></label>
+                            <label><input type="radio" name="negocio" value="Belleza o barbería"><span>Belleza o barbería</span></label>
+                            <label><input type="radio" name="negocio" value="Tienda"><span>Tienda</span></label>
+                            <label><input type="radio" name="negocio" value="Hospedaje"><span>Hospedaje</span></label>
+                            <label><input type="radio" name="negocio" value="Arte o servicios"><span>Arte o servicios</span></label>
+                            <label><input type="radio" name="negocio" value="Otro"><span>Otro</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>2. ¿Qué te serviría?</legend>
+                        <div class="opciones">
+                            <label><input type="checkbox" name="necesita" value="Menú o catálogo"><span>Menú o catálogo</span></label>
+                            <label><input type="checkbox" name="necesita" value="Pedidos por WhatsApp"><span>Pedidos por WhatsApp</span></label>
+                            <label><input type="checkbox" name="necesita" value="Citas o reservas"><span>Citas o reservas</span></label>
+                            <label><input type="checkbox" name="necesita" value="Galería de fotos"><span>Galería de fotos</span></label>
+                            <label><input type="checkbox" name="necesita" value="Tarjeta de sellos"><span>Tarjeta de sellos</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>3. ¿Cuánto quieres invertir?</legend>
+                        <div class="opciones">
+                            <label><input type="radio" name="presupuesto" value="Cerca de $500.000"><span>Cerca de $500.000</span></label>
+                            <label><input type="radio" name="presupuesto" value="Hasta $1.000.000"><span>Hasta $1.000.000</span></label>
+                            <label><input type="radio" name="presupuesto" value="Más de $1.000.000"><span>Más de $1.000.000</span></label>
+                            <label><input type="radio" name="presupuesto" value="Todavía no sé"><span>Todavía no sé</span></label>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="cotizar-envio">
+                    <p class="cotizar-titulo" hidden>Así me llega tu mensaje:</p>
+                    <p class="cotizar-mensaje" aria-live="polite" hidden></p>
+                    <a href="https://wa.me/573147772991?text=Hola%20Esteban%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio%20y%20tengo%20este%20presupuesto%3A%20" class="btn cotizar-enviar" data-ubicacion="cotizador" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>
+                    <p class="nota-cta">Gratis y sin compromiso. Lo envías tú desde tu WhatsApp.</p>
+                </div>
+            </form>
 
             <!-- Comparación con las otras opciones que tiene un negocio, en video (reel de Instagram). Sin nombrar marcas.
                  El resumen en texto queda al lado para quien no le da play y para Google -->
@@ -381,7 +515,7 @@
                         <li><strong>Solo Instagram:</strong> es gratis, pero en Google casi nadie te encuentra.</li>
                         <li><strong>Plantilla:</strong> la armas tú en tus ratos libres y pagas una cuota cada mes.</li>
                         <li><strong>Agencia grande:</strong> hace buen trabajo, pero cuesta mucho más.</li>
-                        <li class="comparar-yo"><strong>Conmigo:</strong> a la medida, pedidos por WhatsApp, lista para Google y con dominio propio. Desde $500.000: la mitad para empezar y el resto cuando esté lista.</li>
+                        <li class="comparar-yo"><strong>Conmigo:</strong> a la medida, pedidos por WhatsApp, lista para Google y con dominio propio. Desde $500.000: la mitad cuando apruebas el diseño y el resto cuando esté lista.</li>
                     </ul>
                 </div>
                 <!-- El video arranca solo al verse y busca sonar (js/video-comparar.js). Si el navegador no deja, sale el botón de sonido -->
@@ -395,7 +529,7 @@
                 <h3>Tu página en una semana</h3>
                 <ol class="pasos linea-tiempo">
                     <li><span class="dia">Día 1</span><div><strong>Me escribes</strong> Me cuentas de tu negocio por WhatsApp y me mandas fotos, precios y horarios.</div></li>
-                    <li><span class="dia">Día 2</span><div><strong>Ves el diseño</strong> Te muestro cómo se verá antes de programarla, y lo ajustamos juntos.</div></li>
+                    <li><span class="dia">Día 2</span><div><strong>Ves el diseño</strong> Te muestro cómo se verá antes de programarla, y lo ajustamos juntos. Cuando te guste, pagas la primera mitad.</div></li>
                     <li><span class="dia">Día 3 a 6</span><div><strong>La construyo</strong> La programo a mano y la pruebas en tu celular.</div></li>
                     <li><span class="dia">Día 7</span><div><strong>Sale en línea</strong> La publico con dominio propio y te enseño a usarla.</div></li>
                 </ol>
@@ -672,10 +806,12 @@
         </svg>
     </a>
     <!--El script va al final y con defer para no bloquear la carga de la página-->
-        <script src="js/script.js?v=2" defer></script>
+        <script src="js/script.js?v=3" defer></script>
         <script src="js/scroll.js?v=6" defer></script>
-        <script src="js/iguana.js?v=1" defer></script>
+        <script src="js/iguana.js?v=3" defer></script>
         <script src="js/menu.js?v=1" defer></script>
+        <script src="js/cotizar.js?v=1" defer></script>
+        <script src="js/ganchos.js?v=3" defer></script>
         <script src="js/recorrido.js?v=1" defer></script>
         <script src="js/video-comparar.js?v=1" defer></script>
         <!-- GSAP 3.13 (gratis, con ScrollTrigger) desde cdnjs, con huella de integridad. Si no carga, la página funciona igual -->

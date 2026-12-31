@@ -14,16 +14,18 @@
   const MAX_X = 10; // cuánto se puede mover a los lados (en unidades del SVG)
   const MAX_Y = 3;  // y hacia arriba o abajo
   let pendiente = false;
+  // En las escenas donde mira a la derecha, el dibujo está volteado (js/ganchos.js)
+  const alReves = () => Boolean(iguana.closest('.iguana-izquierda'));
   let ultimo = null;
 
   const mover = () => {
     pendiente = false;
     const caja = iguana.getBoundingClientRect();
-    // El ojo está más o menos al 37 % del ancho y al 39 % del alto del dibujo
-    const ojoX = caja.left + caja.width * 0.37;
-    const ojoY = caja.top + caja.height * 0.39;
+    // El ojo está más o menos al 15 % del ancho y al 32 % del alto del dibujo
+    const ojoX = caja.left + caja.width * (alReves() ? 0.845 : 0.155);
+    const ojoY = caja.top + caja.height * 0.32;
     const limitar = (n) => Math.max(-1, Math.min(1, n));
-    const dx = limitar((ultimo.clientX - ojoX) / 250);
+    const dx = limitar((ultimo.clientX - ojoX) / 250) * (alReves() ? -1 : 1);
     const dy = limitar((ultimo.clientY - ojoY) / 250);
     pupila.setAttribute('transform', `translate(${dx * MAX_X} ${dy * MAX_Y})`);
   };
