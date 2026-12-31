@@ -3,6 +3,7 @@
 Páginas web y contenido para redes para negocios locales de Buga, Tuluá, Cali, Palmira, Yotoco y todo el Valle del Cauca, Colombia.
 Precios en pesos colombianos (COP). Actualizado el 27 de noviembre de 2026.
 El precio exacto depende de lo que necesite cada negocio; la cotización por WhatsApp es gratis y sin compromiso.
+Se ajusta al presupuesto del cliente: se empieza con lo que más le sirve al negocio y lo demás se agrega después.
 
 ## Página web
 - Precio: desde $500.000 COP, se paga una sola vez (sin mensualidad)

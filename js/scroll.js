@@ -21,7 +21,7 @@
     ['#clientes > *', 60],
     ['.proyectos > .numero-seccion, .proyectos > h2', 60],
     ['.proyectos .carrusel', 60], // el carrusel entero: así las fichas de los lados no quedan ocultas al deslizar
-    ['.servicios-intro > *, .plan, .como-trabajo h3, .pasos li, .preguntas h3, .preguntas details', 60],
+    ['.servicios-intro > *, .plan, .presupuesto, .como-trabajo h3, .pasos li, .preguntas h3, .preguntas details', 60],
     ['.menus-texto > *, .sellos-texto > *, .celular', 60],
     ['#redes .servicios-intro > *, .piezas li, .incluye-todo, .prueba', 60],
     ['#sobre-mi > *', 60],

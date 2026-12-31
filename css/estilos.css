@@ -1234,6 +1234,21 @@ footer ul.pie-lista { display: grid; gap: 0; list-style: none; margin: 0; paddin
 .por-dia:has(+ .en-dos-partes) { margin-bottom: .35rem; }
 .en-dos-partes { margin: 0 0 1.1rem; color: var(--texto-suave, inherit); font-size: .85rem; opacity: .85; }
 
+/* ===== Me ajusto a tu presupuesto: franja debajo de los planes ===== */
+.presupuesto {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--lima);
+  border-radius: 1.4rem;
+  background: var(--tarjeta);
+}
+.presupuesto h3 { font-size: 1.4rem; margin: 0 0 .5rem; color: var(--lima); }
+.presupuesto p { margin: 0; max-width: 38rem; color: var(--suave); }
+@media (min-width: 48rem) { .presupuesto { grid-template-columns: 1fr auto; gap: 2rem; padding: 1.75rem; } }
+
 /* ===== Contra las otras opciones: resumen + reel (en computador, uno al lado del otro) ===== */
 .comparar { margin-top: 3rem; display: grid; gap: 1.5rem; align-items: center; }
 .comparar h3 { font-size: 1.4rem; margin: 0 0 .75rem; }
